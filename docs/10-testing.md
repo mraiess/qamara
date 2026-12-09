@@ -50,6 +50,7 @@ Current prototype checks (not production tests):
 python3 prototypes/checks/check_qamara_phone.py
 python3 prototypes/checks/check_qamara_desktop.py
 python3 prototypes/checks/check_workspace.py
+python3 prototypes/checks/check_report_v2.py
 ```
 
 Run the prototype server on port 8766 first for browser checks; these require installed
@@ -57,6 +58,10 @@ Chromium and ChromeDriver and use isolated headless sessions, not the user's pro
 The workspace check needs only Python and no server.
 They test local controls, role simulations, charts and explicit desktop/phone layout.
 They do not verify real authorization, persistence, uploads, PDF/XLSX or a database.
+The report V2 check additionally renders and inspects a browser-generated A4 PDF,
+including page count, contents, source photos, all progress values and live-value
+updates; it requires `pdfinfo` and `pdftotext`. It does not test a server PDF/XLSX job
+or prove pixel-identical output to Microsoft Word.
 See [prototype guide](../prototypes/README.md).
 
 For every delivered change, report:

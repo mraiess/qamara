@@ -34,10 +34,12 @@ qamara-platform/
     │   ├── app.js
     │   ├── dashboard.css
     │   └── dashboard.js
+    ├── report-v2/                 Word-style A4 renderer, reference assets and sample PDF
     └── checks/
         ├── check_qamara_phone.py
         ├── check_qamara_desktop.py
-        └── check_workspace.py
+        ├── check_workspace.py
+        └── check_report_v2.py
 ```
 
 Screenshots live beside the browser entry pages. Native frame renders live under
@@ -49,6 +51,8 @@ directory paths are compatibility symlinks, not second editable sources.
 - Product approval: `docs/02-decisions.md`. A prototype does not approve an open rule.
 - Browser demo logic/forms: `prototypes/shared/app.js`; only one copy is maintained.
 - Browser dashboard: `prototypes/shared/dashboard.js`; earlier dates are fake fixtures.
+- Word-style generated-report study: `prototypes/report-v2/report-v2.js` and `.css`;
+  both browser layouts use the same renderer. V1 remains in shared demo code.
 - Desktop-only composition: `prototypes/desktop-browser/desktop.js` and `.css`.
 - Editable phone design: `design/figcraft/QAMARA_Phone_Browser_Preview.figcraft`.
 - `design/tools/build_phone_figcraft.py` is a generator, not the native source of truth

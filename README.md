@@ -53,6 +53,7 @@ python3 -m http.server 8766 --bind 127.0.0.1 --directory prototypes
 - [Phone](http://localhost:8766/phone-browser/)
 - [Desktop](http://localhost:8766/desktop-browser/)
 - [Progress-over-time dashboard](http://localhost:8766/desktop-browser/#dashboard)
+- [Word-style report V2](http://localhost:8766/report-v2/)
 
 The desktop URL stays desktop-sized (minimum 1200px canvas); the phone URL fits the
 phone viewport. This preview distinction is **not** a decision to build two apps.
@@ -80,7 +81,8 @@ UI layouts and printable layouts may differ while using the same report data.
 No production PHP/React code, package manifests, environment files, credentials,
 database, or Git repository. Browser prototypes are plain HTML/CSS/JavaScript.
 Role switching and impersonation are simulations; no real authorization or persistence
-exists. PDF is an illustrative print view; Excel generation is not implemented.
+exists. Report V2 is a paginated Word-style browser print view with a generated
+example PDF, not a server export service; Excel generation is not implemented.
 Both remain required production deliverables. CSV and Word are deferred.
 Supplied QAMARA DOCX/Markdown sources are now bundled under
 [docs/sources](docs/sources/README.md), and legacy designs/export references under

@@ -42,6 +42,17 @@ of flattened screenshots. It is a visual/navigation companion, not an embedded w
 application. Forms, file selection, searching and in-memory values work in the
 browser demo; they are illustrative layers in FigCraft.
 
+## Generated report preview V2
+
+[Word-style report V2](report-v2/README.md) is now the default browser report preview:
+real A4 pages with the supplied logo/cover imagery, SBTH colors, dynamic staffing
+and progress tables, linked contents and page/date footers. Both form layouts use
+the same print renderer; the former preview remains available with `?report=v1`.
+
+An explicit source-example mode includes 41 photographs from the DOCX. It does not
+replace local uploaded photos or edit form data. The printable example is a 39-page
+browser-generated PDF; production Laravel PDF/Excel jobs remain unimplemented.
+
 ## Progress-over-time dashboard
 
 - Phone: <http://localhost:8766/phone-browser/#dashboard>
@@ -64,7 +75,8 @@ browser demo; they are illustrative layers in FigCraft.
   independent state. History uses illustrative dates with the same sample dataset.
 - Imported browser photos stay local; there is no server upload or permanent storage.
 - SuperAdmin impersonation is a visible simulation, not real account access.
-- PDF is an illustrative browser-print view, not a complete production report.
+- PDF V2 is a paginated browser-print reconstruction of the supplied Word model,
+  with a generated source-example PDF, not a production server export pipeline.
   XLSX generation is not implemented; the control explicitly says it is coming later.
 - PDF and Excel remain required for the actual V1. CSV and Word are deferred.
 - Avancement list/detail is a design study, not a final selection of A/B/C.
@@ -77,6 +89,7 @@ With the server running on port 8766:
 python3 prototypes/checks/check_qamara_phone.py
 python3 prototypes/checks/check_qamara_desktop.py
 python3 prototypes/checks/check_workspace.py
+python3 prototypes/checks/check_report_v2.py
 ```
 
 The browser checks require installed Chromium and ChromeDriver. They launch isolated headless

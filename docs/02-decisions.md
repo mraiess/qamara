@@ -17,6 +17,7 @@ This file is authoritative for decision status. Suggestions elsewhere do not imp
 | D09 | PDF and Excel exports are required for the current release; CSV and editable Word are deferred | Latest user confirmation: “pdf and excel for now”; supersedes complementary/unconfirmed Excel status in V1.1 |
 | D10 | Add a dashboard showing each bloc/villa's progress over time | User explicitly selected “progress over time”; present separate phase series, not an unapproved global average |
 | D11 | Keep explicit desktop and phone preview URLs | User reported desktop appearing as phone; desktop preview now stays a minimum 1200px-wide canvas, phone preview remains phone-sized |
+| D12 | Deliver a new report-preview version using the supplied Word report's presentation | User requested the generated report look like `Rapport_Journalier QAMARA.docx`; V2 reconstructs the layout while keeping six sections/no Croquis and retains V1 |
 
 ## Open decisions
 

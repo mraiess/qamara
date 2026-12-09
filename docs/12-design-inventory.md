@@ -22,6 +22,7 @@ been preserved in the project, not only `/tmp/opencode`.
 | Landscape PDF | `design/exports/QAMARA_Export_Landscape.pdf` | Copied raster reference |
 | Desktop V2 renders | `design/previews/web-v2/` | Four copied PNG references |
 | Import manifest | `docs/sources/import-manifest.json` | Original/copy hashes; omissions and recap link relocation recorded |
+| Word-style report V2 | `prototypes/report-v2/` | Versioned HTML/A4 renderer, local reference assets, 39-page example PDF; V1 retained |
 
 Native phone dashboard additions cover Foundation curves for every unit in both
 role flows. Other phases are selectable in the browser, not native form logic.

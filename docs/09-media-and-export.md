@@ -36,6 +36,11 @@ Late retries cannot mutate validated report content silently.
 - Interactive Avancement A/B/C: unselected; export layout need not mirror it.
 - Existing landscape PDF is an **image-based mockup**, not a production export pipeline.
   Build searchable text/vector tables for production where possible.
+- [Report V2](../prototypes/report-v2/README.md) is the current paginated browser
+  report study, reconstructed from the Word source with real HTML text/tables.
+  It includes a 39-page source-example PDF and an independent current-data mode.
+  This is not the Laravel export engine or a pixel-verified Word renderer; fonts
+  may be substituted and the source converter was unable to render the full DOCX.
 
 ## Production pipeline proposal
 
