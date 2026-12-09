@@ -1,0 +1,106 @@
+{
+  "import_date": "2026-12-09",
+  "mode": "copy; originals retained",
+  "files": [
+    {
+      "original": "/home/is4ko/Downloads/qamara-screens/QAMARA_Desktop.figcraft",
+      "project_path": "design/figcraft/legacy/QAMARA_Desktop.figcraft",
+      "source_sha256": "b02d90640ca09984545482e966dbf189ee5321592bf3c0c2e88fe5e8b8ba32c0",
+      "copied_sha256": "b02d90640ca09984545482e966dbf189ee5321592bf3c0c2e88fe5e8b8ba32c0",
+      "bytes": 143184
+    },
+    {
+      "original": "/home/is4ko/Downloads/qamara-screens/QAMARA_Screens.figcraft",
+      "project_path": "design/figcraft/legacy/QAMARA_Screens.figcraft",
+      "source_sha256": "294bb161f2fc93af8f560b5b8bbcf951db4f0ee42730425bc390d4e01202610a",
+      "copied_sha256": "294bb161f2fc93af8f560b5b8bbcf951db4f0ee42730425bc390d4e01202610a",
+      "bytes": 62425
+    },
+    {
+      "original": "/home/is4ko/Downloads/qamara-screens/QAMARA_Export_Landscape.figcraft",
+      "project_path": "design/figcraft/legacy/QAMARA_Export_Landscape.figcraft",
+      "source_sha256": "495f723a9a696e100f959beea841374aebcda8494e4b5619da430d418ebfda65",
+      "copied_sha256": "495f723a9a696e100f959beea841374aebcda8494e4b5619da430d418ebfda65",
+      "bytes": 23411
+    },
+    {
+      "original": "/home/is4ko/Downloads/qamara-screens/QAMARA_Export_Landscape.pdf",
+      "project_path": "design/exports/QAMARA_Export_Landscape.pdf",
+      "source_sha256": "445c7bf6dbc806b42e2c59f1ac89ba6009cd59cab0ccfae5d272d7488368176c",
+      "copied_sha256": "445c7bf6dbc806b42e2c59f1ac89ba6009cd59cab0ccfae5d272d7488368176c",
+      "bytes": 484973
+    },
+    {
+      "original": "/home/is4ko/Downloads/qamara-screens/web-v2-previews/01_Accueil_Admin_Web_V2.png",
+      "project_path": "design/previews/web-v2/01_Accueil_Admin_Web_V2.png",
+      "source_sha256": "3774dc4fd17f13621cf760332157531c4d383561c2bd12ba973d0cabd0a50e12",
+      "copied_sha256": "3774dc4fd17f13621cf760332157531c4d383561c2bd12ba973d0cabd0a50e12",
+      "bytes": 105826
+    },
+    {
+      "original": "/home/is4ko/Downloads/qamara-screens/web-v2-previews/02_Accueil_Responsable_Web_V2.png",
+      "project_path": "design/previews/web-v2/02_Accueil_Responsable_Web_V2.png",
+      "source_sha256": "e80d2bdb6f33abf874d1a4102b8ce63d1ceb4f2a37b85a4d1f6346c39754131a",
+      "copied_sha256": "e80d2bdb6f33abf874d1a4102b8ce63d1ceb4f2a37b85a4d1f6346c39754131a",
+      "bytes": 105191
+    },
+    {
+      "original": "/home/is4ko/Downloads/qamara-screens/web-v2-previews/03_Avancement_Admin_Web_V2.png",
+      "project_path": "design/previews/web-v2/03_Avancement_Admin_Web_V2.png",
+      "source_sha256": "f7cfed1db3039b93867ca611b7a75c5da30a4aeb0846e28f3888e509dfa6572a",
+      "copied_sha256": "f7cfed1db3039b93867ca611b7a75c5da30a4aeb0846e28f3888e509dfa6572a",
+      "bytes": 107662
+    },
+    {
+      "original": "/home/is4ko/Downloads/qamara-screens/web-v2-previews/04_Avancement_Responsable_Web_V2.png",
+      "project_path": "design/previews/web-v2/04_Avancement_Responsable_Web_V2.png",
+      "source_sha256": "5ee2d3566400f86fdc43b127bec55b9a73ea4c59c71bbd05079bbb812cfaeedf",
+      "copied_sha256": "5ee2d3566400f86fdc43b127bec55b9a73ea4c59c71bbd05079bbb812cfaeedf",
+      "bytes": 105027
+    },
+    {
+      "original": "/home/is4ko/Downloads/Cahier_des_charges_QAMARA_BEACHE_V1.1.docx",
+      "project_path": "docs/sources/Cahier_des_charges_QAMARA_BEACHE_V1.1.docx",
+      "source_sha256": "cb4b4e1f0613f52b3010c59928dd5da6ed74fe1f100e73c0235c46ee6701e2df",
+      "copied_sha256": "cb4b4e1f0613f52b3010c59928dd5da6ed74fe1f100e73c0235c46ee6701e2df",
+      "bytes": 45082
+    },
+    {
+      "original": "/home/is4ko/Downloads/User_Stories_QAMARA_BEACHE.docx",
+      "project_path": "docs/sources/User_Stories_QAMARA_BEACHE.docx",
+      "source_sha256": "35008d23a1d1471d225d30b1d74b161efb8dffc3c690ee24bee5c3fe2ff95982",
+      "copied_sha256": "35008d23a1d1471d225d30b1d74b161efb8dffc3c690ee24bee5c3fe2ff95982",
+      "bytes": 44412
+    },
+    {
+      "original": "/home/is4ko/Downloads/Rapport_Journalier QAMARA.docx",
+      "project_path": "docs/sources/Rapport_Journalier QAMARA.docx",
+      "source_sha256": "f2fa1fb5ba7d877f6a1e22a04af2b85f098eaeb54ff8bb5aac7df06260bda9e4",
+      "copied_sha256": "f2fa1fb5ba7d877f6a1e22a04af2b85f098eaeb54ff8bb5aac7df06260bda9e4",
+      "bytes": 44897755
+    },
+    {
+      "original": "/home/is4ko/Downloads/QAMARA_design_et_presets.md",
+      "project_path": "docs/sources/QAMARA_design_et_presets.md",
+      "source_sha256": "8fc2c3934c6b6f99245b6cda530e8c8866b01116b072280bdae14bd190ccd881",
+      "copied_sha256": "8fc2c3934c6b6f99245b6cda530e8c8866b01116b072280bdae14bd190ccd881",
+      "bytes": 16174
+    },
+    {
+      "original": "/home/is4ko/Downloads/QAMARA_resume_des_idees.md",
+      "project_path": "docs/sources/QAMARA_resume_des_idees.md",
+      "source_sha256": "84c581f52a4e935163b62333b8528a524ff6674097b2a0879d3c159c38f6065e",
+      "copied_sha256": "f61c1861a8471d9b92018efe5616fb39d35dc32f6f85700ac86bd1f441fed552",
+      "bytes": 15839,
+      "copied_bytes": 15797,
+      "adaptation": "Only two project-relative Markdown links were relocated to ../14-project-structure.md and ../02-decisions.md."
+    }
+  ],
+  "excluded": [
+    "*.bak (recovery snapshots retained in Downloads)",
+    "phone-browser-prototype (older mirror; canonical demo already under prototypes/)"
+  ],
+  "missing": [
+    "JOURNAL DU CHANTIER QAMARA.xlsx was not found at the top level of Downloads; not imported"
+  ]
+}

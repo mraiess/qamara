@@ -1,0 +1,75 @@
+# Suggested development sequence
+
+This is a roadmap, not authorization to scaffold or deploy.
+
+## Phase 0 — settle the small set of blockers
+
+- Select Avancement A/B/C or a combination.
+- Adopt architecture and compatible runtime/database versions.
+- Confirm validation/reopen/export/draft visibility and report date/timezone rules.
+- Obtain Effectifs/equipment definitions. Keep global progress absent unless an
+  approved calculation is supplied; it is not needed for per-phase history charts.
+- Obtain real logo/workbook; agree PDF and Excel structure (both formats required).
+- Agree the chart's source-revision/draft policy and impersonation safeguards.
+
+Exit: decision register updated with answers or explicit feature deferrals.
+
+## Phase 1 — secure vertical slice
+
+Scaffold only after requested. Establish auth, active accounts, role policies, one
+project, report date creation and draft/validated lifecycle with tests.
+Keep registration off; define SuperAdmin bootstrap/recovery and the three-role policies.
+
+Exit: direct unauthorized requests fail; duplicate reports and stale writes handled;
+one real report can be saved and read back.
+
+## Phase 2 — daily data entry
+
+Build staffing/equipment and chosen Avancement composition.
+Use server-acknowledged saves, optimistic concurrency and derived totals.
+Implement Responsable as a clean read-only layout.
+Connect the time-series dashboard to dated report observations after O19 is settled;
+retain missing-value gaps and exact point/table values.
+
+Exit: real values persist across sessions; phone workflow and server locks verified.
+
+## Phase 3 — photos
+
+Private storage, validated uploads, processing, progress/retry, gallery/viewer,
+caption/unit/selection/order. State online/offline limitations honestly.
+
+Exit: no duplicate photo on retry; private access and late-upload locking tested.
+
+## Phase 4 — history and exports
+
+History/filtering; freeze report revisions; print-specific PDF and real workbook export.
+Use a queue for expensive rendering and reauthorize downloads.
+
+Exit: PDF/Excel match approved revision, unit order and totals; no clipping.
+
+## Phase 5 — administration and hardening
+
+Protected account management, audited structural changes, retention, restore test,
+performance/accessibility review, real iPhone acceptance.
+Implement the requested SuperAdmin support-session feature with approved safeguards,
+effective-user restrictions and dual-identity audit; client simulation is not a release.
+Implement Béton only when defined; keep Croquis removed.
+
+## Practical recommendations
+
+- Favor one deployable Laravel application over a split frontend/backend initially.
+- Use JavaScript/JSX with documented payload shapes, Laravel validation and frontend
+  contract tests to catch report payload mistakes. Optional JSDoc is welcome;
+  TypeScript application source is not part of the chosen stack.
+- Pilot with one complete report and a few real photos before building every setting.
+- Avoid “full offline” in the first release unless it is a genuine requirement.
+- Keep exports separate from interactive UI; optimize each for its actual reader.
+- Freeze accepted fixtures before relying on screenshot-regression tests.
+- Keep production secrets and data out of the documentation repository.
+
+## Hosting checklist to answer before choosing infrastructure
+
+PHP/extensions, Node build environment, database engine/version, queue worker/scheduler,
+private writable storage, PDF renderer dependencies, backup destination, HTTPS/domain,
+upload/body limits, memory/timeouts and expected photo volume.
+Choose retention, RPO/RTO and monitoring ownership with the product owner.

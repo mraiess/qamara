@@ -1,0 +1,74 @@
+# Decision register
+
+This file is authoritative for decision status. Suggestions elsewhere do not imply approval.
+
+## Confirmed
+
+| ID | Decision | Reason/source |
+|---|---|---|
+| D01 | React with JavaScript (JSX) + Laravel/PHP; no TypeScript application source | Explicit user instruction and clarification |
+| D02 | Preserve current project and append alternatives | User requested alternatives at the end |
+| D03 | Reject the giant spreadsheet as final interactive Avancement UI | User: too big, disorganized, uncomfortable to look at |
+| D04 | Remove Croquis | Explicit earlier instruction |
+| D05 | Grues and Autres équipements are distinct groups | Explicit earlier instruction |
+| D06 | Maintain a documentation/design/prototype workspace; no production application scaffold yet | Initial docs-only scope expanded by subsequent explicit browser/FigCraft requests |
+| D07 | SuperAdmin is the website's highest-privilege role | Latest user instruction supersedes the two-actor scope in V1.1/backlog |
+| D08 | SuperAdmin can select and act as a user without knowing their login/password, including actions allowed to that user | User clarification: “play the person he chooses”; Admin actions remain editable, Responsable remains read-only; safeguards pending |
+| D09 | PDF and Excel exports are required for the current release; CSV and editable Word are deferred | Latest user confirmation: “pdf and excel for now”; supersedes complementary/unconfirmed Excel status in V1.1 |
+| D10 | Add a dashboard showing each bloc/villa's progress over time | User explicitly selected “progress over time”; present separate phase series, not an unapproved global average |
+| D11 | Keep explicit desktop and phone preview URLs | User reported desktop appearing as phone; desktop preview now stays a minimum 1200px-wide canvas, phone preview remains phone-sized |
+
+## Open decisions
+
+| ID | Question | Recommended next action |
+|---|---|---|
+| O01 | Avancement A cards, B list/detail, C by stage, or combination? | Review desktop screens 20–22; B is the recommendation, not a selection |
+| O02 | Inertia monolith or separate React SPA/API? | Prefer Laravel’s React/Inertia starter for this small internal app; confirm deployment needs |
+| O03 | Which supported PHP/Laravel/React versions and database? | Check hosting/runtime constraints at scaffold time; lock compatible versions |
+| O04 | Who validates, reopens, sees drafts, exports drafts? | Approve permission and lifecycle matrix before writes/export |
+| O05 | How is global Avancement calculated? | Obtain weights, missing-value rules and rounding; do not assume average |
+| O06 | Is progress cumulative, can it decrease, may stages be out of order? | Confirm before copy-forward or validation rules |
+| O07 | Required Effectifs breakdown? | Brief says team/role/headcount; phone mockup’s P/I/M/P columns are unexplained |
+| O08 | Exact equipment fields and statuses? | Confirm whether “Bon/Non utilisé” maps to “En marche/Maintenance/En panne” |
+| O09 | Actual Béton/armature fields and units? | Obtain original pages; retain placeholder meanwhile |
+| O10 | Official export workbook, logo, PDF format and limits? | Obtain real templates/assets; choose portrait vs landscape explicitly |
+| O11 | Arabic/RTL, number glyphs and final project spelling? | French first; keep future RTL possible |
+| O12 | Site timezone, report cutoff, corrections and retention? | Confirm IANA timezone; do not infer from computer clock |
+| O13 | Offline requirement and upload resume across reloads? | Start online-first; scope durable offline separately |
+| O14 | One site or multiple projects/users with different memberships? | Model project ownership; defer full tenancy framework until needed |
+| O15 | Password reset delivery, mandatory change, MFA and admin recovery? | Define secure administrator-assisted flow |
+| O16 | Photo privacy, GPS/EXIF retention, deletion policy and consent? | Strip unnecessary metadata in derivatives; define original retention |
+| O17 | Impersonation: user consent/notification, duration and protected target accounts? | Actions follow the selected user's permissions; propose short, visibly marked, audited sessions with recent reauthentication/MFA |
+| O18 | What should the required Excel workbook contain, and must it preserve the source layout? | Confirm sheets, photos, formulas and print formatting; PDF and Excel are required, CSV/Word deferred |
+| O19 | Which daily records feed the time-series dashboard: validated only, drafts, corrected revision, date range? | Agree before production queries; prototype history is explicitly synthetic; preserve gaps for missing observations |
+
+## Suggested, not yet approved
+
+One Laravel repository with React/JavaScript (JSX) via Inertia and Vite; Laravel session
+authentication; database-backed queue initially; private media storage; queued exports;
+explicit action classes for validation/copy/export; PostgreSQL or MySQL selected to
+match hosting. Avoid adding Redis, SSR, permission packages or a separate API by default.
+
+## Known design contradictions
+
+- Original Markdown proposed gradients/green at 100%. Later grid requirements:
+  white at 0%, flat cyan at any positive value including 100%, dark text.
+  That later rule governs legacy printed grids, not a mandate to retain the rejected UI.
+- Original brief included Croquis; it is now removed.
+- V1.1/backlog exclude SuperAdmin. D07/D08 are newer user requirements, not claims
+  about the original documents. Formal DOCX/backlog updates remain outstanding.
+- Original “same screen/same print” preference evolved into separate UI/export exploration.
+  Same **data** is mandatory; identical layout is not a settled requirement.
+- Mockups contain conflicting totals (e.g. 38/56/86), photo counts versus visible samples,
+  and sample global 34%. They are not fixtures for production arithmetic.
+- Desktop alternatives are static composition studies; search, tabs, editing, pagination
+  and save controls are not implemented behaviors.
+- New browser demos have in-memory interactions and a shared source, not Laravel
+  authentication, durable data, real chart history or completed PDF/Excel exports.
+  Native phone hotspots navigate frames; they do not execute the browser's form logic.
+
+## Recording a choice
+
+Move an accepted item to Confirmed with date, user rationale, affected screens/docs,
+and test implications. For important architecture changes, add an ADR rather than
+silently rewriting the history.

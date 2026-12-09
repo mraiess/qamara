@@ -1,0 +1,41 @@
+<!doctype html>
+<!-- Throwaway desktop layout preview; shared demo state, no production backend. -->
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#173e30">
+  <title>QAMARA · Aperçu desktop interactif</title>
+  <link rel="stylesheet" href="../shared/app.css">
+  <link rel="stylesheet" href="desktop.css">
+  <link rel="stylesheet" href="../shared/dashboard.css">
+</head>
+<body>
+  <div class="desktop-note">
+    <span>Aperçu desktop · Canevas de 1 200 px minimum · Agrandissez la fenêtre ou faites défiler horizontalement</span>
+    <a href="../phone-browser/">Ouvrir la version téléphone</a>
+  </div>
+  <div class="phone desktop-preview">
+    <div class="prototype">Prototype interactif · Données fictives · Rien n’est envoyé</div>
+    <header class="head">
+      <div class="brand">
+        <span class="mark">SBTH</span>
+        <span class="brand-name">QAMARA BEACHE<br>Journal de chantier</span>
+        <button class="avatar" aria-label="Changer de rôle" onclick="navigate('plus')" id="avatar">A</button>
+      </div>
+      <div class="head-row"><h1 id="title">Accueil</h1><span class="badge" id="role">Admin</span></div>
+    </header>
+    <main class="main" id="main"></main>
+    <nav class="nav" aria-label="Navigation principale" id="nav"></nav>
+    <div role="status" class="toast" hidden id="toast"></div>
+  </div>
+  <dialog id="units-dialog">
+    <div class="row"><h2>Choisir une unité</h2><button aria-label="Fermer" onclick="this.closest('dialog').close()">✕</button></div>
+    <input class="search" aria-label="Rechercher une unité" placeholder="Rechercher un bloc ou une villa" oninput="renderUnits(this.value)">
+    <div class="unit-list" id="unit-list"></div>
+  </dialog>
+  <script src="../shared/app.js"></script>
+  <script src="desktop.js"></script>
+  <script src="../shared/dashboard.js"></script>
+</body>
+</html>
