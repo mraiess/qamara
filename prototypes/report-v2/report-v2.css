@@ -83,3 +83,6 @@
  .report-sheet{position:relative!important;transform:none!important;width:210mm!important;height:297mm!important;box-shadow:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
  .report-sheet .report-body{top:27.78mm;left:24.87mm;right:24.87mm;bottom:26.72mm}
 }
+.report-cranes td{height:145px;overflow-wrap:anywhere;font-size:11px}
+.report-cranes .crane-image-cell{padding:5px}
+.report-cranes img{display:block;width:100%;height:130px;object-fit:contain}

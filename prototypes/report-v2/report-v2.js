@@ -67,6 +67,10 @@ function reportV2Team(team,index,model) {
 }
 
 function reportV2Equipment(kind,model) {
+  if(kind==='grues'){
+    const cranes=model.source?QAMARA_CRANES:state.cranes;
+    return `<div class="report-body"><h2 class="report-title">État des grues</h2><table class="report-equipment report-cranes"><colgroup><col style="width:5%"><col style="width:25%"><col style="width:19%"><col style="width:16%"><col style="width:18%"><col style="width:17%"></colgroup><thead><tr><th>N°</th><th>Photo</th><th>Désignation</th><th>Date d’entrée</th><th>Grutier</th><th>État de marche</th></tr></thead><tbody>${cranes.map((c,i)=>`<tr><td>${i+1}</td><td class="crane-image-cell">${c.photo?`<img src="${reportV2Escape(c.photo)}" alt="Grue ${i+1} · photo fournie">`:''}</td><td>${reportV2Escape(c.designation||'Non renseigné')}</td><td>${c.entryDate?reportV2Escape(reportV2Date(c.entryDate)):'Non renseignée'}</td><td>${reportV2Escape(c.operator||'Non renseigné')}</td><td>${reportV2Escape(model.source?'Non renseigné':machineState['grues'+i]||'En marche')}</td></tr>`).join('')}</tbody></table><p class="source-note" style="margin-top:18px">Photos fournies séparément dans grue/ : Grues 2, 3 et 4. Photo Grue 1 laissée vide. Noms et dates non fournis : à renseigner ; états de démonstration.</p></div>`;
+  }
   const count=kind==='grues'?4:11;
   const title=kind==='grues'?'État des grues':'État des engins et du matériel roulant';
   const operator=kind==='grues'?'Grutier':'Chauffeur / opérateur';

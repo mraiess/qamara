@@ -66,6 +66,9 @@ try:
     }}})['sessionId']
     call('POST',f'/session/{session}/url',{'url':'http://127.0.0.1:8766/report-v2/'})
     ready()
+    assert js("return document.querySelectorAll('.report-cranes img').length")==3
+    assert js("return document.querySelector('.report-cranes tbody tr .crane-image-cell').innerHTML")==''
+    assert js("return [...document.querySelectorAll('.report-cranes img')].every((img,i)=>img.naturalWidth>0 && img.src.endsWith('grue-'+(i+2)+'.jpg'))")
     assert js("return document.querySelectorAll('[data-progress-cell]').length")==110
     assert js("return document.querySelectorAll('[data-report-photo]').length")==41
     assert js("return document.querySelector('[data-headcount-total]').textContent")=='56'
@@ -94,6 +97,18 @@ try:
     call('POST',f'/session/{session}/url',{'url':'http://127.0.0.1:8766/desktop-browser/?report=v2#preview'})
     ready()
     assert js("return document.querySelector('.report-document').dataset.reportMode")=='live'
+    js("navigate('report','grues')")
+    assert js("return document.querySelectorAll('.crane-photo img').length + document.querySelectorAll('img.crane-photo').length")==3
+    js("setCraneField(1,'operator','Grutier test');setCraneField(1,'entryDate','2026-11-30');setCraneField(1,'designation','Grue <test>');navigate('preview')")
+    ready()
+    assert js("return document.querySelector('.report-cranes tbody tr:nth-child(2)').textContent.includes('Grutier test')")
+    assert js("return document.querySelector('.report-cranes tbody tr:nth-child(2)').textContent.includes('30 novembre 2026')")
+    assert js("return document.querySelector('.report-cranes tbody tr:nth-child(2) td:nth-child(3)').children.length")==0
+    js("state.validated=true;navigate('report','grues');setCraneField(1,'operator','Forbidden')")
+    assert js("return state.cranes[1].operator")=='Grutier test'
+    assert js("return [...document.querySelectorAll('.card input')].every(input=>input.readOnly)")
+    js("state.validated=false;navigate('preview')")
+    ready()
     assert js("return document.querySelectorAll('[data-report-photo]').length")==0
     js("state.staff[0]=27;state.progress[0][0]=42;state.progress[1][1]=null;render()")
     ready()

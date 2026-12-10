@@ -9,3 +9,4 @@ vendor/
 .env.*
 .~lock.*#
 ~$*
+prototypes/shared/crane-assets/
