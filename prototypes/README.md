@@ -49,9 +49,11 @@ real A4 pages with the supplied logo/cover imagery, SBTH colors, dynamic staffin
 and progress tables, linked contents and page/date footers. Both form layouts use
 the same print renderer; the former preview remains available with `?report=v1`.
 
-An explicit source-example mode includes 41 photographs from the DOCX. It does not
-replace local uploaded photos or edit form data. The printable example is a 39-page
-browser-generated PDF; production Laravel PDF/Excel jobs remain unimplemented.
+The current reference mode follows the subsequently supplied eight-page PDF,
+including completed equipment names/operators, eight equipment photos and two
+site photos. It does not replace local uploaded photos or edit form data.
+“Générer le rapport PDF” prints the displayed report. The older 39-page Word
+example is preserved; production Laravel PDF/Excel jobs remain unimplemented.
 
 ## Progress-over-time dashboard
 

@@ -10,3 +10,5 @@ vendor/
 .~lock.*#
 ~$*
 prototypes/shared/crane-assets/
+prototypes/shared/equipment-assets/
+prototypes/report-v2/downloads/

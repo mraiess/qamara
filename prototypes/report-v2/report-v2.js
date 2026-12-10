@@ -28,7 +28,7 @@ function reportV2Model() {
   if (reportV2SourceMode || typeof state === 'undefined') {
     return {date:reportV2Reference.date,author:'',staff:[26,16,7,7],
       progress:reportV2Foundation.map(value=>[value,0,0,0,0]),
-      photos:reportV2Reference.photos.map(image=>({url:reportV2Asset(image.file),caption:'',width:image.width,height:image.height})),
+      photos:QAMARA_PDF_PHOTOS.map(photo=>({...photo})),
       source:true,betonInactive:false};
   }
   return {date:state.date,author:'Compte SBTH · Démonstration',staff:[...state.staff],
@@ -71,15 +71,13 @@ function reportV2Equipment(kind,model) {
     const cranes=model.source?QAMARA_CRANES:state.cranes;
     return `<div class="report-body"><h2 class="report-title">État des grues</h2><table class="report-equipment report-cranes"><colgroup><col style="width:5%"><col style="width:25%"><col style="width:19%"><col style="width:16%"><col style="width:18%"><col style="width:17%"></colgroup><thead><tr><th>N°</th><th>Photo</th><th>Désignation</th><th>Date d’entrée</th><th>Grutier</th><th>État de marche</th></tr></thead><tbody>${cranes.map((c,i)=>`<tr><td>${i+1}</td><td class="crane-image-cell">${c.photo?`<img src="${reportV2Escape(c.photo)}" alt="Grue ${i+1} · photo fournie">`:''}</td><td>${reportV2Escape(c.designation||'Non renseigné')}</td><td>${c.entryDate?reportV2Escape(reportV2Date(c.entryDate)):'Non renseignée'}</td><td>${reportV2Escape(c.operator||'Non renseigné')}</td><td>${reportV2Escape(model.source?'Non renseigné':machineState['grues'+i]||'En marche')}</td></tr>`).join('')}</tbody></table><p class="source-note" style="margin-top:18px">Photos fournies séparément dans grue/ : Grues 2, 3 et 4. Photo Grue 1 laissée vide. Noms et dates non fournis : à renseigner ; états de démonstration.</p></div>`;
   }
-  const count=kind==='grues'?4:11;
-  const title=kind==='grues'?'État des grues':'État des engins et du matériel roulant';
-  const operator=kind==='grues'?'Grutier':'Chauffeur / opérateur';
-  const rows=Array.from({length:count},(_,i)=>{
-    const status=model.source?'—':(typeof machineState!=='undefined'?machineState[kind+i]:null)||'En marche';
-    return `<tr><td>${i+1}</td><td class="equipment-photo-placeholder" aria-label="Photo Équipement ${i+1} vide"></td><td>${model.source?'Non renseigné':(kind==='grues'?'Grue':'Équipement')+' '+String(i+1).padStart(2,'0')}</td><td>—</td><td>—</td><td>${reportV2Escape(status)}</td></tr>`;
+  const equipment=model.source?QAMARA_EQUIPMENT_REFERENCE:state.equipment;
+  const rows=equipment.map((item,i)=>{
+    const status=model.source?item.status:machineState['engins'+i]||item.status;
+    return `<tr><td>${i+1}</td><td class="equipment-photo-cell">${item.photo?`<img src="${reportV2Escape(item.photo)}" alt="${reportV2Escape(item.designation)}">`:''}</td><td>${reportV2Escape(item.designation||'Non renseigné')}</td><td>${item.entryDate?reportV2Escape(reportV2Date(item.entryDate)):'—'}</td><td>${reportV2Escape(item.operator||'—')}</td><td>${reportV2Escape(status)}</td></tr>`;
   }).join('');
-  return `<div class="report-body"><h2 class="report-title">${title}</h2><table class="report-equipment"><colgroup><col style="width:5%"><col style="width:20%"><col style="width:22%"><col style="width:15%"><col style="width:20%"><col style="width:18%"></colgroup><thead><tr><th>N°</th><th>Photo</th><th>Désignation</th><th>Date d’entrée</th><th>${operator}</th><th>État de marche</th></tr></thead><tbody>${rows}</tbody></table>
-    <p class="source-note" style="margin-top:18px">${model.source?'Le document Word ne fournit pas ces fiches détaillées. Les champs manquants restent non renseignés.':'Désignations et états de démonstration. Opérateurs et dates d’entrée non renseignés.'}</p></div>`;
+  return `<div class="report-body"><h2 class="report-title">État des engins et du matériel roulant</h2><table class="report-equipment report-engins"><colgroup><col style="width:5%"><col style="width:20%"><col style="width:22%"><col style="width:15%"><col style="width:20%"><col style="width:18%"></colgroup><thead><tr><th>N°</th><th>Photo</th><th>Désignation</th><th>Date d’entrée</th><th>Chauffeur / opérateur</th><th>État de marche</th></tr></thead><tbody>${rows}</tbody></table>
+    <p class="source-note equipment-source">${reportV2Escape(QAMARA_EQUIPMENT_SOURCE)}</p></div>`;
 }
 
 function reportV2ProgressTable(model,start,end) {
@@ -92,9 +90,9 @@ function reportV2Document(model) {
   const photoGroups=reportV2PhotoGroups(model.photos);
   const pages=[];
   const cover=`<svg class="cover-wave" viewBox="0 0 794 805" aria-hidden="true"><path fill="#A9CE91" d="M0 0H794V741C525 806 275 790 125 764 68 756 25 748 0 741Z"/><path fill="#ffffff" fill-opacity=".3" d="M125 764C300 790 550 805 794 710V741C550 805 305 803 125 764Z"/></svg>
-    <img class="cover-logo" src="${reportV2Asset(reportV2Reference.logo.file)}" alt="SBTH Construction">
+    <img class="cover-logo" src="../shared/equipment-assets/logo.jpg" alt="SBTH Construction">
     <div class="cover-heading"><h1>QAMARA BEACHE</h1><div class="cover-company">Spécial Bâtiment Travaux Hajji</div><div class="cover-author">Réalisé par :${model.author?'<br>'+reportV2Escape(model.author):''}</div></div>
-    <img class="cover-photo" src="${reportV2Asset(reportV2Reference.cover.file)}" alt="Vue du projet QAMARA BEACHE">
+    <img class="cover-photo" src="../shared/equipment-assets/cover.jpg" alt="Vue du projet QAMARA BEACHE">
     <div class="cover-date">Rapport journalier de chantier<span>${reportV2Escape(reportV2Date(model.date))}</span></div>`;
   pages.push(reportV2Page(cover,1,model.date,'report-cover','cover'));
   const toc=[['Effectifs du Chantier',3],['État des grues',4],['État des engins et du matériel roulant',5],
@@ -125,10 +123,11 @@ function reportV2View() {
   legacy.searchParams.set('report','v1');
   legacy.hash='preview';
   return `<section class="report-v2">
-    <div class="report-controls"><label class="field report-select"><span>Données de l’aperçu V2</span><select aria-label="Données de l’aperçu V2" onchange="reportV2SourceMode=this.value==='source';reportV2Refresh()"><option value="live" ${!model.source?'selected':''} ${typeof state==='undefined'?'disabled':''}>Données saisies dans cette démonstration</option><option value="source" ${model.source?'selected':''}>Exemple du DOCX · 30 novembre 2026 · 41 photos</option></select></label>
-      <button class="btn primary" onclick="printReportV2()">Imprimer / Enregistrer en PDF</button>
+    <div class="report-controls"><label class="field report-select"><span>Données de l’aperçu V2</span><select aria-label="Données de l’aperçu V2" onchange="reportV2SourceMode=this.value==='source';reportV2Refresh()"><option value="live" ${!model.source?'selected':''} ${typeof state==='undefined'?'disabled':''}>Données saisies dans cette démonstration</option><option value="source" ${model.source?'selected':''}>PDF fourni · 30 novembre 2026 · 8 pages</option></select></label>
+      <button class="btn primary" onclick="downloadProvidedReport()">Générer le rapport PDF</button>
       <button class="btn outline" onclick="reportV2ActualSize=!reportV2ActualSize;reportV2Fit()">${reportV2ActualSize?'Ajuster à l’écran':'Ajuster / Taille A4'}</button></div>
-    <div class="report-notice"><strong>Rapport V2 · Gabarit inspiré du document Word fourni.</strong><br>${model.source?'Exemple de référence : photos extraites du DOCX et valeurs de sa matrice, sans modifier vos saisies.':'Données locales de la démonstration : vos effectifs, les 22 unités et vos photos.'} Couverture, en-têtes, pieds de page et tableaux reconstruits en HTML. Six sections, sans Croquis ; les rubriques non fournies dans le DOCX sont signalées.</div>
+    <div class="report-notice"><strong>Rapport V2 · Modèle du PDF QAMARA_BEACHE_Rapport_Engins_Complets.</strong><br>${model.source?'Référence fournie : 8 pages, 11 équipements et 2 photos de chantier, sans modifier vos saisies.':'Données locales : vos effectifs, les 22 unités et vos photos, avec le catalogue du PDF fourni.'} Les états des équipements proviennent d’une source historique et ne confirment pas leur état actuel.</div>
+    <div class="report-notice">« Générer le rapport PDF » télécharge le PDF fourni du 30 novembre 2026, sans reprendre les modifications locales affichées dans l’aperçu.</div>
     <div class="report-progress" id="report-v2-readiness" role="status">Chargement des pages et des images…</div>
     <div class="report-document" data-report-version="2" data-report-mode="${model.source?'source':'live'}">${reportV2Document(model)}</div>
     <p class="report-version-link"><a href="${reportV2Escape(legacy.href)}">Ouvrir l’ancien aperçu V1</a> · Étude de rendu, sans génération serveur ni stockage.</p>
@@ -178,6 +177,14 @@ function printReportV2() {
     return;
   }
   window.print();
+}
+function downloadProvidedReport() {
+  const link=document.createElement('a');
+  link.href='../report-v2/downloads/QAMARA_BEACHE_Rapport_Engins_Complets.pdf';
+  link.download='QAMARA_BEACHE_Rapport_Engins_Complets.pdf';
+  document.body.append(link);
+  link.click();
+  link.remove();
 }
 function reportV2Refresh() {
   if (typeof state!=='undefined' && typeof render==='function') render();

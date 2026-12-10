@@ -1,5 +1,31 @@
 # Report preview V2 — SBTH Word reference
 
+## Current model — supplied PDF (10 December 2026)
+
+The latest preview now follows `QAMARA_BEACHE_Rapport_Engins_Complets.pdf`:
+eight reference pages, completed equipment labels/operators, eight equipment
+photos, cropped crane photos 2–4 and two site photos. Crane 1 and equipment
+photo cells 6–8 stay empty. The historical equipment provenance note is retained.
+
+- [Current preview](http://localhost:8766/report-v2/).
+- [New generated example](QAMARA_Rapport_Modele_Engins_Complets.pdf).
+- Asset provenance and private regeneration:
+  [equipment assets](../shared/equipment-assets.README.md).
+
+“Générer le rapport PDF” opens browser printing for the displayed report.
+Choose “Save as PDF” with A4 and no browser headers/footers. The standalone
+reference has eight pages; browser live mode uses current form values and uploaded
+site photos, so its page count may grow. The selector explicitly distinguishes the
+supplied PDF example from live entries. Equipment edits feed live output.
+
+The new compact example is approximately 1 MB. Its text/tables remain searchable;
+images are optimized local derivatives, not full-page screenshots. This is still
+browser printing, not a Laravel download service or a guaranteed pixel-identical
+rendering. The original supplied PDF and previous generated PDFs are preserved.
+
+The following notes describe the earlier Word-derived study; its 39-page example
+is retained as a previous artifact, not the current default reference.
+
 Versioned print-template study based on
 `docs/sources/Rapport_Journalier QAMARA.docx`. The source DOCX is unchanged.
 

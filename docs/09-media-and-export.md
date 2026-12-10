@@ -26,6 +26,13 @@ Late retries cannot mutate validated report content silently.
 
 ## Export design status
 
+- Latest reference (10 December 2026): user-supplied
+  `QAMARA_BEACHE_Rapport_Engins_Complets.pdf`. The current browser renderer follows
+  its eight-page example and filled equipment table, including eight equipment
+  photos and two site photos. Historical statuses retain their provenance warning.
+  Prior Word-derived PDFs are preserved. Live reports still use entered values and
+  uploaded daily photos; the example is an explicitly separate mode.
+
 - Full PDF is the priority deliverable (V1.1 / US35–US43), including cover, accurate
   contents, six sections without Croquis, separate Grues/Engins tables and photos.
 - Latest user confirmation requires **PDF and Excel** for the current release,

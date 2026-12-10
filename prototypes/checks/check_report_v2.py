@@ -66,13 +66,23 @@ try:
     }}})['sessionId']
     call('POST',f'/session/{session}/url',{'url':'http://127.0.0.1:8766/report-v2/'})
     ready()
+    download_path='/report-v2/downloads/QAMARA_BEACHE_Rapport_Engins_Complets.pdf'
+    with urllib.request.urlopen('http://127.0.0.1:8766'+download_path) as response:
+        assert hashlib.sha256(response.read()).hexdigest()=='fbe267e51adbab488dda39685490029f040c2a4fd85c777cddfe87b0cf418fc3'
+    js("""window.downloadsRequested=[];
+      HTMLAnchorElement.prototype.click=function(){window.downloadsRequested.push({href:this.getAttribute('href'),name:this.download})};
+      document.querySelector('button[onclick="downloadProvidedReport()"]').click();""")
+    assert js("return window.downloadsRequested[0].name")=='QAMARA_BEACHE_Rapport_Engins_Complets.pdf'
     assert js("return document.querySelectorAll('.report-cranes img').length")==3
-    assert js("return document.querySelectorAll('.equipment-photo-placeholder').length")==11
-    assert js("return [...document.querySelectorAll('.equipment-photo-placeholder')].every(cell=>cell.innerHTML==='')")
+    assert js("return document.querySelectorAll('.report-engins tbody tr').length")==11
+    assert js("return document.querySelectorAll('.equipment-photo-cell img').length")==8
+    assert js("return document.querySelectorAll('.equipment-photo-cell:empty').length")==3
+    assert js("return document.querySelector('.report-engins').textContent.includes('KHTIBARI MOHAMED')")
     assert js("return document.querySelector('.report-cranes tbody tr .crane-image-cell').innerHTML")==''
-    assert js("return [...document.querySelectorAll('.report-cranes img')].every((img,i)=>img.naturalWidth>0 && img.src.endsWith('grue-'+(i+2)+'.jpg'))")
+    assert js("return [...document.querySelectorAll('.report-cranes img')].every((img,i)=>img.naturalWidth>0 && img.src.endsWith('crane-'+(i+2)+'.jpg'))")
     assert js("return document.querySelectorAll('[data-progress-cell]').length")==110
-    assert js("return document.querySelectorAll('[data-report-photo]').length")==41
+    assert js("return document.querySelectorAll('[data-report-photo]').length")==2
+    assert js("return document.querySelectorAll('.report-sheet').length")==8
     assert js("return document.querySelector('[data-headcount-total]').textContent")=='56'
     assert js("return document.querySelector('[data-unit=\"2\"][data-stage=\"0\"]').textContent")=='0 %'
     assert js("return document.querySelectorAll('.report-sheet[data-report-section=\"grues\"]').length")==1
@@ -82,23 +92,42 @@ try:
     assert js("return [...document.querySelectorAll('[data-toc-page]')].every(a=>document.getElementById('report-page-'+a.dataset.tocPage))")
     overflow=js("return [...document.querySelectorAll('.report-body')].filter(n=>n.scrollHeight>n.clientHeight+1).map(n=>n.closest('.report-sheet').dataset.reportPage)")
     assert not overflow, f'Content overflows pages: {overflow}'
-    for page,name in [(1,'cover.png'),(2,'contents.png'),(3,'effectifs.png'),(7,'avancement.png'),(8,'photos.png')]:
+    for page,name in [(1,'cover.png'),(2,'contents.png'),(3,'effectifs.png'),(4,'grues.png'),(5,'engins.png'),(7,'avancement.png'),(8,'photos.png')]:
         screenshot(f'#report-page-{page}',name)
     count=js("return document.querySelectorAll('.report-sheet').length")
     pdf=call('POST',f'/session/{session}/goog/cdp/execute',{'cmd':'Page.printToPDF','params':{
         'printBackground':True,'preferCSSPageSize':True,'displayHeaderFooter':False,
         'marginTop':0,'marginRight':0,'marginBottom':0,'marginLeft':0}})
-    sample=OUT/'QAMARA_Rapport_V2_Exemple_2026-11-30.pdf'
+    sample=OUT/'QAMARA_Rapport_Modele_Engins_Complets.pdf'
     sample.write_bytes(base64.b64decode(pdf['data']))
     info=subprocess.run(['pdfinfo',str(sample)],capture_output=True,text=True,check=True).stdout
     assert int(re.search(r'^Pages:\s+(\d+)',info,re.M).group(1))==count, info
     assert 'A4' in info, info
     text=subprocess.run(['pdftotext',str(sample),'-'],capture_output=True,text=True,check=True).stdout
     assert 'QAMARA BEACHE' in text and 'SOMMAIRE' in text and 'BLOC A' in text
+    assert all(label in text for label in ['PELLE CAT 320D','POMPE BETON','HABCHAOUI','23/08/2025'])
+    assert sample.stat().st_size<5*1024*1024, 'PDF unexpectedly large'
     assert 'Données de l’aperçu' not in text and 'Croquis' not in text
     call('POST',f'/session/{session}/url',{'url':'http://127.0.0.1:8766/desktop-browser/?report=v2#preview'})
     ready()
     assert js("return document.querySelector('.report-document').dataset.reportMode")=='live'
+    js("""navigate('exports');window.downloadsRequested=[];
+      HTMLAnchorElement.prototype.click=function(){window.downloadsRequested.push(this.getAttribute('href'))};
+      document.querySelector('button[onclick="downloadProvidedReport()"]').click();""")
+    assert js("return window.downloadsRequested[0]")=='../report-v2/downloads/QAMARA_BEACHE_Rapport_Engins_Complets.pdf'
+    js("navigate('preview')")
+    ready()
+    js("navigate('report','engins')")
+    assert js("return document.querySelectorAll('img.crane-photo').length")==8
+    js("setEquipmentField(0,'operator','Opérateur test');machineState.engins0='En panne';navigate('preview')")
+    ready()
+    assert js("return document.querySelector('.report-engins tbody tr').textContent.includes('Opérateur test')")
+    assert js("return document.querySelector('.report-engins tbody tr').textContent.includes('En panne')")
+    js("window.print=()=>window.reportPrintRequested=true;printReportV2()")
+    assert js("return window.reportPrintRequested===true")
+    js("state.validated=true;setEquipmentField(0,'operator','Forbidden')")
+    assert js("return state.equipment[0].operator")=='Opérateur test'
+    js("state.validated=false")
     js("navigate('report','grues')")
     assert js("return document.querySelectorAll('.crane-photo img').length + document.querySelectorAll('img.crane-photo').length")==3
     js("setCraneField(1,'operator','Grutier test');setCraneField(1,'entryDate','2026-11-30');setCraneField(1,'designation','Grue <test>');navigate('preview')")
@@ -125,11 +154,12 @@ try:
     call('POST',f'/session/{session}/window/rect',{'width':390,'height':844})
     ready()
     assert js('return document.documentElement.scrollWidth<=innerWidth')
+    assert js("return !!document.querySelector('button[onclick=\"downloadProvidedReport()\"]')")
     assert js("return Number(getComputedStyle(document.querySelector('.report-document')).getPropertyValue('--report-scale'))")<1
     call('POST',f'/session/{session}/url',{'url':'http://127.0.0.1:8766/desktop-browser/?report=v1#preview'})
     assert js("return !!document.querySelector('.preview-paper') && !document.querySelector('.report-document')")
     assert hashlib.sha256(SOURCE.read_bytes()).hexdigest()==before
-    print(f'PASS: source unchanged; V2 has {count} A4 pages/41 reference photos/110 percentages; '
+    print(f'PASS: source unchanged; V2 has {count} A4 pages/2 reference photos/110 percentages; '
           'TOC/section/bounds checks; live values and unknowns; safe captions; phone fit; V1 preserved.')
     print('Source-example PDF:',sample)
 finally:
