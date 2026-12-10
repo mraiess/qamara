@@ -114,7 +114,7 @@ try:
     js("""navigate('exports');window.downloadsRequested=[];
       HTMLAnchorElement.prototype.click=function(){window.downloadsRequested.push(this.getAttribute('href'))};
       document.querySelector('button[onclick="downloadProvidedReport()"]').click();""")
-    assert js("return window.downloadsRequested[0]")=='../report-v2/downloads/QAMARA_BEACHE_Rapport_Engins_Complets.pdf'
+    assert js("return window.downloadsRequested[0]")=='downloads/QAMARA_BEACHE_Rapport_Engins_Complets.pdf'
     js("navigate('preview')")
     ready()
     js("navigate('report','engins')")

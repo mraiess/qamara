@@ -6,15 +6,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#173e30">
   <title>QAMARA · Aperçu desktop interactif</title>
-  <link rel="stylesheet" href="../shared/app.css">
+  <link rel="stylesheet" href="app.css">
   <link rel="stylesheet" href="desktop.css">
-  <link rel="stylesheet" href="../shared/dashboard.css">
-  <link rel="stylesheet" href="../report-v2/report-v2.css">
+  <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="report-v2.css">
 </head>
 <body>
   <div class="desktop-note">
     <span>Aperçu desktop · Canevas de 1 200 px minimum · Agrandissez la fenêtre ou faites défiler horizontalement</span>
-    <a href="../phone-browser/">Ouvrir la version téléphone</a>
+    <a href="#home" onclick="navigate('home');return false">Accueil du projet</a>
   </div>
   <div class="phone desktop-preview">
     <div class="prototype">Prototype interactif · Données fictives · Rien n’est envoyé</div>
@@ -35,12 +35,12 @@
     <input class="search" aria-label="Rechercher une unité" placeholder="Rechercher un bloc ou une villa" oninput="renderUnits(this.value)">
     <div class="unit-list" id="unit-list"></div>
   </dialog>
-  <script src="../shared/cranes.js"></script>
-  <script src="../shared/equipment-reference.js"></script>
-  <script src="../shared/app.js"></script>
-  <script src="../report-v2/reference-data.js"></script>
-  <script src="../report-v2/report-v2.js"></script>
+  <script src="cranes.js"></script>
+  <script src="equipment-reference.js"></script>
+  <script src="app.js"></script>
+  <script src="reference-data.js"></script>
+  <script src="report-v2.js"></script>
   <script src="desktop.js"></script>
-  <script src="../shared/dashboard.js"></script>
+  <script src="dashboard.js"></script>
 </body>
 </html>

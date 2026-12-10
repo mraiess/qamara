@@ -25,7 +25,17 @@ HTML files with their sibling assets, but use the server for consistent linking.
 
 ## Shared source
 
-Both entry pages load `shared/app.css` and `shared/app.js` for the existing demo
+The desktop folder is now also a self-contained copyable website. Its CSS/JS are
+beside `desktop-browser/index.html`; all images and the PDF download stay within
+that directory. See [desktop deployment notes](desktop-browser/README.md).
+After changing shared sources, refresh its local copies:
+
+```bash
+python3 prototypes/checks/sync_desktop_bundle.py
+```
+
+The phone entry loads `shared/app.css` and `shared/app.js`; desktop loads local
+generated copies of the same files for the existing demo
 forms, data and state. Desktop-only composition stays in `desktop-browser/desktop.js`
 and `desktop.css`. Charts load `shared/dashboard.js` and `dashboard.css`.
 Edit shared behavior once; each browser tab still owns independent in-memory state.
@@ -52,7 +62,9 @@ the same print renderer; the former preview remains available with `?report=v1`.
 The current reference mode follows the subsequently supplied eight-page PDF,
 including completed equipment names/operators, eight equipment photos and two
 site photos. It does not replace local uploaded photos or edit form data.
-“Générer le rapport PDF” prints the displayed report. The older 39-page Word
+“Générer le rapport PDF” directly downloads the supplied PDF, unchanged,
+from a local relative URL. It is a fixed reference file, not an export of local
+edits. The older 39-page Word
 example is preserved; production Laravel PDF/Excel jobs remain unimplemented.
 
 ## Progress-over-time dashboard

@@ -1,4 +1,5 @@
 import base64
+import os
 import json
 import subprocess
 import time
@@ -44,11 +45,27 @@ try:
         'browserName': 'chrome', 'goog:chromeOptions': {'binary': '/usr/bin/chromium',
         'args': ['--headless=new', '--no-sandbox', '--disable-dev-shm-usage', '--window-size=1440,1080']}
     }}})['sessionId']
-    call('POST', f'/session/{session}/url', {'url': 'http://127.0.0.1:8766/desktop-browser/'})
+    url = os.environ.get('QAMARA_DESKTOP_URL', 'http://127.0.0.1:8766/desktop-browser/')
+    call('POST', f'/session/{session}/url', {'url': url})
     assert js("return getComputedStyle(document.querySelector('.phone')).display") == 'grid'
     assert js("return !!document.querySelector('.home-grid')")
     assert js('return document.documentElement.scrollWidth<=innerWidth')
-    out = Path(__file__).resolve().parents[1] / 'desktop-browser'
+    js("navigate('preview')")
+    call('POST', f'/session/{session}/execute/async', {'script': """
+      const done=arguments[0];
+      Promise.all([...document.querySelectorAll('.report-document img')].map(img=>img.decode().catch(()=>null)))
+        .then(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>done(true))));
+    """, 'args': []})
+    assert js("return [...document.querySelectorAll('.report-document img')].every(img=>img.naturalWidth>0)")
+    assert js("return document.querySelectorAll('.report-engins tbody tr').length") == 11
+    js("""window.pdfRequested=null;HTMLAnchorElement.prototype.click=function(){window.pdfRequested=this.href};
+      document.querySelector('button[onclick="downloadProvidedReport()"]').click()""")
+    pdf_url=js("return window.pdfRequested")
+    with urllib.request.urlopen(pdf_url) as response:
+        assert response.read().startswith(b'%PDF-')
+    js("navigate('home')")
+    out = Path(__file__).resolve().parents[1] / 'desktop-browser/previews'
+    out.mkdir(exist_ok=True)
     out.joinpath('desktop-home.png').write_bytes(base64.b64decode(call('GET', f'/session/{session}/screenshot')))
     click('.hero button')
     click('.strip button:nth-child(5)')

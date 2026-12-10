@@ -12,8 +12,15 @@ photo cells 6–8 stay empty. The historical equipment provenance note is retain
 - Asset provenance and private regeneration:
   [equipment assets](../shared/equipment-assets.README.md).
 
-“Générer le rapport PDF” opens browser printing for the displayed report.
-Choose “Save as PDF” with A4 and no browser headers/footers. The standalone
+Update: “Générer le rapport PDF” now downloads an exact local copy of the
+user-supplied PDF from `downloads/QAMARA_BEACHE_Rapport_Engins_Complets.pdf`,
+on both website layouts, the exports screen and the standalone preview.
+This fixed download does not incorporate edits made in the live preview.
+The downloaded file retains the original size (approximately 14 MB); it is not
+the smaller reconstructed example. The downloads directory is ignored by Git.
+Copy the supplied PDF there when transferring the website privately.
+
+The standalone
 reference has eight pages; browser live mode uses current form values and uploaded
 site photos, so its page count may grow. The selector explicitly distinguishes the
 supplied PDF example from live entries. Equipment edits feed live output.

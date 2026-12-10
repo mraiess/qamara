@@ -24,7 +24,11 @@ def check():
         path = ROOT / 'prototypes' / name / 'index.html'
         text = path.read_text()
         assert '<style>' not in text and '<script>' not in text, f'Duplicated inline code: {path}'
-        assert '../shared/app.js' in text and '../shared/app.css' in text, path
+        if name == 'phone-browser':
+            assert '../shared/app.js' in text and '../shared/app.css' in text, path
+        else:
+            assert 'src="app.js"' in text and 'href="app.css"' in text, path
+            assert '../' not in text, f'Desktop entry depends on parent folder: {path}'
         for asset in re.findall(r'(?:src|href)="([^"]+)"', text):
             if ':' in asset or asset.startswith(('?', '#')):
                 continue

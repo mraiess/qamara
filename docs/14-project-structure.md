@@ -5,6 +5,12 @@ recommendation, not scaffolded code or an approved Inertia decision.
 
 ## Current workspace
 
+Desktop portability update: `prototypes/desktop-browser/` is self-contained.
+Its CSS/JS files sit beside `index.html`; assets and PDF downloads live in local
+subfolders. Copy the whole directory for private static hosting. Shared sources
+remain maintained under `prototypes/shared/` and `prototypes/report-v2/`;
+`prototypes/checks/sync_desktop_bundle.py` refreshes the desktop copies.
+
 ```text
 qamara-platform/
 ├── AGENTS.md

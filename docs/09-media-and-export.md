@@ -26,6 +26,11 @@ Late retries cannot mutate validated report content silently.
 
 ## Export design status
 
+- Latest button behavior: the user requested direct download of the supplied PDF
+  from the full website. Both layouts and the preview now download its exact bytes.
+  This fixed prototype download is distinct from dynamic production PDF generation
+  and does not incorporate local edits. The file is kept locally, outside Git.
+
 - Latest reference (10 December 2026): user-supplied
   `QAMARA_BEACHE_Rapport_Engins_Complets.pdf`. The current browser renderer follows
   its eight-page example and filled equipment table, including eight equipment
