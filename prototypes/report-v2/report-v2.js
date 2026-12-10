@@ -76,9 +76,9 @@ function reportV2Equipment(kind,model) {
   const operator=kind==='grues'?'Grutier':'Chauffeur / opérateur';
   const rows=Array.from({length:count},(_,i)=>{
     const status=model.source?'—':(typeof machineState!=='undefined'?machineState[kind+i]:null)||'En marche';
-    return `<tr><td>${i+1}</td><td>${model.source?'Non renseigné':(kind==='grues'?'Grue':'Équipement')+' '+String(i+1).padStart(2,'0')}</td><td>—</td><td>—</td><td>${reportV2Escape(status)}</td></tr>`;
+    return `<tr><td>${i+1}</td><td class="equipment-photo-placeholder" aria-label="Photo Équipement ${i+1} vide"></td><td>${model.source?'Non renseigné':(kind==='grues'?'Grue':'Équipement')+' '+String(i+1).padStart(2,'0')}</td><td>—</td><td>—</td><td>${reportV2Escape(status)}</td></tr>`;
   }).join('');
-  return `<div class="report-body"><h2 class="report-title">${title}</h2><table class="report-equipment"><colgroup><col style="width:6%"><col style="width:29%"><col style="width:17%"><col style="width:26%"><col style="width:22%"></colgroup><thead><tr><th>N°</th><th>Désignation</th><th>Date d’entrée</th><th>${operator}</th><th>État de marche</th></tr></thead><tbody>${rows}</tbody></table>
+  return `<div class="report-body"><h2 class="report-title">${title}</h2><table class="report-equipment"><colgroup><col style="width:5%"><col style="width:20%"><col style="width:22%"><col style="width:15%"><col style="width:20%"><col style="width:18%"></colgroup><thead><tr><th>N°</th><th>Photo</th><th>Désignation</th><th>Date d’entrée</th><th>${operator}</th><th>État de marche</th></tr></thead><tbody>${rows}</tbody></table>
     <p class="source-note" style="margin-top:18px">${model.source?'Le document Word ne fournit pas ces fiches détaillées. Les champs manquants restent non renseignés.':'Désignations et états de démonstration. Opérateurs et dates d’entrée non renseignés.'}</p></div>`;
 }
 

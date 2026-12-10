@@ -67,6 +67,8 @@ try:
     call('POST',f'/session/{session}/url',{'url':'http://127.0.0.1:8766/report-v2/'})
     ready()
     assert js("return document.querySelectorAll('.report-cranes img').length")==3
+    assert js("return document.querySelectorAll('.equipment-photo-placeholder').length")==11
+    assert js("return [...document.querySelectorAll('.equipment-photo-placeholder')].every(cell=>cell.innerHTML==='')")
     assert js("return document.querySelector('.report-cranes tbody tr .crane-image-cell').innerHTML")==''
     assert js("return [...document.querySelectorAll('.report-cranes img')].every((img,i)=>img.naturalWidth>0 && img.src.endsWith('grue-'+(i+2)+'.jpg'))")
     assert js("return document.querySelectorAll('[data-progress-cell]').length")==110
