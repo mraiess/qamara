@@ -1,0 +1,25 @@
+/* QAMARA tokens de base (source: docs/03-design-tokens.md + prototypes/shared/app.css).
+   Règle: respecter l'aperçu de référence avant d'introduire de nouveaux styles. */
+:root {
+  --color-brand-primary: #548235;
+  --color-brand-dark: #173e30;
+  --color-navy: #203764;
+  --color-cyan: #00b0f0;
+  --color-ink: #23372e;
+  --color-muted: #68776e;
+  --color-line: #e0e7df;
+  --color-bg: #f4f6f2;
+  --color-surface: #ffffff;
+  --color-soft: #edf3e8;
+
+  --font-sans: Inter, Arial, sans-serif;
+  --radius-sm: 7px;
+  --radius-md: 12px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --focus-ring: 3px solid var(--color-cyan);
+}

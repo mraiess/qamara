@@ -18,6 +18,9 @@ This file is authoritative for decision status. Suggestions elsewhere do not imp
 | D10 | Add a dashboard showing each bloc/villa's progress over time | User explicitly selected “progress over time”; present separate phase series, not an unapproved global average |
 | D11 | Keep explicit desktop and phone preview URLs | User reported desktop appearing as phone; desktop preview now stays a minimum 1200px-wide canvas, phone preview remains phone-sized |
 | D12 | Deliver a new report-preview version using the supplied Word report's presentation | User requested the generated report look like `Rapport_Journalier QAMARA.docx`; V2 reconstructs the layout while keeping six sections/no Croquis and retains V1 |
+| D13 | Start the React/JavaScript frontend in `qamara-main/app/` using Vite, with the existing desktop preview as the visual reference; Dev A owns frontend, Dev B owns Laravel/data | User approval on 2026-12-12: “alors commance”; add explanatory comments for the other developer. This supersedes D06's no-scaffold boundary for frontend only; O01 and the Laravel transport/deployment decisions remain open |
+| D14 | The deliverable is the production application, not a demo; fixtures and role simulations are development tools only | User clarification on 2026-12-13. Keep production builds free of fictitious accounts/reports and the private reference PDF; do not present local state as persistence. D13's frontend/backend ownership remains unchanged; transport O02 still needs confirmation |
+| D15 | Finish Dev A's page structures even when data is missing, explicitly identifying missing fields/data and unavailable server actions | User instruction on 2026-12-13. Build reusable screens with empty states and proposed fields clearly marked, without waiting for backend transport. This does not select Avancement A/B/C or approve open business/security rules |
 
 ## Open decisions
 

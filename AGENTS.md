@@ -4,6 +4,23 @@ This workspace contains documentation, browser prototypes and native designs,
 not a production application.
 Read [README.md](README.md) and [decisions](docs/02-decisions.md) before implementing.
 
+## First question when checking the project
+
+When the user asks to check or review the project, consult O01 in
+`docs/02-decisions.md` first. While the Avancement direction remains unselected,
+ask this before presenting the project review or starting new implementation:
+
+> Quel affichage final souhaitez-vous pour Avancement ?
+> **A** : cartes de bâtiments avec cinq barres de progression.
+> **B** : liste de bâtiments + panneau de détail pour saisir les cinq phases.
+> **C** : sélection d’une phase + progression de tous les bâtiments.
+> Une combinaison est aussi possible. **Je recommande B**, car vous avez rejeté
+> le grand tableau. Souhaitez-vous retenir B ?
+
+B is a recommendation, not an approved choice. Once the user selects a direction,
+record it in the decision register and stop asking this question on later reviews.
+Layout details: [Avancement alternatives](docs/04-ux.md#avancement-alternatives-awaiting-selection).
+
 ## Working rules
 
 - Use React with JavaScript (JSX) and Laravel/PHP. Frontend application files use

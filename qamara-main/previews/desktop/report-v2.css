@@ -1,0 +1,93 @@
+/* Versioned print-specific study. Geometry and palette reconstructed from the DOCX. */
+.report-v2{width:100%;min-width:0;margin:0 auto;color:#111}
+.report-controls{max-width:1000px;margin:0 auto 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-family:Arial,sans-serif}
+.report-controls .btn{width:auto;flex:1 1 180px;font-size:13px}
+.report-controls .report-select{flex:1 1 270px;margin:0}
+.report-controls select{font-size:14px!important}
+.report-notice,.report-progress{max-width:1000px;margin:0 auto 16px;font:12px/1.5 Arial,sans-serif;padding:12px 14px;background:#edf3e8;border-left:3px solid #548235;color:#3c5730}
+.report-progress{padding:7px 12px;background:white;border-left-color:#203764}
+.report-document{width:100%;max-width:794px;overflow-x:auto;overflow-y:hidden;margin:auto;--report-scale:1}
+.report-frame{position:relative;width:calc(794px * var(--report-scale));height:calc(1123px * var(--report-scale));margin:0 auto 24px}
+.report-sheet{position:absolute;left:0;top:0;width:794px;height:1123px;transform:scale(var(--report-scale));transform-origin:top left;background:white;overflow:hidden;box-shadow:0 3px 15px #132c2220;font-family:Arial,sans-serif;font-size:14px;line-height:1.4;color:#111;text-align:left}
+.report-sheet *{box-sizing:border-box}
+.report-sheet p{margin:0 0 12px}
+.report-sheet .report-body{position:absolute;top:105px;left:94px;right:94px;bottom:101px}
+.report-sheet .report-header{position:absolute;top:42px;left:60px;right:64px;height:27px;background:#006600;color:white;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-family:Georgia,'Times New Roman',serif;font-size:19px;font-style:italic}
+.report-header .page-no{font-family:Arial,sans-serif;font-size:12px;font-style:normal}
+.report-sheet .report-footer{position:absolute;bottom:37px;left:94px;right:94px;display:flex;justify-content:space-between;gap:12px;font-family:Arial,sans-serif;font-size:15px;font-weight:600;line-height:1.2}
+.report-footer-mark{position:absolute;right:20px;bottom:0;width:8px;height:72px;background:linear-gradient(to bottom,#70ad47 0 20px,transparent 20px 25px,#70ad47 25px 45px,transparent 45px 50px,#70ad47 50px)}
+.report-sheet .report-title{font-family:Georgia,'Times New Roman',serif;font-size:25px;color:#385623;font-weight:700;margin:0 0 25px;line-height:1.25}
+.report-sheet .source-note{font-size:12px;color:#626262;line-height:1.45}
+.report-cover .cover-wave{position:absolute;left:0;top:0;width:794px;height:805px;fill:none;stroke:none}
+.report-cover .cover-logo{position:absolute;left:297px;top:48px;width:200px;height:200px;object-fit:contain}
+.report-cover .cover-heading{position:absolute;left:47px;top:273px;width:700px;text-align:center;font-family:'Book Antiqua','Palatino Linotype',Palatino,Georgia,serif;color:#385623}
+.report-cover h1{font-family:inherit;font-size:48px;font-weight:400;letter-spacing:0;line-height:1.2;margin:0 0 12px}
+.report-cover .cover-company{font-size:17px}
+.report-cover .cover-author{font:19px/1.45 Georgia,'Times New Roman',serif;margin-top:27px;color:#111}
+.report-cover .cover-photo{position:absolute;left:59px;top:450px;width:676px;height:314px;object-fit:contain}
+.report-cover .cover-date{position:absolute;left:94px;right:94px;top:876px;text-align:center;font:23px Georgia,serif;color:#385623}
+.report-cover .cover-date span{display:block;font-size:16px;color:#111;margin-top:9px}
+.report-toc .report-title{font-family:'Lucida Fax',Georgia,serif;font-size:34px;color:#538135;text-align:center;margin:54px 0 67px}
+.report-toc ol{list-style:none;margin:0;padding:0}
+.report-toc li{display:flex;align-items:baseline;gap:10px;margin:0 0 38px;font:19px/1.45 Georgia,'Times New Roman',serif}
+.report-toc a{color:#111;text-decoration:none;display:flex;width:100%;align-items:baseline;gap:10px}
+.report-toc .toc-dots{flex:1;border-bottom:1px dotted #777;min-width:20px}
+.report-toc .toc-page{font:17px Arial,sans-serif}
+.report-toc .toc-label{max-width:440px}
+.report-sheet .green-banner{background:#548235;color:white;text-align:center;padding:9px 8px;font-size:19px;font-weight:700;border:1px solid #000;margin:0 0 20px;line-height:1.25}
+.report-sheet table{border-collapse:collapse;width:100%;table-layout:fixed;font-family:Arial,sans-serif}
+.report-sheet th,.report-sheet td{border:1px solid black;padding:5px 7px;line-height:1.25;vertical-align:middle}
+.report-staff-columns{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.report-staff-columns table{font-size:13px;margin:0 0 26px}
+.report-staff-columns th{background:#203764;color:white;text-align:center;font-size:14px;padding:8px}
+.report-staff-columns td:first-child{background:#ffd966;width:77%}
+.report-staff-columns td:last-child{width:23%;text-align:center}
+.report-staff-columns .team-total td{background:white;font-weight:700}
+.report-staff-total{margin-top:26px;font-size:18px;font-weight:700}
+.report-staff-total td{background:#00b0f0;padding:14px}
+.report-staff-total td:last-child{width:20%;text-align:center}
+.report-sheet .report-equipment{font-size:12px}
+.report-equipment th{background:#203764;color:white;font-size:12px;text-align:center;height:48px}
+.report-equipment td{height:49px;text-align:center}
+.report-equipment td:first-child{width:36px}
+.report-sheet .report-empty{border:1px solid #aaa;min-height:150px;padding:24px;font:16px/1.7 Georgia,serif;margin-top:20px}
+.report-sheet .report-progress-table{font-size:13px;margin-bottom:19px}
+.report-progress-table th{background:#203764;color:white;text-align:center;height:48px;font-weight:700}
+.report-progress-table th:first-child{width:116px}
+.report-progress-table .corner{background-color:#548235;position:relative;color:#000;font-size:12px}
+.report-progress-table .corner:after{content:"";position:absolute;left:0;top:0;width:100%;height:100%;background:linear-gradient(24deg,transparent calc(50% - .7px),#000 calc(50% - .7px),#000 calc(50% + .7px),transparent calc(50% + .7px));pointer-events:none}
+.report-progress-table .corner .task{position:absolute;right:7px;top:5px}
+.report-progress-table .corner .villa{position:absolute;left:7px;bottom:5px}
+.report-progress-table td{text-align:center;height:27px;padding:4px}
+.report-progress-table .unit{background:#203764;color:white;text-align:left;font-weight:700;font-size:12px;white-space:nowrap}
+.report-progress-table .value-positive{background:#00b0f0;color:#000}
+.report-progress-table .value-zero{background:white}
+.report-progress-table .value-unknown{background:white;color:#555}
+.report-photo-page .report-body{display:flex;flex-direction:column}
+.report-photo-page .report-title{font-size:22px;margin-bottom:16px;flex:none}
+.report-sheet .report-photos{flex:1;min-height:0;display:grid;grid-template-rows:repeat(var(--photo-count),minmax(0,1fr));gap:14px}
+.report-sheet .report-photo{min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0}
+.report-photo img{display:block;width:100%;height:100%;min-height:0;flex:1;object-fit:contain}
+.report-photo figcaption{font-size:12px;line-height:1.4;flex:none;margin-top:6px;max-height:48px;overflow:hidden}
+.report-version-link{max-width:794px;margin:14px auto;font-size:12px}
+.report-standalone{margin:0 auto;padding:24px;max-width:1100px}
+.report-standalone-title{font:22px/1.3 Arial,sans-serif;color:#173e30;margin:0 0 20px}
+@page{size:A4 portrait;margin:0}
+@media print{
+ html,body{margin:0!important;padding:0!important;min-width:0!important;background:white!important}
+ .desktop-note,.head,.nav,.prototype,.toast,.report-controls,.report-notice,.report-progress,.report-version-link,.report-standalone-title,.main>.notice{display:none!important}
+ .phone{display:block!important;position:static!important;width:auto!important;max-width:none!important;min-height:0!important;height:auto!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important}
+ .main,.report-standalone,.report-v2,.report-document{display:block!important;position:static!important;padding:0!important;margin:0!important;max-width:none!important;width:auto!important;height:auto!important;overflow:visible!important}
+ .report-frame{display:block!important;position:static!important;width:210mm!important;height:297mm!important;margin:0!important;break-after:page;page-break-after:always}
+ .report-frame:last-child{break-after:auto;page-break-after:auto}
+ .report-sheet{position:relative!important;transform:none!important;width:210mm!important;height:297mm!important;box-shadow:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .report-sheet .report-body{top:27.78mm;left:24.87mm;right:24.87mm;bottom:26.72mm}
+}
+.report-cranes td{height:145px;overflow-wrap:anywhere;font-size:11px}
+.report-cranes .crane-image-cell{padding:0}
+.report-cranes img{display:block;width:100%;height:145px;object-fit:cover}
+.report-header{font-weight:bold}
+.report-engins td{height:61px;font-size:11px;padding:4px}
+.report-engins .equipment-photo-cell{padding:0}
+.report-engins img{display:block;width:100%;height:42px;object-fit:contain}
+.report-sheet .equipment-source{font-size:11px;margin-top:6px}
