@@ -28,7 +28,8 @@ import { movePhoto } from '../features/photos/photos.js';
 import { createStaffDraft } from '../features/reports/staffing.js';
 import { reportSections } from '../features/reports/report-summary.js';
 import { loadHomeData } from '../services/demo-reports.js';
-import { demoHistory, stages, units } from '../mocks/progress-history.js';
+import { demoHistory, demoProgressUnits, units } from '../mocks/progress-history.js';
+import { resolveProgressStages } from '../features/reports/progress.js';
 
 const pageTitles = {
   home: 'Accueil', report: 'Rapport du jour', photos: 'Photographies',
@@ -64,6 +65,7 @@ export default function App() {
   // Le snapshot de result n'est modifié qu'après la validation locale du formulaire.
   const [staffDraft, setStaffDraft] = useState([]);
   const [chartSelection, setChartSelection] = useState({ unit: 0, stage: 0 });
+  const [progressWorkspace, setProgressWorkspace] = useState();
   const equipmentEditor = useEquipmentEditor(getAccess);
   const photoUrls = useRef(new Set());
   const mounted = useRef(false);
@@ -140,10 +142,10 @@ export default function App() {
     return () => { active = false; };
   }, [attempt]);
 
-  const dirty = staffDraft.some((team, index) => team.value !== String(result.data?.report?.staff[index]?.count));
+  const dirty = JSON.stringify(staffDraft) !== JSON.stringify(createStaffDraft(result.data?.report?.staff || []));
   const photoCount = result.data?.report?.photos.length || 0;
   useEffect(() => {
-    if (!dirty && !photoCount && !equipmentEditor.dirty && !equipmentEditor.hasPhotos
+    if (!dirty && !photoCount && !equipmentEditor.dirty && !equipmentEditor.hasPhotos && !Object.values(progressWorkspace?.drafts || {}).some((draft) => draft.dirty)
       && !Object.values(equipmentEditor.pending).some(Boolean)) return;
     const warnOnClose = (event) => {
       event.preventDefault();
@@ -151,7 +153,7 @@ export default function App() {
     };
     window.addEventListener('beforeunload', warnOnClose);
     return () => window.removeEventListener('beforeunload', warnOnClose);
-  }, [dirty, photoCount, equipmentEditor.dirty, equipmentEditor.hasPhotos, equipmentEditor.pending]);
+  }, [dirty, photoCount, equipmentEditor.dirty, equipmentEditor.hasPhotos, equipmentEditor.pending, progressWorkspace]);
 
   const [page, section] = route.split('/');
   const visibleReport = result.data ? visibleDemoReport(result.data, identity) : null;
@@ -198,7 +200,8 @@ export default function App() {
                   hasDrafts={capabilities.canEdit && (dirty || equipmentEditor.dirty || Object.values(equipmentEditor.pending).some(Boolean))} />
               )
               : page === 'exports' ? <ExportsPage />
-               : page === 'dashboard' ? <DashboardPage selection={chartSelection} onSelect={setChartSelection} units={units} stages={stages} rows={demoHistory(chartSelection.unit, chartSelection.stage)} illustrative />
+                : page === 'dashboard' ? <DashboardPage selection={chartSelection} onSelect={(next) => setChartSelection({ ...next, stage: next.unit !== chartSelection.unit ? 0 : next.stage })}
+                  units={units} stages={resolveProgressStages(demoProgressUnits[chartSelection.unit]).stages.map(({ label }) => label)} rows={demoHistory(chartSelection.unit, chartSelection.stage)} illustrative />
               : page === 'photos' ? (
                 <PhotosPage key={`photos-${identity.epoch}`} photos={visibleReport.photos} readOnly={!capabilities.canEdit} onImport={importPhotos}
                   onRemove={(id) => {
@@ -215,7 +218,10 @@ export default function App() {
               )
               : page === 'history' ? <HistoryPage reports={result.data.recentReports} selectedId={section} />
                : page === 'report' && section === 'beton' ? <ConcretePage key={identity.epoch} canEdit={capabilities.canEdit} />
-               : page === 'report' && section === 'avancement' ? <ProgressPage />
+                : page === 'report' && section === 'avancement' ? <ProgressPage key={`progress-${identity.epoch}`} units={demoProgressUnits}
+                  report={{ ...visibleReport, version: 0, locked: !capabilities.canEdit }} canEdit={capabilities.canEdit}
+                  initialWorkspace={capabilities.canEdit ? progressWorkspace : undefined}
+                  onWorkspaceChange={capabilities.canEdit ? (workspace) => { if (getAccess().canEdit) setProgressWorkspace(workspace); } : undefined} />
                : page === 'report' && !capabilities.canEdit
                 && (!section || reportSections.some(({ id }) => id === section)) ? (
                   <ReadOnlyReportPage report={buildSessionReport(visibleReport, visibleGroups)} section={section || 'effectifs'} />
@@ -225,8 +231,8 @@ export default function App() {
               )
               : page === 'report' && (!section || section === 'effectifs') ? (
                 <StaffingPage report={result.data.report} draft={staffDraft} dirty={dirty}
-                  onChange={(id, value) => {
-                    if (getAccess().canEdit) setStaffDraft((previous) => previous.map((team) => team.id === id ? { ...team, value } : team));
+                  onChange={(next) => {
+                    if (getAccess().canEdit) setStaffDraft(next);
                   }}
                   onSave={(staff) => {
                     if (!getAccess().canEdit) return;

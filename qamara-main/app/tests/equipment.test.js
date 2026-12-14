@@ -5,6 +5,27 @@ const item = (id) => ({
   id, designation: 'Équipement de démonstration', operator: '', entryDate: '', status: '', photo: null,
 });
 
+test('ajouter du matériel vierge conserve les groupes et les snapshots indépendants', async () => {
+  const { createEquipmentState, equipmentReducer, createEquipmentItem } = await import('../src/features/equipment/equipment.js');
+  const first = createEquipmentItem();
+  const second = createEquipmentItem();
+  assert.notEqual(first.id, second.id);
+  assert.deepEqual({ ...first, id: 'x' }, { id: 'x', designation: '', operator: '', entryDate: '', status: '', photo: null });
+  const initial = createEquipmentState();
+  let next = equipmentReducer(initial, { type: 'add', group: 'grues', item: first });
+  assert.equal(next.grues.draft.length, 1);
+  assert.equal(next.engins.draft.length, 0);
+  assert.equal(next.grues.saved.length, 0);
+  assert.equal(initial.grues.draft.length, 0);
+  next = equipmentReducer(next, { type: 'add', group: 'engins', item: second });
+  next = equipmentReducer(next, { type: 'save', group: 'engins' });
+  next = equipmentReducer(next, { type: 'reset', group: 'grues' });
+  assert.equal(next.grues.draft.length, 0);
+  assert.equal(next.engins.saved.length, 1);
+  assert.deepEqual(equipmentReducer(next, { type: 'add', group: 'unknown', item: first }), next);
+  assert.deepEqual(equipmentReducer(next, { type: 'add', group: 'engins', item: second }), next, 'Pas de doublon d’identifiant');
+});
+
 test('les brouillons et les snapshots Grues/Engins sont indépendants', async () => {
   const { createEquipmentState, equipmentReducer, isEquipmentDirty } = await import('../src/features/equipment/equipment.js');
   const initial = { grues: [item('crane-1')], engins: [item('machine-1')] };

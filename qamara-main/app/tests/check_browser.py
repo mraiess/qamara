@@ -149,7 +149,7 @@ def run():
         click('.nav a[href="#plus"]')
         wait_for("return !!document.querySelector('#demo-role')")
         click(f'#demo-role option[value="{role}"]')
-        wait_for(f"return document.querySelector('.head .badge').textContent === '{role} · démo'")
+        wait_for(f"return document.querySelector('.site-header .badge').textContent === '{role} · démo'")
 
     def pause_image_decode():
         # Garder le vrai décodage, puis retenir sa fin pour tester un changement
@@ -183,7 +183,8 @@ def run():
         assert js("return getComputedStyle(document.querySelector('.main')).gridColumnStart") == "2"
         assert js("return getComputedStyle(document.documentElement).getPropertyValue('--color-brand-primary').trim()") == "#548235"
         screenshot("home-1440.png")
-        app_bounds = js("const r=document.querySelector('.home-grid').getBoundingClientRect(); return [r.x,r.width]")
+        assert js("return !document.querySelector('.phone, .desktop-preview, .desktop-note, .prototype')")
+        assert js("const r=document.querySelector('#root').getBoundingClientRect(); return r.x===0 && r.y===0 && Math.abs(r.width-innerWidth)<1 && Math.abs(r.height-innerHeight)<1")
 
         click('.hero a')
         wait_for("return document.querySelector('h1').textContent === 'Rapport du jour'")
@@ -208,7 +209,7 @@ def run():
         fill('#staff-team-1', '0')
         click('button[type="submit"]')
         wait_for("return document.querySelector('.form-feedback').textContent.includes('Aucun envoi')")
-        assert js("return document.querySelector('output').textContent") == "30"
+        assert js("return document.querySelector('.staff-total').textContent") == "30"
         screenshot("staffing-1440.png")
         click('.nav a[href="#home"]')
         wait_for("return !!document.querySelector('.home-grid')")
@@ -216,7 +217,7 @@ def run():
         click('.hero a')
         wait_for("return !!document.querySelector('#staff-team-1')")
         fill('#staff-team-1', '5')
-        click('form button[type="button"]')
+        click('form .report-actions button[type="button"]')
         call("POST", f"/session/{session}/alert/accept", {})
         wait_for("return document.querySelector('#staff-team-1').value === '0'")
         call("POST", f"/session/{session}/refresh", {})
@@ -230,8 +231,10 @@ def run():
         wait_for("return document.querySelector('h1').textContent === 'Accueil'")
         click('a[href="#report/avancement"]')
         wait_for("return document.querySelector('h1').textContent === 'Avancement'")
-        assert js("return document.querySelector('main').textContent.includes('A, B, C')")
-        assert js("return document.querySelectorAll('main input').length") == 0
+        assert js("return document.querySelectorAll('.progress-unit-button').length") == 22
+        click('.progress-unit-button')
+        wait_for("return document.querySelectorAll('[data-progress-form] input').length === 9")
+        assert js("return document.querySelector('[data-progress-form] button[type=submit]').disabled")
         call("POST", f"/session/{session}/refresh", {})
         wait_for("return document.querySelector('h1')?.textContent === 'Avancement'")
         click('main a[href="#home"]')
@@ -343,7 +346,7 @@ def run():
         click('.nav a[href="#dashboard"]')
         wait_for("return document.querySelectorAll('.plot .point').length === 6")
         assert js("return document.querySelectorAll('[aria-label=\"Bloc ou villa du graphique\"] option').length") == 22
-        assert js("return document.querySelectorAll('[aria-label=\"Phase du graphique\"] option').length") == 5
+        assert js("return document.querySelectorAll('[aria-label=\"Phase du graphique\"] option').length") == 9
         assert js("return document.querySelector('.chart-current').textContent") == "30 %"
         assert js("return document.querySelectorAll('.plot polyline').length") == 2
         click('.plot .point')
@@ -352,12 +355,12 @@ def run():
         assert js("return document.querySelectorAll('.chart-card tbody tr').length") == 7
         assert js("return document.querySelector('.chart-card tbody').textContent.includes('Non renseigné')")
         click('[aria-label="Bloc ou villa du graphique"] option[value="1"]')
-        wait_for("return document.querySelector('.chart-current').textContent === '15 %'")
+        wait_for("return document.querySelector('.chart-current')?.textContent === '15 %'")
         screenshot("dashboard-1440.png")
         click('.nav a[href="#home"]')
         wait_for("return !!document.querySelector('.home-grid')")
         click('.nav a[href="#dashboard"]')
-        wait_for("return document.querySelector('.chart-current').textContent === '15 %'")
+        wait_for("return document.querySelector('.chart-current')?.textContent === '15 %'")
         click('.nav a[href="#home"]')
         wait_for("return !!document.querySelector('.home-grid')")
 
@@ -481,7 +484,7 @@ def run():
         click('.nav a[href="#report"]')
         wait_for("return !!document.querySelector('#staff-team-1')")
         assert js("return document.querySelector('#staff-team-1').value") == "8", "Changer de rôle ne doit pas perdre le brouillon"
-        click('form button[type="button"]')
+        click('form .report-actions button[type="button"]')
         call("POST", f"/session/{session}/alert/accept", {})
         wait_for("return document.querySelector('#staff-team-1').value === '3'")
 
@@ -504,7 +507,7 @@ def run():
         wait_for("return document.querySelectorAll('[data-demo-target]').length === 2")
         assert js("return document.querySelectorAll('[data-demo-target=\"demo-superadmin\"]').length") == 0
         click('[data-demo-target="demo-responsable"]')
-        wait_for("return !!document.querySelector('.demo-support-banner') && document.querySelector('.head .badge').textContent === 'Responsable · démo'")
+        wait_for("return !!document.querySelector('.demo-support-banner') && document.querySelector('.site-header .badge').textContent === 'Responsable · démo'")
         click('.nav a[href="#report"]')
         wait_for("return !!document.querySelector('[data-session-staff-total]')")
         assert js("return document.querySelectorAll('main input').length") == 0
@@ -520,18 +523,18 @@ def run():
         wait_for("return document.querySelector('main').textContent.includes('Parcours de démonstration indisponible')")
         assert js("return document.querySelectorAll('[data-demo-target]').length") == 0
         click('.demo-support-banner button')
-        wait_for("return document.querySelector('.head .badge').textContent === 'SuperAdmin · démo' && !!document.querySelector('#demo-role')")
+        wait_for("return document.querySelector('.site-header .badge').textContent === 'SuperAdmin · démo' && !!document.querySelector('#demo-role')")
         assert js("return document.querySelectorAll('.demo-support-banner').length") == 0
         click('a[href="#accounts"]')
         wait_for("return document.querySelectorAll('[data-demo-target]').length === 2")
         click('[data-demo-target="demo-admin"]')
-        wait_for("return !!document.querySelector('.demo-support-banner') && document.querySelector('.head .badge').textContent === 'Admin · démo'")
+        wait_for("return !!document.querySelector('.demo-support-banner') && document.querySelector('.site-header .badge').textContent === 'Admin · démo'")
         click('.nav a[href="#report"]')
         wait_for("return !!document.querySelector('#staff-team-1')")
         fill('#staff-team-1', '4')
         click('form button[type="submit"]')
         wait_for("return document.querySelector('.form-feedback').textContent.includes('Aucun envoi')")
-        assert js("return document.querySelector('output').textContent") == "34"
+        assert js("return document.querySelector('.staff-total').textContent") == "34"
         click('.demo-support-banner button')
         wait_for("return !!document.querySelector('#demo-role') && !document.querySelector('#demo-role').disabled")
         screenshot("mon-espace-superadmin-1440.png")
@@ -542,7 +545,7 @@ def run():
         click('[data-demo-target="demo-responsable"]')
         wait_for("return !!document.querySelector('.demo-support-banner')")
         call("POST", f"/session/{session}/refresh", {})
-        wait_for("return document.querySelector('.head .badge')?.textContent === 'Admin · démo'")
+        wait_for("return document.querySelector('.site-header .badge')?.textContent === 'Admin · démo'")
         assert js("return document.querySelectorAll('.demo-support-banner').length") == 0
 
         for width in [320, 390, 768, 1440]:
@@ -597,12 +600,8 @@ def run():
         errors = call("POST", f"/session/{session}/log", {"type": "browser"})
         assert not [item for item in errors if item["level"] == "SEVERE"], errors
 
-        # Même position et même largeur du contenu à 1440px que dans le preview conservé.
-        call("POST", f"/session/{session}/url", {"url": f"http://127.0.0.1:{server.server_port}/reference/"})
-        wait_for("return !!document.querySelector('.home-grid')")
-        reference_bounds = js("const r=document.querySelector('.home-grid').getBoundingClientRect(); return [r.x,r.width]")
-        assert all(abs(a - b) < 2 for a, b in zip(app_bounds, reference_bounds)), (app_bounds, reference_bounds)
-        screenshot("reference-1440.png")
+        # Le site remplit le viewport ; le cadre du prototype reste une référence
+        # historique, pas une contrainte géométrique de l'application.
         # L'entrée production ne doit pas connecter un Admin fictif par défaut,
         # même si une ancienne URL pointe vers le sélecteur de rôles.
         call("POST", f"/session/{session}/url", {"url": f"http://127.0.0.1:{server.server_port}/production/#plus"})
@@ -613,7 +612,7 @@ def run():
             "validation": "Aucun rapport à examiner", "expenses": "Aucune dépense disponible",
             "accounts": "Aucun compte disponible", "administration": "Journal d’audit",
             "report": "Aucun effectif fourni", "report/grues": "Aucun matériel fourni",
-            "report/beton": "Activité de la journée", "report/avancement": "Contexte du relevé",
+            "report/beton": "Activité de la journée", "report/avancement": "Blocs et villas",
             "photos": "Aucune photo disponible", "dashboard": "Aucun historique",
             "history": "Aucun rapport disponible", "exports": "Exporter un rapport", "preview": "Aucun rapport à prévisualiser",
         }
@@ -622,8 +621,16 @@ def run():
             for route, expected in production_pages.items():
                 js(f"location.hash='{route}'")
                 wait_for(f"return document.querySelector('main')?.textContent.includes({json.dumps(expected)})")
+                wait_for("return document.querySelector('.header-logo')?.naturalWidth === 1227")
                 assert js("return document.documentElement.scrollWidth <= innerWidth"), (width, route)
                 assert js("return !document.querySelector('#demo-role')"), route
+                assert js("return !document.querySelector('.phone, .desktop-preview, .desktop-note, .prototype')")
+                assert js("const r=document.querySelector('#root').getBoundingClientRect(); return r.x===0 && r.y===0 && Math.abs(r.width-innerWidth)<1 && Math.abs(r.height-innerHeight)<1"), (width, route)
+                if route == 'login':
+                    wait_for("return document.querySelector('.login-logo')?.naturalWidth === 1227")
+                    assert js("return document.querySelector('.login-logo').src === document.querySelector('.header-logo').src")
+                    assert js("const image=document.querySelector('.login-logo'); const r=image.getBoundingClientRect(); return Math.abs(r.width/r.height - image.naturalWidth/image.naturalHeight)<0.01")
+                    assert js("const i=document.querySelector('#login-password').getBoundingClientRect(); const b=document.querySelector('.password-toggle').getBoundingClientRect(); return b.left>=i.left && b.right<=i.right && b.top>=i.top && b.bottom<=i.bottom && b.width>=44 && b.height>=44")
                 screenshot(f"production-{route.replace('/', '-')}-{width}.png")
             js("location.hash='expenses'")
             wait_for("return document.querySelector('h1').textContent === 'Dépenses'")
@@ -674,29 +681,259 @@ def run():
         click('.confirm-dialog .primary')
         wait_for("return document.querySelector('[data-review-detail]').textContent.includes('Décision confirmée')")
         js("location.hash='report'")
-        wait_for("return !!document.querySelector('#server-staff-test-team')")
-        fill('#server-staff-test-team', '7')
+        wait_for("return !!document.querySelector('#staff-test-team')")
+        fill('#staff-test-team', '7')
         click('.nav a[href="#home"]')
         wait_for("return !!document.querySelector('.home-grid')")
         click('.nav a[href="#report"]')
-        wait_for("return document.querySelector('#server-staff-test-team')?.value === '7'")
+        wait_for("return document.querySelector('#staff-test-team')?.value === '7'")
         js("window.qamaraTest.mode='report_locked'")
         click('main form button[type=submit]')
         wait_for("return document.querySelector('main').textContent.includes('rapport est verrouillé')")
-        assert js("return document.querySelector('#server-staff-test-team').value") == "7"
+        assert js("return document.querySelector('#staff-test-team').value") == "7"
         assert js("return document.querySelector('main fieldset').disabled")
         js("window.qamaraTest.mode='ok'")
         js("location.hash='login'")
         wait_for("return !!document.querySelector('#login-password')")
         fill('#login-identifier', 'identifiant-test')
         fill('#login-password', 'mot-de-passe-test-non-secret')
+        before_toggle = js("return window.qamaraTest.calls")
+        click('.password-toggle')
+        wait_for("return document.querySelector('#login-password').type === 'text'")
+        assert js("return document.querySelector('.password-toggle').getAttribute('aria-label')") == "Masquer le mot de passe"
+        assert js("return document.querySelector('.password-toggle').getAttribute('aria-pressed')") == "true"
+        assert js("return document.querySelector('#login-password').value") == "mot-de-passe-test-non-secret"
+        call("POST", f"/session/{session}/actions", {"actions": [{"type": "key", "id": "keyboard", "actions": [
+            {"type": "keyDown", "value": " "}, {"type": "keyUp", "value": " "},
+        ]}]})
+        wait_for("return document.querySelector('#login-password').type === 'password'")
+        assert js("return document.querySelector('.password-toggle').getAttribute('aria-pressed')") == "false"
+        assert js("return window.qamaraTest.calls") == before_toggle, "Le bouton œil ne soumet pas le formulaire"
         click('main form button[type=submit]')
         wait_for("return document.querySelector('main').textContent.includes('Connexion confirmée')")
         assert js("return document.querySelector('#login-password').value") == ""
+        # Avancement B : configurations par unité, zéro distinct d'inconnu,
+        # isolation des brouillons et sauvegarde d'une seule unité/version.
+        js("location.hash='report/avancement'")
+        wait_for("return document.querySelectorAll('.progress-unit-button').length === 3")
+        click('.progress-unit-button:nth-of-type(1)')
+        wait_for("return document.querySelectorAll('[data-progress-form] input').length === 9")
+        assert js("return document.querySelector('#progress-foundation').value") == "0"
+        assert js("return document.querySelector('#progress-elevation_rdc').value") == ""
+        fill('#progress-foundation', '101')
+        click('[data-progress-form] button[type=submit]')
+        wait_for("return document.querySelectorAll('[data-progress-form] [aria-invalid=true]').length === 1")
+        assert js("return document.activeElement.id") == "progress-foundation"
+        fill('#progress-foundation', '0')
+        fill('#progress-elevation_rdc', '12,5')
+        click('.progress-unit-list li:nth-child(2) button')
+        wait_for("return document.querySelectorAll('[data-progress-form] input').length === 5")
+        assert js("return document.querySelector('#progress-foundation').value") == ""
+        fill('#progress-foundation', '33')
+        click('.progress-unit-list li:nth-child(3) button')
+        wait_for("return document.querySelectorAll('[data-progress-form] input').length === 2")
+        fill('#progress-custom', '7')
+        js("window.qamaraTest.setCustomStageIds(['foundation'])")
+        wait_for("return document.querySelector('main').textContent.includes('liste des phases a changé')")
+        assert js("return document.querySelector('[data-progress-form] fieldset').disabled")
+        js("window.qamaraTest.setCustomStageIds(['foundation','custom'])")
+        wait_for("return document.querySelector('#progress-custom')?.value === '7'")
+        click('.progress-unit-list li:first-child button')
+        wait_for("return document.querySelector('#progress-elevation_rdc')?.value === '12,5'")
+        click('.nav a[href="#home"]')
+        wait_for("return !!document.querySelector('.home-grid')")
+        js("location.hash='report/avancement'")
+        wait_for("return document.querySelector('#progress-elevation_rdc')?.value === '12,5'")
+        fill('#progress-search', 'VILLA')
+        wait_for("return document.querySelectorAll('.progress-unit-button').length === 1")
+        click('.progress-unit-button')
+        wait_for("return document.querySelector('#progress-foundation')?.value === '33'")
+        fill('#progress-search', '')
+        click('#progress-type option[value="bloc"]')
+        wait_for("return document.querySelectorAll('.progress-unit-button').length === 1")
+        click('.progress-unit-button')
+        click('#progress-type option[value="all"]')
+        wait_for("return document.querySelectorAll('.progress-unit-button').length === 3")
+        js("window.qamaraTest.mode='noack'")
+        click('[data-progress-form] button[type=submit]')
+        wait_for("return document.querySelector('main').textContent.includes('Aucune confirmation du serveur')")
+        assert js("return document.querySelector('#progress-elevation_rdc').value") == "12,5"
+        js("window.qamaraTest.setVersion(8); window.qamaraTest.mode='conflict'")
+        wait_for("return document.querySelector('main').textContent.includes('version du rapport a changé')")
+        click('[data-progress-form] button[type=submit]')
+        wait_for("return document.querySelector('main').textContent.includes('contenu a changé')")
+        assert js("return window.qamaraTest.lastProgressPayload.expectedVersion") == 1
+        assert js("return window.qamaraTest.lastProgressPayload.entries.length") == 9
+        assert js("return window.qamaraTest.lastProgressPayload.unitId") == "ui-bloc"
+        assert js("return window.qamaraTest.lastProgressPayload.entries[1].percentage") == "12.5"
+        assert js("return window.qamaraTest.lastProgressPayload.entries[2].percentage") is None
+        click('[data-progress-form] button[type=button]')
+        call("POST", f"/session/{session}/alert/accept", {})
+        wait_for("return document.querySelector('#progress-elevation_rdc').value === ''")
+        assert js("return document.querySelector('#progress-foundation').value") == "0"
+        fill('#progress-foundation', '100')
+        js("window.qamaraTest.mode='pending'; window.qamaraTest.release=null")
+        click('[data-progress-form] button[type=submit]')
+        wait_for("return typeof window.qamaraTest.release === 'function'")
+        assert js("return document.querySelector('[data-progress-form] fieldset').disabled")
+        assert js("return [...document.querySelectorAll('.progress-unit-button')].every(button=>button.disabled)")
+        assert js("return window.qamaraTest.lastProgressPayload.expectedVersion") == 8
+        previous_calls = js("return window.qamaraTest.calls")
+        js("document.querySelector('[data-progress-form] button[type=submit]').click()")
+        assert js("return window.qamaraTest.calls") == previous_calls
+        js("window.qamaraTest.release()")
+        wait_for("return document.querySelector('main').textContent.includes('Avancement de BLOC de contrôle confirmé')")
+        assert js("return document.querySelector('#progress-foundation').value") == "100"
+        assert js("return document.querySelector('[data-progress-form] button[type=submit]').disabled")
+        js("location.hash='preview'")
+        wait_for("return document.querySelectorAll('.progress-report details').length === 3")
+        assert js("return document.querySelector('.progress-report details:first-child dd').textContent") == "100 %"
+        assert js("return !document.querySelector('.progress-report').textContent.includes('33 %')")
+        assert js("return !document.querySelector('.progress-report').textContent.includes('7 %')")
+        js("location.hash='report/avancement'")
+        wait_for("return !!document.querySelector('#progress-foundation')")
+        click('.progress-unit-list li:nth-child(2) button')
+        wait_for("return document.querySelector('#progress-foundation')?.value === '33'")
+        js("window.qamaraTest.setReadOnly(true)")
+        wait_for("return !document.querySelector('[data-progress-form]')")
+        assert js("return document.querySelectorAll('.progress-values dt').length") == 5
+        assert js("return !document.querySelector('.progress-values').textContent.includes('33')")
+        click('.progress-unit-list li:first-child button')
+        wait_for("return document.querySelectorAll('.progress-values dt').length === 9")
+        assert js("return document.querySelector('.progress-values dd').textContent") == "100 %"
+        js("window.qamaraTest.setReadOnly(false); window.qamaraTest.setLocked(true)")
+        wait_for("return document.querySelector('main').textContent.includes('Rapport verrouillé')")
+        assert js("return !document.querySelector('[data-progress-form]')")
+        js("window.qamaraTest.setLocked(false)")
+        wait_for("return !!document.querySelector('#progress-foundation')")
+        for outcome, message in [('expired', 'Session expirée'), ('forbidden', 'Action non autorisée'), ('report_locked', 'rapport est verrouillé')]:
+            fill('#progress-foundation', '90')
+            js(f"window.qamaraTest.mode='{outcome}'")
+            click('[data-progress-form] button[type=submit]')
+            wait_for(f"return document.querySelector('main').textContent.includes({json.dumps(message)})")
+            assert js("return document.querySelector('[data-progress-form] fieldset').disabled")
+            assert js("return document.querySelector('#progress-foundation').value") == "90"
+            click('.nav a[href="#home"]')
+            wait_for("return !!document.querySelector('.home-grid')")
+            js("window.qamaraTest.mode='ok'; location.hash='report/avancement'")
+            wait_for("return document.querySelector('#progress-foundation')?.value === '90'")
+        for width in [320, 390, 768, 1440]:
+            call("POST", f"/session/{session}/window/rect", {"width": width, "height": 1000})
+            if width < 768:
+                click('.progress-back')
+                wait_for("return getComputedStyle(document.querySelector('.progress-unit-panel')).display !== 'none'")
+            fill('#progress-search', 'villa')
+            wait_for("return document.querySelectorAll('.progress-unit-button').length === 1")
+            click('.progress-unit-button')
+            wait_for("return document.querySelectorAll('[data-progress-form] input').length === 5")
+            assert js("return document.documentElement.scrollWidth <= innerWidth"), width
+            screenshot(f"avancement-b-villa-{width}.png")
+            if width < 768:
+                click('.progress-back')
+                wait_for("return getComputedStyle(document.querySelector('.progress-unit-panel')).display !== 'none'")
+                assert js("return document.querySelector('#progress-search').value") == "villa"
+                assert js("return document.activeElement.id") == "progress-search"
+            fill('#progress-search', '')
+            click('.progress-unit-list li:first-child button')
+            wait_for("return document.querySelectorAll('[data-progress-form] input').length === 9")
+            assert js("return document.documentElement.scrollWidth <= innerWidth"), width
+            assert js("const input=document.querySelector('#progress-foundation').getBoundingClientRect(); const unit=document.querySelector('.progress-input > span').getBoundingClientRect(); return Math.abs((input.top+input.height/2)-(unit.top+unit.height/2))<15"), f"Unité % mal alignée à {width}px"
+            screenshot(f"avancement-b-bloc-{width}.png")
+        js("document.documentElement.style.zoom='2'")
+        assert js("return document.documentElement.scrollWidth <= innerWidth")
+        screenshot("avancement-b-zoom-200.png")
+        js("document.documentElement.style.zoom=''")
+        # Collections du rapport : aucune fixture métier inventée, données saisies ici.
+        js("location.hash='report'")
+        wait_for("return !!document.querySelector('.staffing-editor')")
+        click('main form .page-actions button[type=button]')
+        call("POST", f"/session/{session}/alert/accept", {})
+        js("location.hash='home'; window.qamaraTest.setStaff([])")
+        wait_for("return !!document.querySelector('.home-grid')")
+        js("location.hash='report'")
+        wait_for("return document.querySelectorAll('[data-staff-team]').length===0 && !!document.querySelector('.staffing-editor')")
+        click('.staffing-editor > button')
+        wait_for("return document.querySelectorAll('[data-staff-team]').length===1")
+        fill('.staff-team:nth-child(1) > .field input', 'Équipe libre A')
+        fill('.staff-team:nth-child(1) .staff-category:nth-of-type(1) input[id$="-label"]', 'Maçons libres')
+        fill('.staff-team:nth-child(1) .staff-category:nth-of-type(1) input[inputmode=numeric]', '3')
+        click('.staff-team:nth-child(1) > button')
+        wait_for("return document.querySelectorAll('[data-staff-category]').length===2")
+        fill('.staff-team:nth-child(1) .staff-category:nth-of-type(2) input[id$="-label"]', 'Aides')
+        fill('.staff-team:nth-child(1) .staff-category:nth-of-type(2) input[inputmode=numeric]', '4')
+        click('.staffing-editor > button')
+        wait_for("return document.querySelectorAll('[data-staff-team]').length===2")
+        fill('.staff-team:nth-child(2) > .field input', 'Équipe libre B')
+        fill('.staff-team:nth-child(2) .staff-category input[id$="-label"]', 'Autre métier')
+        fill('.staff-team:nth-child(2) .staff-category input[inputmode=numeric]', '5')
+        assert js("return [...document.querySelectorAll('.staff-team-total output')].map(x=>x.textContent)") == ['7', '5']
+        assert js("return document.querySelector('.staff-total').textContent") == '12'
+        for width in [320, 390, 768, 1440]:
+            call("POST", f"/session/{session}/window/rect", {"width": width, "height": 1000})
+            assert js("return document.documentElement.scrollWidth <= innerWidth"), width
+            screenshot(f"effectifs-categories-{width}.png")
+        js("location.hash='preview'")
+        wait_for("return !!document.querySelector('.session-report')")
+        assert js("return !document.querySelector('.session-report').textContent.includes('Maçons libres')")
+        js("location.hash='report'")
+        wait_for("return document.querySelector('.staff-total')?.textContent==='12'")
+        js("window.qamaraTest.mode='noack'")
+        click('main form button[type=submit]')
+        wait_for("return document.querySelector('main').textContent.includes('Aucune confirmation')")
+        assert js("return document.querySelectorAll('[data-staff-category]').length") == 3
+        js("window.qamaraTest.mode='pending'; window.qamaraTest.release=null")
+        click('main form button[type=submit]')
+        wait_for("return typeof window.qamaraTest.release==='function'")
+        assert js("return document.querySelector('main fieldset').disabled")
+        js("window.qamaraTest.release()")
+        wait_for("return document.querySelector('main').textContent.includes('Section confirmée')")
+        assert js("return window.qamaraTest.lastSectionPayload.values.map(t=>t.categories.map(c=>c.count))") == [[3, 4], [5]]
+        js("location.hash='preview'")
+        wait_for("return document.querySelector('[data-session-staff-total]')?.textContent==='12'")
+        assert js("return document.querySelector('.session-report').textContent.includes('Maçons libres')")
+        js("window.qamaraTest.setReadOnly(true); location.hash='report'")
+        wait_for("return !!document.querySelector('.session-staff-table') && !document.querySelector('.staffing-editor')")
+        assert js("return ![...document.querySelectorAll('main button')].some(b=>b.textContent.includes('Ajouter'))")
+        js("window.qamaraTest.setReadOnly(false); window.qamaraTest.setLocked(true)")
+        wait_for("return document.querySelector('main').textContent.includes('Rapport verrouillé')")
+        assert js("return !document.querySelector('.staffing-editor')")
+        js("window.qamaraTest.setLocked(false); window.qamaraTest.mode='ok'")
+        wait_for("return !!document.querySelector('.staffing-editor')")
+        click('.staffing-editor > button')
+        click('main form .page-actions button[type=button]')
+        call("POST", f"/session/{session}/alert/accept", {})
+        wait_for("return document.querySelectorAll('[data-staff-team]').length===2")
+        # Les deux groupes matériel démarrent vides et se conservent séparément.
+        for group, designation in [('grues', 'Nouvelle grue'), ('engins', 'Nouvel engin')]:
+            js(f"location.hash='report/{group}'")
+            wait_for("return !!document.querySelector('main form')")
+            assert js("return document.querySelectorAll('main .equipment-grid .card').length") == 0
+            click('main form fieldset > button')
+            wait_for("return document.querySelectorAll('main .equipment-grid .card').length===1")
+            fill('main .equipment-grid input[type=text]', designation)
+            assert js("return document.querySelector('main .equipment-grid input[type=date]').value") == ''
+            js("location.hash='home'")
+            wait_for("return !!document.querySelector('.home-grid')")
+            js(f"location.hash='report/{group}'")
+            wait_for(f"return document.querySelector('main .equipment-grid input[type=text]')?.value==={json.dumps(designation)}")
+            click('main form button[type=submit]')
+            wait_for("return document.querySelector('main').textContent.includes('Section confirmée')")
+            assert js("return window.qamaraTest.lastSectionPayload.section") == group
+            assert js("return window.qamaraTest.lastSectionPayload.values.length") == 1
+            click('main form fieldset > button')
+            wait_for("return document.querySelectorAll('main .equipment-grid .card').length===2")
+            click('main form .page-actions button[type=button]')
+            call("POST", f"/session/{session}/alert/accept", {})
+            wait_for("return document.querySelectorAll('main .equipment-grid .card').length===1")
+            js("window.qamaraTest.setLocked(true)")
+            wait_for("return document.querySelector('main').textContent.includes('Rapport verrouillé')")
+            assert js("return !document.querySelector('main form')")
+            js("window.qamaraTest.setLocked(false)")
+            wait_for("return !!document.querySelector('main form')")
         errors = call("POST", f"/session/{session}/log", {"type": "browser"})
         assert not [item for item in errors if item["level"] == "SEVERE"], errors
-        print(f"OK : Mon espace, rôles démo, Responsable lecture seule, support SuperAdmin/retour, imports interrompus au changement de rôle, accueil, effectifs, grues/engins, aperçu snapshots, PDF exact, historique, photos, dashboard, navigation, Avancement bloqué, "
-              f"320/390/768/1440px, zoom 200%, console, géométrie du preview ; 16 routes production sans données, formulaires/confirmation, conflits/refus/expiration/absence d'acquittement, verrou serveur, saisie préservée et connexion sans mot de passe conservé. Captures : {OUTPUT}")
+        print(f"OK : Avancement B (blocs 9 phases R+3, villas 5, phases personnalisées, recherche, brouillons, version/conflit, acquittement, lecture seule, aperçu sans brouillons), Mon espace, rôles démo, support SuperAdmin, imports interrompus, accueil, effectifs, grues/engins, PDF exact, historique, photos, dashboard, "
+              f"320/390/768/1440px, zoom 200%, console, site plein viewport sans cadre preview, œil intégré au champ et clavier ; 16 routes production sans données, formulaires/confirmation, conflits/refus/expiration/absence d'acquittement, verrou serveur, saisie préservée et connexion sans mot de passe conservé. Captures : {OUTPUT}")
     finally:
         if session:
             call("DELETE", f"/session/{session}")

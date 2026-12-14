@@ -13,7 +13,8 @@ en signalant les informations à fournir. Ne pas attendre Laravel pour construir
 - Les appels serveur absents restent indisponibles ; les brouillons de formulaire
   peuvent être saisis et ne sont jamais annoncés comme enregistrés.
 - Béton reprend uniquement la situation prévue par le preview ; autres champs manquants.
-- Avancement : page de contexte/consultation, pas d'éditeur A/B/C choisi implicitement.
+- Avancement : la page de contexte initiale est remplacée par l'éditeur B explicitement
+  approuvé depuis (D16–D18), suivi dans `PLAN_AVANCEMENT_B.md`.
 - Dépenses : composition liste/formulaire avec champs proposés explicitement provisoires.
 
 ## Exécution

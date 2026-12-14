@@ -2,7 +2,7 @@
 
 Baseline: actual FigCraft files inspected 2026-12-08. Values below consolidate their
 useful tokens; they are not a claim that every legacy screen is consistent.
-The selected Avancement direction remains open.
+Avancement direction B is selected; see D16–D18 for the current phase profiles.
 
 ## Semantic palette
 

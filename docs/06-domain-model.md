@@ -8,8 +8,12 @@ Use the smallest model that supports approved product rules.
 - **Project/site**: construction project, currently QAMARA BEACHE.
 - **Report**: journal for a site-local date; draft or validated.
 - **Unit/building**: a bloc or villa whose progress is tracked.
-- **Stage**: one of the five construction steps.
+- **Stage**: a configurable construction step applicable to a unit/type; current
+  profiles have nine phases for blocs and five for villas (D18).
 - **Team**: staffing group, not a Laravel starter-kit authentication “team”.
+- **Staffing category**: freely named row within a team, with a nonnegative
+  integer headcount (D21). Team/site totals derive from these rows. Legacy
+  aggregate-only teams remain supported without a fabricated category.
 - **Revision**: immutable report version used for validation/export reproducibility.
 - **Photo asset**: stored image and processing metadata.
 - **Report photo**: a photo’s association, caption, selection and order in a report.
@@ -45,7 +49,10 @@ Never allow a unit from project B to be written into project A’s report.
 - Percentages: propose integers 0–100. Confirm whether decimal precision is required.
 - Unknown/not entered must remain distinct from explicit 0%; choose nullable value
   or explicit entry state consistently. Never silently coerce missing input to zero.
-- A complete report entry matrix is 22 × 5 = 110 entries, but draft reports may be partial.
+- Entry count depends on unit/phase assignments, not a fixed 22 × 5 matrix.
+  The current observed inventory has 10 blocs × 9 phases + 12 villas × 5 = 150
+  potential entries. This is not a validation-completeness rule; drafts may be partial.
+  Authorize the phase assignment for each unit on server writes.
 - Totals derive from entries. Approved global progress formula/weights are still open.
 - Do not infer “completed stage required before next stage” or prohibit decreases
   without product approval.

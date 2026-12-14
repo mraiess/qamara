@@ -26,7 +26,7 @@ Objectif Dev A : reproduire fidèlement le preview et livrer des écrans prêts 
 - Respecter le preview (layout, couleurs, typo, composants, états).
 - Ne pas inventer de règle métier. Les chiffres/dates/statuts du preview sont des exemples.
 - Ne pas modifier les prototypes sources dans `../prototypes/` sauf demande explicite.
-- **Blocage “Avancement”** : ne pas implémenter la logique finale du module Avancement tant que la direction A/B/C/combinaison n'est pas choisie (voir `docs/02-decisions.md`). Faire seulement un squelette si nécessaire.
+- **Avancement B choisi** : liste/détail, blocs jusqu'à R+3 et villas jusqu'à R+1 (D16–D18). Phases configurables ; ne pas inventer de règle d'ordre, de cumul ou de moyenne.
 - Frontend = UI/parcours. Les permissions réelles, verrouillage rapport validé, audit, calculs sensibles doivent être appliqués côté serveur (Dev B).
 
 ## Mise en place (phase 1)

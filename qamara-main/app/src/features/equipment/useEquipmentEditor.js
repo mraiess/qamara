@@ -1,5 +1,5 @@
 import { useEffect, useReducer, useRef, useState } from 'react';
-import { createEquipmentState, equipmentReducer, isEquipmentDirty } from './equipment.js';
+import { createEquipmentState, createEquipmentItem, equipmentReducer, isEquipmentDirty } from './equipment.js';
 import { prepareLocalPhoto } from '../../services/local-photos.js';
 
 /** Éditeur local partagé par les deux pages, conservé au niveau de App.
@@ -68,6 +68,9 @@ export function useEquipmentEditor(getAccess) {
 
   return {
     groups, pending, change, replacePhoto,
+    add: (group) => {
+      if (getAccess().canEdit && !readingGroups.current.has(group)) dispatch({ type: 'add', group, item: createEquipmentItem() });
+    },
     initialize: (initial) => dispatch({ type: 'initialize', groups: initial }),
     save: (group) => commit('save', group),
     reset: (group) => commit('reset', group),

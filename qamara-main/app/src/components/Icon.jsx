@@ -11,6 +11,8 @@ const paths = {
   truck: 'M2 5h12v12H2zM14 10h5l3 4v3h-8M8 18a2 2 0 1 1-4 0 2 2 0 0 1 4 0m12 0a2 2 0 1 1-4 0 2 2 0 0 1 4 0',
   concrete: 'm12 3 9 5-9 5-9-5 9-5m-9 5v9l9 5 9-5V8m-9 5v9',
   progress: 'M4 21V11h5v10m2 0V7h5v14m2 0V3h4v18',
+  eye: 'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12m13 0a3 3 0 1 1-6 0 3 3 0 0 1 6 0',
+  'eye-off': 'm3 3 18 18M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12m13 0a3 3 0 1 1-6 0 3 3 0 0 1 6 0',
 };
 
 export default function Icon({ name }) {

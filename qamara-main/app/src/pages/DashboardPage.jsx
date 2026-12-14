@@ -44,7 +44,7 @@ export default function DashboardPage({ selection, onSelect, units = [], stages 
           </label>
           <p className="small">Du {formatReportDate(rows[0].date)}<br />au {formatReportDate(rows.at(-1).date)}</p>
           <a className="btn outline" href="#report/avancement">Ouvrir les détails du bâtiment</a>
-          <p className="small">La saisie Avancement reste en attente du choix A/B/C.</p>
+          <p className="small">Ouvrir la liste des bâtiments et le détail de leurs phases.</p>
         </section>
         <section className="card chart-card">
           <div className="chart-heading"><h2 className="plot-title">{unit}</h2><span className="small">{stage} · Évolution en %</span></div>

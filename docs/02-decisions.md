@@ -21,18 +21,22 @@ This file is authoritative for decision status. Suggestions elsewhere do not imp
 | D13 | Start the React/JavaScript frontend in `qamara-main/app/` using Vite, with the existing desktop preview as the visual reference; Dev A owns frontend, Dev B owns Laravel/data | User approval on 2026-12-12: “alors commance”; add explanatory comments for the other developer. This supersedes D06's no-scaffold boundary for frontend only; O01 and the Laravel transport/deployment decisions remain open |
 | D14 | The deliverable is the production application, not a demo; fixtures and role simulations are development tools only | User clarification on 2026-12-13. Keep production builds free of fictitious accounts/reports and the private reference PDF; do not present local state as persistence. D13's frontend/backend ownership remains unchanged; transport O02 still needs confirmation |
 | D15 | Finish Dev A's page structures even when data is missing, explicitly identifying missing fields/data and unavailable server actions | User instruction on 2026-12-13. Build reusable screens with empty states and proposed fields clearly marked, without waiting for backend transport. This does not select Avancement A/B/C or approve open business/security rules |
+| D16 | Select Avancement B: building list with a detail/editor panel; O01 resolved | User: “b will be better”. Stop asking A/B/C; preserve A/C as historical alternatives |
+| D17 | Block Avancement phases extend through R+3, rather than stopping at R+1 | User instruction: “for blocs the phases will be till R+3”. Phase list confirmed in D18 |
+| D18 | Current block phases: Fondation; Élévation RDC; Plancher RDC; Élévation R+1; Plancher R+1; Élévation R+2; Plancher R+2; Élévation R+3; Plancher R+3. Villas retain the existing phases through R+1. O20 resolved | User approved the proposed list: “that's good for now but we may have changes later”. This is the current baseline, not an immutable schema; keep phases configurable per unit/type rather than assuming five or nine everywhere |
+| D19 | Use the supplied `SBTH Construction Logo.png` on the login page and shared app header | User supplied the actual file. Preserve the original and artwork proportions; a margin-trimmed local asset is allowed for legibility. Do not modify the exact reference PDF |
+| D20 | Use a full-viewport website shell directly under React's mount root; remove the `.phone.desktop-preview` wrapper, preview framing and top preview strips. Place an accessible eye toggle inside the password field | Explicit user correction: the deliverable is a real website, not a preview. Keep the React mount point, brand tokens and preserved reference prototypes; prototype frame geometry is no longer an app acceptance criterion |
+| D21 | Effectifs: add teams with freely named categories and nonnegative integer headcounts; derive team totals and the site total. Add cranes and engines independently using their existing fields | User described team → categories → team total → chantier total and confirmed “saisie librement”. O07 resolved. Preserve legacy aggregate counts without inventing their breakdown |
 
 ## Open decisions
 
 | ID | Question | Recommended next action |
 |---|---|---|
-| O01 | Avancement A cards, B list/detail, C by stage, or combination? | Review desktop screens 20–22; B is the recommendation, not a selection |
 | O02 | Inertia monolith or separate React SPA/API? | Prefer Laravel’s React/Inertia starter for this small internal app; confirm deployment needs |
 | O03 | Which supported PHP/Laravel/React versions and database? | Check hosting/runtime constraints at scaffold time; lock compatible versions |
 | O04 | Who validates, reopens, sees drafts, exports drafts? | Approve permission and lifecycle matrix before writes/export |
 | O05 | How is global Avancement calculated? | Obtain weights, missing-value rules and rounding; do not assume average |
 | O06 | Is progress cumulative, can it decrease, may stages be out of order? | Confirm before copy-forward or validation rules |
-| O07 | Required Effectifs breakdown? | Brief says team/role/headcount; phone mockup’s P/I/M/P columns are unexplained |
 | O08 | Exact equipment fields and statuses? | Confirm whether “Bon/Non utilisé” maps to “En marche/Maintenance/En panne” |
 | O09 | Actual Béton/armature fields and units? | Obtain original pages; retain placeholder meanwhile |
 | O10 | Official export workbook, logo, PDF format and limits? | Obtain real templates/assets; choose portrait vs landscape explicitly |

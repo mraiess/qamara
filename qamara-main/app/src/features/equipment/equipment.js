@@ -3,6 +3,10 @@ export const equipmentGroupLabels = { grues: 'État des grues', engins: 'Engins 
 export const demoEquipmentStatuses = ['En marche', 'En panne', 'En maintenance'];
 const editableFields = new Set(['designation', 'operator', 'entryDate', 'status', 'photo']);
 
+export function createEquipmentItem() {
+  return { id: `equipment-${crypto.randomUUID()}`, designation: '', operator: '', entryDate: '', status: '', photo: null };
+}
+
 export function createEquipmentState(groups = {}) {
   return Object.fromEntries(Object.keys(equipmentGroupLabels).map((group) => [
     group, { saved: structuredClone(groups[group] || []), draft: structuredClone(groups[group] || []) },
@@ -34,6 +38,10 @@ export function equipmentReducer(state, action) {
   if (action.type === 'initialize') return createEquipmentState(action.groups);
   if (!Object.hasOwn(equipmentGroupLabels, action.group)) return state;
   const group = state[action.group];
+  if (action.type === 'add') {
+    if (!action.item?.id || group.draft.some(({ id }) => id === action.item.id)) return state;
+    return { ...state, [action.group]: { ...group, draft: [...group.draft, structuredClone(action.item)] } };
+  }
   if (action.type === 'change') {
     if (!editableFields.has(action.field) || !group.draft.some(({ id }) => id === action.id)) return state;
     return {

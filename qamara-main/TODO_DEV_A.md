@@ -11,18 +11,25 @@ Référence obligatoire: `previews/desktop/index.html` + `styles/tokens.css` + `
 - [ ] Confirmer O02 avec Dev B : Inertia ou SPA/API avant d'implémenter le transport réel.
 - [ ] Revue finale utilisateur : parcourir les écrans disponibles et noter les écarts au preview.
 - [x] Construire les pages malgré les données manquantes et signaler chaque manque (D15).
-- [ ] Choisir l'éditeur final Avancement A/B/C/combinaison ; la page de contexte est disponible sans ce choix.
+- [x] Choix Avancement confirmé : **B**, liste de bâtiments + panneau de détail ; blocs jusqu'à R+3 (D16/D17).
+- [x] Confirmer les phases actuelles : neuf pour les blocs jusqu'à R+3, phases existantes des villas jusqu'à R+1 ; liste révisable ultérieurement (D18).
+- [x] Implémenter l'éditeur B avec phases configurables selon l'unité/type, sans nombre de phases fixé dans les composants.
+- [x] Préserver recherche, sélection et brouillons par unité à la navigation ; isoler l'aperçu des données non enregistrées.
+- [x] Gérer vide/zéro, 0–100 et décimales exactes, version d'origine, annulation par unité, conflit/refus/expiration/verrou, attente et acquittement.
+- [x] Bloquer une sauvegarde si la configuration des phases a changé pendant la saisie, sans effacer silencieusement le brouillon.
 
 ## À faire (prochaines étapes)
 - [x] Initialiser `app/` en Vite + React JSX (`src/styles`, `components`, `layouts`, `pages`, `features`, `services`, `mocks`).
 - [x] Importer les tokens de base et réutiliser les CSS du preview sans modifier les références.
-- [x] Reproduire le shell desktop du preview (sidebar, topbar, zone contenu, navigation), avec adaptation mobile.
+- [x] Livrer un shell de site plein viewport (sidebar, en-tête, contenu, navigation mobile), sans wrapper `.phone.desktop-preview` ni cadre extérieur (D20).
 - [x] Ajouter les composants partagés utilisés : bouton, champ d'effectif, navigation de sections, icône, badge.
 - [x] Ajouter les composants nécessaires : états de lecture, notice de données manquantes et traitement d'actions serveur acquittées ; pas de nouveau kit UI.
 - [x] Implémenter l'**Accueil Admin** avec données mock, indicateurs dérivés et liens de navigation.
 - [x] Implémenter **Effectifs** : saisie, validation, zéro distinct du vide, total, erreurs, annulation et conservation dans la session.
 - [x] Préserver la saisie Effectifs pendant la navigation et refléter les valeurs conservées dans l'accueil.
-- [x] Implémenter le **Tableau de bord** du preview : 22 unités, 5 phases, données synthétiques, trous préservés, points clavier/tactile et tableau de valeurs.
+- [x] Ajouter équipes/catégories à noms libres, totaux équipe/chantier, lecture seule et aperçu détaillé (D21).
+- [x] Ajouter des grues/engins indépendamment, y compris dans un groupe vide autorisé, avec brouillons et annulation.
+- [x] Implémenter le **Tableau de bord** du preview : 22 unités, phases adaptées aux blocs/villas, données synthétiques, trous préservés, points clavier/tactile et tableau de valeurs.
 - [x] Implémenter l'**Historique** : filtre par date, état vide et consultation des métadonnées disponibles ; ne pas fabriquer le contenu historique.
 - [x] Implémenter les **Photos locales** : import/capture, légendes, réorganisation, suppression, visionneuse et erreurs de lecture.
 - [x] Libérer les URL d'images à la suppression/fermeture et signaler la perte des données locales au rechargement.
@@ -31,7 +38,7 @@ Référence obligatoire: `previews/desktop/index.html` + `styles/tokens.css` + `
 - [x] Ajouter les photos de matériel : import/décodage, remplacement, retrait, erreur et restauration du snapshot ; ne pas les compter comme photos quotidiennes.
 - [x] Garder les photos encore utilisées par le snapshot lors d'une modification du brouillon et libérer les URL devenues inutilisées.
 - [x] Construire **Béton** : situation inconnue/absence d'activité, saisie/annulation, absence de quantités inventées ; champs finaux signalés.
-- [x] Construire la page **Avancement** : contexte unité/phase, consultation et données absentes ; pas d'éditeur A/B/C choisi implicitement.
+- [x] Remplacer la page de contexte **Avancement** par l'éditeur **B** approuvé, y compris liste/détail mobile et lecture seule.
 - [x] Implémenter l'écran **Validation des rapports** : liste, recherche/date/statut, détail, commentaire, confirmation, actions bloquées sans contenu/version/permission/service.
 - [x] Implémenter l'écran **Dépenses** : liste, filtres, formulaire ajout/édition, erreurs et attente/succès/refus/conflit ; champs provisoires et devise non présélectionnée.
 - [x] Préserver les brouillons Effectifs/Matériel/Dépenses dans la navigation de l'entrée sans fixtures, sans stockage durable ni faux acquittement.
@@ -55,23 +62,26 @@ Référence obligatoire: `previews/desktop/index.html` + `styles/tokens.css` + `
 - [x] Construire **Connexion**, **Profil**, **Comptes** (création/édition/support) et **Administration** avec données absentes explicites, callbacks et droits non déduits.
 - [x] Donner aux pages rapport/photos/aperçu/exports/dashboard/historique une entrée sans mocks ; un verrou inconnu ne permet pas l'édition.
 - [x] Faire de `npm run dev` l'entrée sans fixtures ; garder les simulations uniquement sous `npm run dev:fixtures`.
+- [x] Intégrer le logo PNG fourni dans **Connexion** et l'en-tête partagé, avec proportions conservées et original inchangé.
+- [x] Remplacer le bouton texte de visibilité du mot de passe par un bouton œil intégré au champ, accessible au clavier et sans soumission du formulaire.
 - [ ] Brancher les services API (remplacer mocks) selon `docs/07-contracts.md`.
 - [x] Gérer chargement/erreur/nouvelle tentative pour la lecture du jeu de démonstration ; états vides et erreurs locaux des modules livrés.
 - [ ] Tester les erreurs réelles HTTP, permissions et conflits lors du raccordement Laravel.
 - [ ] Passer `checks/preview-checklist.md` avant validation de chaque écran.
 
 ## Bloqué / à valider avant implémentation
-- [ ] **Avancement (A/B/C/combinaison)** : ne pas coder la logique finale tant que la direction n'est pas choisie (`docs/02-decisions.md`).
+- [x] **Avancement B / phases blocs** : direction et liste actuelle confirmées (D16–D18). Les futures modifications seront enregistrées sans traiter cette liste comme immuable.
 - [ ] **Validation / réouverture** : matrice de permissions et cycle final non approuvés (O04).
-- [ ] **Effectifs / Engins / Béton** : sémantique finale O07/O08/O09 ; la saisie Effectifs utilise seulement les exemples existants.
+- [x] **Effectifs** : équipes, catégories libres et totaux confirmés (D21, O07 résolu).
+- [ ] **Engins / Béton** : champs/états et sémantique finale O08/O09 encore ouverts.
 - [ ] **Dépenses** : confirmer les champs/règles comptables proposés avant intégration ; la page est construite et indique ce manque.
 - [ ] **Laravel / exports** : transport Inertia ou API, payloads, règles d'accès et modèle Excel à stabiliser avec Dev B.
 - [ ] **Support SuperAdmin réel** : consentement/notification, durée, réauthentification, cibles protégées et audit à approuver (O17). La simulation locale ne tranche pas ces règles.
 
 ## Fait
 - [x] Installer les dépendances et générer `app/package-lock.json` ; blocage réseau npm résolu.
-- [x] `npm test` : **30 tests passent** (résultat du 13/12/2026 ; pages sans données, filtres, valeurs inconnues, verrouillage et isolation du build production).
-- [x] `npm run test:browser` : **build + parcours Chromium passent**, avec contrôle 320/390/768/1440px, zoom 200%, console et géométrie de l'accueil comparée au preview.
+- [x] `npm test` : **40 tests passent** (catégories libres/totaux, ajout matériel, Avancement par type/unité, pages sans données et isolation du build production).
+- [x] `npm run test:browser` : **build + parcours Chromium passent**, avec contrôle 320/390/768/1440px, zoom 200%, console, root plein viewport, bouton œil, équipes/catégories libres (7 + 5 = 12), ajouts grues/engins, annulation, brouillons exclus de l'aperçu et verrouillage.
 - [x] `python3 qamara-main/checks/check_structure.py` : contrôle de structure validé.
 - [x] Captures de contrôle disponibles dans `/tmp/opencode/qamara-frontend-checks/` (hors dépôt).
 - [x] Vérifier les parcours Responsable/SuperAdmin à 320/390/768/1440px, les liens directs vers les comptes, le retour de simulation et les imports commencés avant un changement de parcours.

@@ -45,7 +45,8 @@ Late retries cannot mutate validated report content silently.
   are deferred. Excel workbook contents/layout still require agreement.
 - Legacy portrait A4 grid: design reference, not final selected output.
 - Two-page A4 landscape Avancement: separately created alternative; not approved yet.
-- Interactive Avancement A/B/C: unselected; export layout need not mirror it.
+- Interactive Avancement B is selected (D16); export layout need not mirror it.
+  Saved revision labels and applicable phases must reflect D18 or the later configuration.
 - Existing landscape PDF is an **image-based mockup**, not a production export pipeline.
   Build searchable text/vector tables for production where possible.
 - [Report V2](../prototypes/report-v2/README.md) is the current paginated browser

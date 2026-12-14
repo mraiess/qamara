@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import Button from '../components/Button.jsx';
-import CountField from '../components/CountField.jsx';
+import StaffingEditor from '../components/StaffingEditor.jsx';
 import SectionNavigation from '../components/SectionNavigation.jsx';
 import StatusBadge from '../components/StatusBadge.jsx';
 import { formatReportDate } from '../features/reports/report-summary.js';
@@ -10,8 +10,6 @@ export default function StaffingPage({ report, draft, dirty, onChange, onSave, o
   const [errors, setErrors] = useState({});
   const [message, setMessage] = useState('');
   const form = useRef(null);
-  const preview = validateStaffDraft(draft);
-  const total = preview.staff?.reduce((sum, row) => sum + row.count, 0);
 
   function submit(event) {
     event.preventDefault();
@@ -32,21 +30,13 @@ export default function StaffingPage({ report, draft, dirty, onChange, onSave, o
       <div className="row report-meta"><span className="small">{formatReportDate(report.date)}</span><StatusBadge>{report.statusLabel}</StatusBadge></div>
       <SectionNavigation activeSection="effectifs" />
       <h2>Effectifs par équipe</h2>
-      <p className="notice">Exemples du preview. Le détail par métier reste à confirmer ; aucun champ métier supplémentaire n’est inventé.</p>
+       <p className="notice">Ajoutez des équipes et des catégories en saisie libre. Les anciens effectifs globaux restent conservés sans inventer leur détail.</p>
       <form ref={form} noValidate onSubmit={submit}>
-        <section className="card">
-          {draft.map((team) => (
-            <CountField key={team.id} id={`staff-${team.id}`} label={team.label}
-              value={team.value} error={errors[team.id]}
-              onChange={(value) => {
-                onChange(team.id, value);
-                setMessage('');
-                setErrors((previous) => ({ ...previous, [team.id]: undefined, total: undefined }));
-              }} />
-          ))}
-          <div className="row"><strong>Total du chantier</strong><output className="staff-total" aria-label="Total des effectifs">{total ?? 'À vérifier'}</output></div>
-          {errors.total && <p className="field-error" role="alert">{errors.total}</p>}
-        </section>
+        <StaffingEditor draft={draft} errors={errors} onChange={(next) => {
+          onChange(next);
+          setMessage('');
+          setErrors({});
+        }} />
         <div className="stack report-actions">
           <Button variant="primary" type="submit">Conserver les effectifs dans cette session</Button>
           <Button disabled={!dirty} onClick={() => {

@@ -19,6 +19,7 @@ import HistoryPage from '../pages/HistoryPage.jsx';
 import DashboardPage from '../pages/DashboardPage.jsx';
 import { reportSections } from '../features/reports/report-summary.js';
 import { useServerAction } from '../features/shared/useServerAction.js';
+import { resolveProgressStages } from '../features/reports/progress.js';
 
 const titles = { home: 'Accueil', report: 'Rapport', photos: 'Photographies', history: 'Historique', dashboard: 'Tableau de bord',
   plus: 'Mon espace', validation: 'Validation des rapports', expenses: 'Dépenses', login: 'Connexion',
@@ -68,7 +69,10 @@ export default function FrontendApp({ user = null, data = {}, capabilities = {},
     case 'administration': content = <AdministrationPage status={connected && !capabilities.canAdminister ? 'forbidden' : 'ready'} project={data.project} audit={data.audit} />; break;
     case 'report':
       content = section === 'beton' ? <ConcretePage key={`${sourceKey}-${report?.id || ''}`} value={report?.concrete?.situation} canEdit={canEdit} onSave={actions.saveConcrete} />
-        : section === 'avancement' ? <ProgressPage units={data.units} stages={data.stages} observations={report?.progress} />
+        : section === 'avancement' ? <ProgressPage key={draftKey} units={data.units} stages={data.stages} observations={report?.progress} report={report} canEdit={canEdit} onSave={actions.saveProgress}
+          initialWorkspace={drafts[draftKey]?.workspace} onWorkspaceChange={(workspace) => setDrafts((previous) => previous[draftKey]?.workspace === workspace ? previous : {
+            ...previous, [draftKey]: { workspace, dirty: Object.values(workspace.drafts).some((draft) => draft.dirty) },
+          })} />
           : <ServerReportPage key={draftKey} report={report} section={section || 'effectifs'} canEdit={canEdit} onSave={actions.saveReportSection} equipmentStatuses={data.equipmentStatuses}
             initialDraft={drafts[draftKey]} onDraftChange={(draft) => setDrafts((previous) => {
               const next = { ...previous };
@@ -79,14 +83,16 @@ export default function FrontendApp({ user = null, data = {}, capabilities = {},
       break;
     case 'photos': content = <ServerPhotosPage photos={report?.photos} canEdit={canEdit} onUpload={actions.uploadPhotos} onRemove={actions.removePhoto} onUpdate={actions.updatePhoto} />; break;
     case 'exports': content = <ServerExportsPage report={report} onExport={actions.requestExport} formats={capabilities.exportFormats} />; break;
-    case 'preview': content = <ServerPreviewPage report={report} />; break;
+    case 'preview': content = <ServerPreviewPage report={report} units={data.units} stages={data.stages} />; break;
     case 'history': content = <HistoryPage reports={data.historyReports} selectedId={section} illustrative={false} />; break;
-    case 'dashboard': content = <DashboardPage selection={selection} onSelect={setSelection} units={data.units?.map(({ label }) => label)} stages={data.stages?.map(({ label }) => label)} rows={data.history?.[selection.unit]?.[selection.stage]} />; break;
+    case 'dashboard': content = <DashboardPage selection={selection} onSelect={(next) => setSelection({ ...next, stage: next.unit !== selection.unit ? 0 : next.stage })}
+      units={data.units?.map(({ label }) => label)} stages={resolveProgressStages(data.units?.[selection.unit], data.stages).stages.map(({ label }) => label)} rows={data.history?.[selection.unit]?.[selection.stage]} />; break;
     case 'home': content = report ? <HomePage data={{ report, recentReports: data.historyReports || [] }} canEdit={canEdit} illustrative={false} />
       : <><section className="card"><h2>Journal de chantier</h2><p>Aucun rapport disponible.</p><p>Le rapport du chantier sera affiché dès que les données autorisées seront fournies.</p><a className="btn primary" href="#report">Ouvrir les sections du rapport</a></section><SectionNavigation /><ProfilePage user={user} /></>; break;
     default: content = <section className="card"><h2>Page introuvable</h2><a className="btn outline" href="#home">Retour à l’accueil</a></section>;
   }
-  return <AppShell route={route} title={titles[page] || 'Page introuvable'} development={false}
+  const title = page === 'report' ? reportSections.find(({ id }) => id === section)?.label || titles.report : titles[page] || 'Page introuvable';
+  return <AppShell route={route} title={title} development={false}
     capabilities={{ effectiveRole: user?.role }} support={support}
     onEndSupport={actions.endSupport && !supportAction.busy ? () => supportAction.run(actions.endSupport, undefined, 'Fin de support confirmée.') : undefined}>
     {!connected && <p className="notice" role="status"><strong>Serveur non raccordé.</strong> Les pages sont consultables ; les données et actions manquantes sont signalées. Aucune sauvegarde serveur n’est effectuée.</p>}

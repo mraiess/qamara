@@ -1,25 +1,16 @@
 # QAMARA agent entry point
 
-This workspace contains documentation, browser prototypes and native designs,
-not a production application.
+This workspace contains the production-target React frontend in `qamara-main/app/`,
+alongside documentation and preserved prototypes/designs. Laravel integration is
+still pending. The app uses a full-viewport website layout, not a preview/device frame.
 Read [README.md](README.md) and [decisions](docs/02-decisions.md) before implementing.
 
-## First question when checking the project
+## Avancement choice recorded
 
-When the user asks to check or review the project, consult O01 in
-`docs/02-decisions.md` first. While the Avancement direction remains unselected,
-ask this before presenting the project review or starting new implementation:
-
-> Quel affichage final souhaitez-vous pour Avancement ?
-> **A** : cartes de bâtiments avec cinq barres de progression.
-> **B** : liste de bâtiments + panneau de détail pour saisir les cinq phases.
-> **C** : sélection d’une phase + progression de tous les bâtiments.
-> Une combinaison est aussi possible. **Je recommande B**, car vous avez rejeté
-> le grand tableau. Souhaitez-vous retenir B ?
-
-B is a recommendation, not an approved choice. Once the user selects a direction,
-record it in the decision register and stop asking this question on later reviews.
-Layout details: [Avancement alternatives](docs/04-ux.md#avancement-alternatives-awaiting-selection).
+The user selected **B: building list + detail/editor panel**, with block phases
+extending through **R+3**. Do not ask A/B/C again during project reviews.
+Read D16–D18 in `docs/02-decisions.md` for the selected layout and approved current
+phase list. The user expects later changes: keep phases configurable per unit/type.
 
 ## Working rules
 

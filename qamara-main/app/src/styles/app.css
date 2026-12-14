@@ -1,8 +1,6 @@
-/* Importer le CSS du preview, pas ses scripts : on conserve sa présentation
-   tout en laissant React gérer la navigation et l'affichage. Ces deux sources
-   restent intactes. Les adaptations de l'app sont regroupées ci-dessous. */
+/* Primitives visuelles et tokens partagés. Le cadre de prototype desktop
+   n'est pas importé : #root est directement la grille du site. */
 @import "../../../styles/preview-base.css";
-@import "../../../previews/desktop/desktop.css";
 @import "../../../previews/desktop/dashboard.css";
 @import "../../../styles/tokens.css";
 
@@ -19,14 +17,38 @@
   --soft: var(--color-soft);
 }
 
-body { min-width: 0; font-family: var(--font-sans); }
+body { margin: 0; min-width: 0; font-family: var(--font-sans); background: var(--color-bg); }
+#root { display: grid; grid-template-columns: 224px minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); width: 100%; height: 100dvh; }
+.site-header { grid-column: 1 / -1; grid-row: 1; display: grid; grid-template-columns: 192px minmax(0, 1fr) 38px; align-items: center; gap: 34px; min-width: 0; padding: 12px 28px; border-block-end: 1px solid var(--color-line); background: var(--color-surface); }
+.site-heading { min-width: 0; }
+.site-header .brand-name { border: 0; padding: 0; font-size: 11px; }
+.site-header .head-row { justify-content: start; flex-wrap: wrap; margin-block-start: 8px; gap: 12px; }
+.site-header h1 { margin: 0; font-size: 25px; line-height: 1.25; letter-spacing: -.65px; overflow-wrap: anywhere; }
+.site-header .avatar { position: static; width: 38px; height: 38px; margin: 0; }
 /* Les déplacements de focus et le défilement vers les erreurs doivent être immédiats. */
-.main { scroll-behavior: auto; }
+.main { grid-column: 2; grid-row: 2; width: 100%; min-width: 0; min-height: 0; padding: 28px 34px; overflow-y: auto; scroll-behavior: auto; }
+.main > :is(.card, .notice, .stack, .preview-paper, .gallery, .field, .two, p, .row, .strip) { max-width: 1120px; margin-inline: auto; }
+.home-grid { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(260px, 1fr); gap: 24px; max-width: 1120px; margin-inline: auto; }
+.home-grid > div { min-width: 0; }
+.home-grid .card { margin-block-end: 20px; }
+.home-grid h2 { margin-block-start: 0; }
+.home-grid .item { padding-block: 18px; }
+.home-grid .item strong { font-size: 15px; }
+.home-grid .stat { padding: 22px; }
+.home-grid .stat strong { font-size: 32px; }
+.home-grid .home-side > .two { margin-block-end: 24px; }
+.equipment-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.equipment-grid .card { margin: 0; }
+.gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.dashboard .dashboard-grid { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 24px; align-items: start; }
+.dashboard .chart-card { padding: 26px; min-width: 0; }
+.dashboard .chart-controls { min-width: 0; }
 a.item, a.link { text-decoration: none; }
 .list-card { padding-block: 0; }
-.head h1:focus { outline: none; }
+.site-header h1:focus { outline: none; }
 .main:focus { outline: none; }
 .main > .card > h2:first-child { margin-top: 0; }
+.nav { grid-column: 1; grid-row: 2; display: flex; flex-direction: column; justify-content: start; min-height: 0; padding: 24px 14px; gap: 8px; overflow-y: auto; background: var(--color-brand-dark); border: 0; }
 .nav::after { content: none; }
 .nav a {
   display: flex;
@@ -114,6 +136,24 @@ input[aria-invalid="true"] { border: 2px solid #b42318; }
 .session-report-photos img { display: block; width: 100%; max-height: 440px; object-fit: contain; }
 .session-report-photos figcaption { overflow-wrap: anywhere; margin-block-start: 8px; }
 .avatar { text-decoration: none; }
+.company-logo { display: block; height: auto; max-width: 100%; object-fit: contain; }
+.site-header .header-logo { width: 150px; }
+.auth-card .login-logo { width: 220px; margin: 0 auto 24px; }
+.password-field > label { display: block; font-size: 13px; font-weight: 650; margin-block-end: 7px; }
+.password-input { position: relative; }
+.password-input input#login-password { padding-inline-end: 54px; }
+.password-toggle { position: absolute; inset-inline-end: 1px; inset-block-start: 1px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 6px; color: var(--color-muted); background: transparent; }
+.password-toggle:hover { color: var(--color-brand-dark); background: var(--color-soft); }
+.staffing-editor { display: grid; gap: 16px; }
+.staffing-editor .card { margin: 0; min-width: 0; }
+.staffing-editor > .btn { justify-self: start; }
+.staff-category { display: grid; grid-template-columns: minmax(0, 2fr) minmax(90px, 1fr); gap: 16px; padding-block: 12px; border-block-start: 1px solid var(--line); }
+.staff-category .field { min-width: 0; }
+.staff-team-total { border-block-start: 1px solid var(--line); padding-block-start: 16px; margin-block-start: 16px; }
+.staff-site-total { background: var(--soft); }
+@media (max-width: 480px) {
+  .staff-category { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}
 .account-summary { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 12px; margin-block: 24px; }
 .account-summary dt { color: var(--color-muted); }
 .account-summary dd { margin: 0; overflow-wrap: anywhere; }
@@ -143,31 +183,49 @@ input[aria-invalid="true"] { border: 2px solid #b42318; }
 .progress-reading { display: contents; }
 .equipment-server-photo { width: 100%; max-height: 220px; object-fit: contain; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.progress-workspace { display: grid; grid-template-columns: minmax(240px, 300px) minmax(0, 1fr); gap: 24px; align-items: start; }
+.progress-workspace > .card { min-width: 0; }
+.progress-unit-list { list-style: none; padding: 0; margin: 12px 0 0; max-height: 55dvh; overflow-y: auto; }
+.progress-unit-list li + li { margin-block-start: 8px; }
+.progress-unit-button { display: grid; gap: 4px; width: 100%; min-height: 56px; text-align: start; padding: 12px; border: 1px solid var(--color-line); border-radius: 6px; background: var(--color-surface); color: var(--color-ink); font: inherit; cursor: pointer; }
+.progress-unit-button span { font-size: 13px; color: var(--color-muted); }
+.progress-unit-button[aria-current="true"] { border-color: var(--color-brand-primary); background: var(--color-soft); box-shadow: inset 3px 0 var(--color-brand-primary); }
+.progress-phase-list { display: grid; gap: 0; }
+.progress-phase-row { padding-block: 14px; border-block-end: 1px solid var(--color-line); }
+.progress-phase-row .field { display: grid; grid-template-columns: minmax(0, 1fr) minmax(100px, 150px); align-items: center; gap: 8px 16px; margin: 0; }
+.progress-phase-row .field-error { grid-column: 1 / -1; }
+.progress-phase-row .field > .progress-input { display: flex; align-items: center; gap: 8px; min-width: 0; margin: 0; font-weight: 400; }
+.progress-input input { min-width: 0; width: 100%; }
+.progress-values { margin: 0; }
+.progress-values > div { display: flex; justify-content: space-between; gap: 16px; padding-block: 16px; border-block-end: 1px solid var(--color-line); }
+.progress-values dd { margin: 0; font-weight: 700; text-align: end; }
+.progress-back { display: none; }
+.progress-report details { padding-block: 12px; border-block-end: 1px solid var(--color-line); }
+.progress-report summary { min-height: 44px; cursor: pointer; font-weight: 600; overflow-wrap: anywhere; }
+@media screen and (max-width: 767px) {
+  .progress-workspace { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .progress-workspace[data-detail="false"] .progress-detail-panel,
+  .progress-workspace[data-detail="true"] .progress-unit-panel { display: none; }
+  .progress-back { display: inline-flex; margin-block-end: 20px; }
+  .progress-unit-list { max-height: 50dvh; }
+  .progress-phase-row .field { grid-template-columns: minmax(0, 1fr); }
+  .progress-input { max-width: 220px; }
+}
 
-/* Le preview desktop est volontairement fixe ; l'app reste une seule interface
-   responsive. Sous 1100px, la navigation passe sous le contenu sans débordement. */
+/* Site plein écran : navigation latérale puis barre basse sur petit écran. */
 @media screen and (max-width: 1099px) {
-  .desktop-note { display: none; }
-  .phone {
-    width: 100%;
-    height: 100dvh;
-    min-height: 0;
-    margin: 0;
-    border: 0;
-    border-radius: 0;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto auto minmax(0, 1fr) auto;
-  }
-  .prototype { grid-column: 1; grid-row: 1; font-size: 11px; }
-  .head { grid-column: 1; grid-row: 2; padding: 16px; }
-  .brand .mark { position: static; font-size: 26px; }
-  .brand-name { font-size: 11px; }
-  .head h1 { font-size: 23px; }
-  .avatar { position: static; margin-inline-start: auto; width: 38px; height: 38px; }
-  .main { grid-column: 1; grid-row: 3; padding: 20px; }
+  #root { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; }
+  .site-header { grid-template-columns: 88px minmax(0, 1fr) 38px; gap: 8px 12px; padding: 16px; }
+  .site-header .header-logo { grid-column: 1; grid-row: 1; width: 88px; }
+  .site-heading { display: contents; }
+  .site-header .brand-name { grid-column: 2; grid-row: 1; }
+  .site-header .head-row { grid-column: 1 / -1; grid-row: 2; }
+  .site-header h1 { font-size: 23px; }
+  .site-header .avatar { grid-column: 3; grid-row: 1; }
+  .main { grid-column: 1; grid-row: 2; padding: 20px; }
   .nav {
     grid-column: 1;
-    grid-row: 4;
+    grid-row: 3;
     flex-direction: row;
     gap: 0;
     padding: 6px 4px max(8px, env(safe-area-inset-bottom));
@@ -177,7 +235,7 @@ input[aria-invalid="true"] { border: 2px solid #b42318; }
   .home-grid { grid-template-columns: minmax(0, 1fr); }
   .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .equipment-grid { grid-template-columns: minmax(0, 1fr); }
-  .desktop-preview .dashboard .dashboard-grid { grid-template-columns: minmax(0, 1fr); }
+  .dashboard .dashboard-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media screen and (max-width: 600px) {
   .gallery { grid-template-columns: minmax(0, 1fr); }

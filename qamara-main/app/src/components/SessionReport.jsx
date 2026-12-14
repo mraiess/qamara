@@ -1,5 +1,7 @@
 import { formatReportDate } from '../features/reports/report-summary.js';
 import StatusBadge from './StatusBadge.jsx';
+import ProgressReport from './ProgressReport.jsx';
+import StaffingReport from './StaffingReport.jsx';
 
 function EquipmentTable({ group, items, local }) {
   const cranes = group === 'grues';
@@ -39,18 +41,14 @@ export default function SessionReport({ report, section = null, local = true }) 
         Les champs métier ouverts restent non renseignés.</p>
       {shows('effectifs') && <section data-session-section="effectifs">
         <h3>Effectifs du chantier</h3>
-        <table className="session-staff-table"><caption>{local ? 'Effectifs conservés dans la session' : 'Effectifs du rapport'}</caption>
-          <thead><tr><th scope="col">Équipe</th><th scope="col">Effectif</th></tr></thead>
-          <tbody>{report.staff.map((team) => <tr key={team.id}><th scope="row">{team.label}</th><td>{team.count ?? 'Non renseigné'}</td></tr>)}</tbody>
-          <tfoot><tr><th scope="row">Total du chantier</th><td data-session-staff-total>{report.totalStaff ?? 'Non renseigné'}</td></tr></tfoot>
-        </table>
+        <StaffingReport staff={report.staff} caption={local ? 'Effectifs conservés dans la session' : 'Effectifs du rapport'} />
         <p className="small">Le détail par métier n’est pas déduit des anciens totaux.</p>
       </section>}
       {shows('grues') && <EquipmentTable group="grues" items={report.groups.grues} local={local} />}
       {shows('engins') && <EquipmentTable group="engins" items={report.groups.engins} local={local} />}
       {shows('beton') && <section data-session-section="beton"><h3>Béton et armature</h3><p>{report.concrete?.situation === 'none' ? 'Aucune opération déclarée pour cette journée.' : 'Section non renseignée. Champs et unités à confirmer.'}</p></section>}
       {shows('avancement') && <section data-session-section="avancement"><h3>Avancement des structures</h3>
-        <p>{local ? 'Présentation de saisie à choisir (A, B, C ou combinaison). Les courbes fictives du tableau de bord ne constituent pas des relevés de ce rapport.' : 'Relevés détaillés à fournir pour cette révision. Aucun avancement n’est déduit des autres rapports.'}</p>
+        <ProgressReport units={report.units} stages={report.stages} observations={report.progress} />
       </section>}
       {shows('photos') && <section data-session-section="photos">
         <h3>Photos prises du chantier</h3>

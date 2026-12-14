@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import Icon from '../components/Icon.jsx';
 import StatusBadge from '../components/StatusBadge.jsx';
 import Button from '../components/Button.jsx';
+import CompanyLogo from '../components/CompanyLogo.jsx';
 
 const navigation = [
   ['home', 'Accueil'], ['dashboard', 'Tableau de bord'], ['report', 'Rapport'], ['photos', 'Photos'],
@@ -26,21 +27,19 @@ export default function AppShell({ route, title, children, identity = {}, capabi
         event.preventDefault();
         content.current.focus();
       }}>Aller au contenu</a>
-      <div className="desktop-note"><span>{development ? 'Développement frontend · Référence desktop QAMARA' : 'SBTH · QAMARA · Journal de chantier'}</span></div>
-      <div className="phone desktop-preview">
-        <div className="prototype">{development ? 'Données fictives · Aucun compte connecté · Aucune sauvegarde serveur' : 'Journal de chantier · Espace de travail'}</div>
-        <header className="head">
-          <div className="brand">
-            <span className="mark">SBTH</span>
+        <header className="site-header">
+          <CompanyLogo className="header-logo" />
+          <div className="site-heading">
             <span className="brand-name">QAMARA BEACHE<br />Journal de chantier</span>
-            <a className="avatar" href="#plus" aria-label={`Ouvrir Mon espace${development ? ' · Parcours de développement' : ''}`}>{capabilities.effectiveRole?.[0] || '?'}</a>
+            <div className="head-row">
+              <h1 ref={heading} tabIndex={-1}>{title}</h1>
+              <StatusBadge>{development ? `${capabilities.effectiveRole} · démo` : capabilities.effectiveRole || 'Non connecté'}</StatusBadge>
+            </div>
           </div>
-          <div className="head-row">
-            <h1 ref={heading} tabIndex={-1}>{title}</h1>
-            <StatusBadge>{development ? `${capabilities.effectiveRole} · démo` : capabilities.effectiveRole || 'Non connecté'}</StatusBadge>
-          </div>
+          <a className="avatar" href="#plus" aria-label={`Ouvrir Mon espace${development ? ' · Parcours de développement' : ''}`}>{capabilities.effectiveRole?.[0] || '?'}</a>
         </header>
         <main className="main" id="main-content" ref={content} tabIndex={-1}>
+          {development && <p className="notice">Données fictives · Aucun compte connecté · Aucune sauvegarde serveur</p>}
           {identity.targetId && <aside className="demo-support-banner" role="status" aria-label="Simulation Agir en tant que">
             <div><strong>Simulation locale : SuperAdmin agit en tant que {capabilities.effectiveRole}</strong>
               <p>Aucun compte réel ni session serveur.</p></div>
@@ -62,7 +61,6 @@ export default function AppShell({ route, title, children, identity = {}, capabi
           ))}
           <p className="nav-caption">QAMARA BEACHE<br />Journal de chantier{development && <><br /><br />Frontend en développement</>}</p>
         </nav>
-      </div>
     </>
   );
 }

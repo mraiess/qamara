@@ -49,27 +49,41 @@ Les routes sont listées dans `FRONTEND_HANDOFF.md`. Validation, Dépenses, Bét
 contexte Avancement, Connexion, Profil, Comptes et Administration sont construits.
 Les pages rapport/photos/aperçu/exports/dashboard/historique ont une entrée sans
 fixtures. Les actions attendent un callback acquitté et conservent la saisie sur erreur.
-Les champs manquants sont signalés ; l'éditeur final Avancement reste à choisir.
+Les champs manquants sont signalés. Avancement B est implémenté avec phases
+configurables : neuf pour les blocs jusqu'à R+3, cinq pour les villas jusqu'à R+1.
 
 ## Atelier de référence préservé (`dev:fixtures`)
 
 - Shell React, accueil Admin de démonstration et indicateurs issus des données locales.
 - Navigation au clavier, retour navigateur, rechargement d'un lien `#report/avancement`.
-- Même composition desktop que le preview ; adaptation sur petits écrans.
+- Identité visuelle conservée, avec un vrai shell de site plein viewport, sans cadre de prototype ; adaptation sur petits écrans.
 - Effectifs : champs validés, total, conservation locale, annulation et navigation sans perte du brouillon.
 - Grues / Engins : deux groupes distincts, champs du preview, dates, états illustratifs, photos locales, conservation et annulation.
 - Historique : filtre de date, état vide et détail des métadonnées disponibles.
 - Photos : import/capture sur l'appareil, légendes, ordre, suppression et aperçu agrandi.
-- Tableau de bord : 22 unités / 5 phases, points accessibles et tableau ; dates synthétiques et courbes interrompues sur valeur absente.
+- Tableau de bord : 22 unités / phases applicables au type, points accessibles et tableau ; dates synthétiques et courbes interrompues sur valeur absente.
 - Aperçu : huit pages du PDF fourni et, séparément, une vue HTML des valeurs conservées dans cette session.
 - PDF : téléchargement exact du document fourni, contrôle de disponibilité et erreurs/nouvelle tentative ; Excel explicitement à venir.
 - Mon espace : sélection de parcours fictif, lecture seule Responsable et simulation « Agir en tant que » SuperAdmin avec retour.
-- Béton et la saisie Avancement restent non finalisés ; aucune validation de rapport n'est simulée comme réelle.
+- Avancement B : recherche/type, liste et détail, saisie configurable et brouillons par unité. Aucun relevé de rapport ne provient des courbes synthétiques.
+- Béton reste limité à la situation prévue par le preview ; aucune validation de rapport n'est simulée comme réelle.
 
 Il n'y a ni connexion, ni écriture serveur, ni API Laravel, ni upload serveur, ni génération
 de PDF/Excel à partir des saisies dans cette app. Le téléchargement est un fichier de référence fixe.
 Recharger restitue les exemples d'origine. Les exports du prototype restent dans
 `../previews/desktop/` ; ils n'ont pas été remplacés.
+
+## Logo fourni
+
+`CompanyLogo.jsx` utilise `src/assets/sbth-construction-logo.png`, copie du fichier
+utilisateur `SBTH Construction Logo.png`. Seules les marges blanches sont réduites :
+recadrage `(13, 284, 1240, 1017)`, image 1227×733, sans déformation ni redessin.
+L'original dans Downloads reste inchangé. Le PNG est un asset de marque public,
+packagé par Vite avec un chemin relatif, pas une photo privée de chantier.
+
+Le même composant est utilisé dans le formulaire de connexion et l'en-tête commun,
+avec texte alternatif « SBTH Construction ». Les prototypes, le logo textuel de
+l'aperçu HTML de référence et les octets du PDF fourni ne sont pas modifiés.
 
 ## Chemin des données
 
@@ -113,17 +127,21 @@ main.jsx → normal / production : app/FrontendApp.jsx → pages sans mocks
 Les commentaires en français expliquent les frontières, les choix non évidents
 et les limitations. Éviter de commenter chaque ligne ou de recopier le code en prose.
 
-## Styles : respecter le preview
+## Styles : identité QAMARA, shell de site réel
 
-`src/styles/app.css` importe les CSS existants de `../styles/` et
-`../previews/desktop/desktop.css`, sans modifier ces références. Il associe les
-anciens noms de variables aux tokens partagés, puis adapte navigation et responsive.
+`src/styles/app.css` réutilise les primitives de `../styles/` et les styles de
+graphiques, sans importer `desktop.css` ni son cadre de prototype.
+`#root` est directement la grille du site : en-tête, navigation et contenu.
+Il n'y a plus de wrapper `.phone.desktop-preview`, marges extérieures, coins
+de faux appareil ou bandeau de preview. Le point de montage React reste nécessaire.
+Le mot de passe possède un bouton œil de 44×44px dans le champ, accessible au
+clavier et nommé pour les lecteurs d'écran ; il ne soumet pas le formulaire.
 **Conserver tout `qamara-main/` pour travailler et construire l'app** : copier seulement
 `app/` sans les styles parents ne suffit pas. Après build, `dist/` est autonome.
 
-Comparer avec `../previews/desktop/index.html` et passer
+Conserver l'identité visuelle de `../previews/desktop/index.html` et passer
 `../checks/preview-checklist.md`. Aucun nouveau kit UI ni police distante n'est ajouté.
-Le texte SBTH et les icônes reprennent le preview ; aucune photo privée n'est copiée
+Le logo SBTH fourni et les icônes conservent l'identité du projet ; aucune photo privée n'est copiée
 dans le code. Les images choisies par l'utilisateur restent dans la mémoire du navigateur.
 
 ## État local et gestion des photos
@@ -282,9 +300,9 @@ produit avant de créer les migrations. Cette étape ne crée aucune table.
 - Les nombres, équipes, dates et statuts sont des exemples du preview.
 - Complétude d'une section ≠ validation métier.
 - Pas de pourcentage global inventé.
-- Avancement attend le choix A/B/C/combinaison.
+- Avancement B et la liste actuelle des phases sont approuvés (D16–D18) ; précision, ordre, cumul et moyenne restent des règles ouvertes.
 - L'interface Grues/Engins est locale ; son contrat final reste à approuver.
-- Béton, la saisie Avancement et la validation restent à terminer.
+- Béton et l'autorité de validation nécessitent encore les règles/champs définitifs.
 - Mon espace et le support sont des simulations : authentification et gestion réelle des comptes restent à raccorder.
 - Les exports dynamiques PDF et Excel restent à réaliser côté serveur ; seul le PDF fourni est téléchargeable ici.
 - Le module Dépenses nécessite d'abord un périmètre et un écran de référence.
@@ -302,11 +320,15 @@ npm run test:browser
 Le dernier script nécessite Python 3, `/usr/bin/chromium` et `chromedriver`.
 Il démarre et ferme ses propres serveurs/session headless ; aucun navigateur personnel
 n'est utilisé. Il teste le build sous `/nested/qamara/`, la navigation, les dimensions
-320/390/768/1440px sur les écrans livrés et compare la géométrie desktop au preview. Les captures sont dans
+320/390/768/1440px sur les écrans livrés et vérifie que le site remplit le viewport
+sans cadre de preview. Le bouton œil est contrôlé en clic et au clavier. Les captures sont dans
 `/tmp/opencode/qamara-frontend-checks/`. Cela ne prouve pas une conformité pixel par pixel
 ni la sécurité Laravel.
 
-Dernier résultat, 13/12/2026 : **30 tests passent**, dont les nouvelles pages sans données et l'isolation du build production.
+Dernier résultat : **40 tests passent**, dont catégories libres et totaux Effectifs,
+ajouts de matériel indépendants, Avancement B configurable, pages sans données et
+isolation du build production. Les parcours Chromium vérifient également les
+équipes/catégories, les ajouts de grues/engins, l'annulation et les verrous.
 Les parcours Chromium couvrent effectifs, grues/engins, historique, photos synthétiques
 et dashboard, ainsi que l'entrée production sans session fictive.
 Les parcours Grues/Engins couvrent les groupes séparés, les champs, le statut vide,

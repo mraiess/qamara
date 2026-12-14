@@ -1,3 +1,5 @@
+import { staffingTotal } from './staffing.js';
+
 export const reportSections = [
   { id: 'effectifs', label: 'Effectifs', icon: 'team' },
   { id: 'grues', label: 'État des grues', icon: 'crane' },
@@ -12,8 +14,7 @@ export const reportSections = [
  */
 export function summarizeReport(report) {
   const knownSections = new Set(reportSections.map(({ id }) => id));
-  const total = Array.isArray(report.staff) && report.staff.every(({ count }) => Number.isSafeInteger(count) && count >= 0)
-    ? report.staff.reduce((sum, { count }) => sum + count, 0) : null;
+  const total = Array.isArray(report.staff) && report.staff.length === 0 ? 0 : staffingTotal(report.staff);
   return {
     staffCount: Number.isSafeInteger(total) ? total : null,
     teamCount: Array.isArray(report.staff) ? report.staff.length : null,

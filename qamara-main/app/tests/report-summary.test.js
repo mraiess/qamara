@@ -1,6 +1,14 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
+test('l’accueil additionne les catégories au lieu de lire un total d’équipe périmé', async () => {
+  const { summarizeReport } = await import('../src/features/reports/report-summary.js');
+  assert.equal(summarizeReport({ staff: [
+    { count: 999, categories: [{ count: 3 }, { count: 4 }] },
+    { categories: [{ count: 5 }] },
+  ] }).staffCount, 12);
+});
+
 // Ces tests vérifient les valeurs visibles dans l'accueil, pas des totaux figés du preview.
 test('les indicateurs suivent les équipes, les photos et les sections du rapport', async () => {
   const { summarizeReport } = await import('../src/features/reports/report-summary.js');

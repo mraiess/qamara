@@ -40,7 +40,7 @@ export default function EquipmentPage({ report, group, editor }) {
       <div className="row report-meta"><span className="small">{formatReportDate(report.date)}</span><StatusBadge>{report.statusLabel}</StatusBadge></div>
       <SectionNavigation activeSection={group} />
       <h2>{equipmentGroupLabels[group]}</h2>
-      <p className="notice">Données fictives · {draft.length} {group === 'grues' ? 'grues' : 'équipements'} comme dans le preview.
+      <p className="notice">Données fictives · {draft.length} {group === 'grues' ? 'grues' : 'équipements'} dans ce groupe.
         Les champs et les états restent à confirmer (O08). « Non renseigné » ne signifie pas « En marche ».</p>
       <form className="equipment-form" ref={form} noValidate onSubmit={submit}>
         {draft.length ? <div className="equipment-grid" aria-label={equipmentGroupLabels[group]}>
@@ -99,6 +99,7 @@ export default function EquipmentPage({ report, group, editor }) {
             );
           })}
         </div> : <p className="card empty">Aucun matériel dans ce groupe de démonstration.</p>}
+        <Button disabled={busy} onClick={() => { editor.add(group); setMessage(''); }}>{group === 'grues' ? 'Ajouter une grue' : 'Ajouter un engin'}</Button>
         <div className="stack report-actions">
           <Button type="submit" variant="primary" disabled={busy || !draft.length}>Conserver ce groupe dans cette session</Button>
           <Button disabled={busy || !dirty} onClick={() => {

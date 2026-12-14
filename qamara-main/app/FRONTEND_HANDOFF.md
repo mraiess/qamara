@@ -20,10 +20,10 @@ Pour développer avec le même point d'entrée sans reconstruire :
 | Route hash | Page | Données encore nécessaires |
 |---|---|---|
 | `#home` | Accueil et indicateurs dérivés | Rapport autorisé, équipes, médias, complétude |
-| `#report` / `#report/effectifs` | Effectifs | Groupement final O07 |
+| `#report` / `#report/effectifs` | Équipes / catégories libres / totaux (D21) | Persistance Laravel |
 | `#report/grues`, `#report/engins` | Éditeurs distincts et lecture seule | Matériels, états autorisés O08, médias privés |
 | `#report/beton` | Situation d'activité et zone de saisie | Tableau, champs, unités O09 ; pas de quantités inventées |
-| `#report/avancement` | Contexte unité/phase, valeurs disponibles | Composition A/B/C O01 ; pas d'éditeur final choisi |
+| `#report/avancement` | Éditeur B : liste/recherche/type, détail, sauvegarde par unité | Unités autorisées, observations de la révision, version et callback serveur |
 | `#photos` | Import/capture, galerie, légendes, ordre, suppression, visionneuse | Média/version/limites, callbacks d'upload et permissions |
 | `#history`, `#history/{id}` | Filtre et détail des métadonnées | Contenu historique et révisions ; pas de copie du rapport courant |
 | `#dashboard` | Courbes et valeurs | Unités/phases, séries datées et politique O19 |
@@ -69,10 +69,17 @@ réel ; ne pas injecter de données via des variables globales non validées.
   brut serveur. Sans contenu ni version : décisions indisponibles.
 - `data.expenses`, `data.accounts`, `data.audit`, `data.project` : listes/objets
   déjà filtrés et autorisés côté serveur ; les composants documentent leurs champs.
-- `data.units`, `data.stages` : `{ id, label }[]` ; `report.progress` :
-  `{ unitId, stageId, value }[]`. Absence ≠ 0.
+- `data.units` : `{ id, label, type, stageIds? }[]`. `type` vaut `bloc` ou `villa`
+  pour les profils actuels. `stageIds` remplace explicitement le profil pour une
+  unité ; `[]` veut dire aucune phase, jamais « utiliser neuf par défaut ».
+- `data.stages` : catalogue optionnel `{ id, label }[]`. Sans catalogue, le modèle
+  UI utilise le profil approuvé D18 (neuf phases blocs / cinq villas). Les unités,
+  elles, ne sont jamais créées automatiquement dans le build normal.
+- `report.progress` : `{ unitId, stageId, value }[]`, unique par unité/phase.
+  Absence ou `null` ≠ 0. Les identifiants, pas les libellés, définissent les associations.
 - `data.history[unitIndex][stageIndex]` : `{ date, value }[]`, chronologiques ;
-  `null` coupe la courbe. Cet index est un modèle d'affichage, pas une identité API.
+  `null` coupe la courbe. `stageIndex` suit l'ordre applicable à cette unité,
+  pas un catalogue global fixe. Cet index est un modèle d'affichage, pas une identité API.
 - `data.historyReports` : métadonnées de rapports historiques autorisés.
 - `data.equipmentStatuses` : valeurs autorisées, jamais déduites des options de démo.
 - `capabilities` : `canEditReport`, `canValidate`, `canEditExpenses`,
@@ -87,7 +94,7 @@ réel ; ne pas injecter de données via des variables globales non validées.
 ### Actions
 
 Callbacks optionnels : `login`, `logout`, `reload`, `saveReportSection`,
-`saveConcrete`, `reviewReport`, `saveExpense`, `saveAccount`, `startSupport`,
+`saveConcrete`, `saveProgress`, `reviewReport`, `saveExpense`, `saveAccount`, `startSupport`,
 `endSupport`, `uploadPhotos`, `updatePhoto`, `removePhoto`, `requestExport`.
 Sans callback, la page explique l'indisponibilité ; aucune fausse réussite.
 
@@ -104,6 +111,68 @@ session frontend et restent séparés par identité/rapport. Ils ne sont pas per
 après rechargement. Les formulaires de compte et le mot de passe ne sont pas mis
 en cache. Prévenir l'utilisateur avant les transitions d'identité et préserver
 les saisies lors d'un conflit ; le serveur doit recontrôler toutes les permissions.
+
+### Collections Effectifs / Grues / Engins (D21)
+
+`report.staff` accepte des équipes détaillées :
+`{ id, label, categories: [{ id, label, count }] }`. Les noms sont libres ;
+`count` est un entier positif ou nul. Le champ vide n'est pas zéro. Les totaux
+équipe/chantier sont dérivés des catégories, même si un ancien total est fourni.
+Une équipe sans catégorie ou avec une valeur inconnue n'affiche pas un total complet.
+
+Les anciens `{ id, label, count }` restent pris en charge sans inventer une catégorie.
+« Détailler par catégories » demande confirmation avant de remplacer l'agrégat
+dans le brouillon ; « Annuler » restaure les dernières données fournies/conservées.
+
+`saveReportSection({ reportId, expectedVersion, section, values })` conserve son
+enveloppe. Pour `effectifs`, `values` contient les équipes ci-dessus ; pour `grues`
+ou `engins`, les éléments `{ id, designation, entryDate, operator, status, photo }`.
+Les nouveaux IDs préfixés `team-`, `category-`, `equipment-` sont des UUID de
+brouillon : l'adaptateur Laravel doit les valider/mapper, pas présumer qu'ils
+référencent déjà une ligne autorisée. Le serveur recalcule les totaux, valide les
+libellés/nombres et contrôle le rapport, le groupe, la version et les permissions.
+
+Les ajouts fonctionnent aussi dans un groupe vide autorisé ; sans rapport/version
+ou en lecture seule/verrouillé, ils sont indisponibles. Aucun état/date/photo n'est
+créé par défaut. La persistance et les uploads restent à raccorder par Dev B.
+
+### Avancement B — configuration
+
+`ProgressPage` utilise `features/reports/progress.js` : catalogue actuel séparé,
+configuration par type ou `stageIds`, aucun test du nom « BLOC » pour déduire le type.
+Les filtres, l'unité sélectionnée et les brouillons de chaque unité sont conservés
+par `FrontendApp` pendant la navigation. Sur téléphone, « Revenir à la liste »
+retrouve la recherche et le défilement interne de la liste.
+
+Le callback `saveProgress` reçoit un instantané de **l'unité sélectionnée seulement** :
+
+```js
+{
+  reportId, unitId, expectedVersion,
+  entries: [{ stageId: 'foundation', percentage: '12.5' }]
+}
+```
+
+Toutes les phases applicables de cette unité sont incluses ; un champ vide donne
+`percentage: null`, un zéro explicite donne `'0'`. La virgule décimale est normalisée
+en point, sans conversion float ni arrondi. La précision finale reste une règle
+serveur à confirmer, pas une limite inventée côté UI.
+
+La première modification capture la version du rapport. Une nouvelle version
+ne rebascule pas silencieusement les autres brouillons : le serveur doit refuser
+une version périmée. Une configuration de phases modifiée pendant la saisie bloque
+la sauvegarde ; les anciennes valeurs restent en mémoire jusqu'à annulation explicite.
+L'annulation recharge les valeurs fournies pour cette unité, sans effacer les autres.
+
+Le callback doit appliquer dans les props les observations et la nouvelle version
+acquittées. `ProgressReport` affiche uniquement ces observations dans l'aperçu, jamais
+les brouillons. Le dashboard propose les phases de l'unité choisie et revient à la
+première phase au changement d'unité ; les phases supplémentaires sans historique
+restent absentes, pas artificiellement à zéro.
+
+Les verrous, autorisations, appartenance unité/phase et mises à jour atomiques
+doivent être vérifiés à nouveau par Laravel. Aucun ordre obligatoire, cumul,
+interdiction de diminuer ou pourcentage global n'est ajouté.
 
 ### Erreurs normalisées
 
@@ -133,5 +202,5 @@ succès, confirmation et brouillon préservé). Ces tests ne prouvent pas le bac
 
 Le document source PDF reste téléchargeable à l'identique dans l'atelier local
 et les prototypes préservés, pas dans le bundle public de production.
-Pas de récupération de mot de passe, suppression de compte, restauration ou
-éditeur final Avancement inventé pour combler des règles non approuvées.
+Pas de récupération de mot de passe, suppression de compte ni restauration
+inventée pour combler des règles non approuvées.

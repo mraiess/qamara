@@ -4,7 +4,7 @@ This is a roadmap, not authorization to scaffold or deploy.
 
 ## Phase 0 — settle the small set of blockers
 
-- Select Avancement A/B/C or a combination.
+- Avancement B is selected (D16); use configurable phase profiles from D18.
 - Adopt architecture and compatible runtime/database versions.
 - Confirm validation/reopen/export/draft visibility and report date/timezone rules.
 - Obtain Effectifs/equipment definitions. Keep global progress absent unless an

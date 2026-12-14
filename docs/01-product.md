@@ -20,7 +20,7 @@ Official SBTH logo artwork has not been supplied.
 | Dashboard | Progress over time for each of the 22 blocs/villas, with a phase selector; missing observations are gaps, not zero; no unapproved combined percentage |
 | Effectifs | Teams and roles, nonnegative counts, totals derived from entries; readable view for Responsable |
 | État matériel | Separate Grues and Autres équipements; status labels; machine, operator, entry date and photo fields subject to confirmation |
-| Avancement | 22 building/villa units and five construction stages; percentage entry; UI direction pending |
+| Avancement | 22 units; layout B (list/detail); current phases: nine through R+3 for blocs, five through R+1 for villas; configurable per unit/type (D16–D18) |
 | Béton et armature | Honest placeholder until actual fields and rules are supplied |
 | Photos | Capture/import, upload states, gallery, viewer, optional caption/unit, export selection/order |
 | Historique | Date browsing, filters, report status and access to authorized reports |
@@ -49,6 +49,10 @@ Responsable is a clean read-only experience, not a disabled editing form.
 See the provisional permission matrix in [security](08-security.md).
 
 ## Lifecycle baseline and open rules
+
+Effectifs (D21): users add teams and freely named categories with headcounts.
+Each team's total is the sum of its categories; the chantier total sums teams.
+Grues and Engins remain separate, independently extensible collections.
 
 Reports have draft and validated/locked states. Successful saves must be acknowledged
 by the backend. Validation requires explicit confirmation and server enforcement.
