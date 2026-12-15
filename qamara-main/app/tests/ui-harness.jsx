@@ -22,6 +22,7 @@ function Harness() {
   const [progress, setProgress] = useState([{ unitId: 'ui-bloc', stageId: 'foundation', value: 0 }]);
   const [staff, setStaff] = useState([{ id: 'test-team', label: 'Équipe de contrôle', count: 0 }]);
   const [equipmentGroups, setEquipmentGroups] = useState({ grues: [], engins: [] });
+  const [photos, setPhotos] = useState([]);
   control.setStaff = setStaff;
   control.setReadOnly = setReadOnly;
   control.setLocked = setLocked;
@@ -32,7 +33,7 @@ function Harness() {
   capabilities={{ canEditReport: !readOnly, canValidate: true, canEditExpenses: true, canManageAccounts: true, canAdminister: true, assignableRoles: ['Admin', 'Responsable'], exportFormats: ['pdf', 'xlsx'] }}
   data={{
     report: { id: 'ui-report', date: '2026-12-05', version, locked, progress, statusLabel: 'Brouillon',
-      staff, equipmentGroups, photos: [], completedSections: [] },
+      staff, equipmentGroups, photos, completedSections: [] },
     reviewReports: [{ id: 'ui-review', date: '2026-12-05', version: 1, status: 'submitted', label: 'Rapport de contrôle', content: 'Contenu de contrôle · Sans données privées' }],
     expenses: [{ id: 'ui-expense', date: '2026-12-05', label: 'Ligne de contrôle', amount: '0', currency: '' }],
     accounts: [{ id: 'ui-target', name: 'Compte cible de contrôle', identifier: 'ui-target', role: 'Responsable', canEdit: true, canImpersonate: true }],
@@ -53,6 +54,14 @@ function Harness() {
     }
     return result;
   },
+    uploadPhotos: async (files) => {
+      control.lastPhotoNames = files.map((file) => file.name);
+      const result = await acknowledge();
+      if (result?.ok) setPhotos((previous) => [...previous, ...files.map((file) => ({
+        id: crypto.randomUUID(), url: URL.createObjectURL(file), caption: file.name,
+      }))]);
+      return result;
+    },
     login: acknowledge, saveAccount: acknowledge, startSupport: acknowledge, requestExport: acknowledge, saveConcrete: acknowledge,
     saveProgress: async (payload) => {
       control.lastProgressPayload = structuredClone(payload);

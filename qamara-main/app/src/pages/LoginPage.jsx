@@ -9,8 +9,16 @@ export default function LoginPage({ onLogin }) {
   const [password, setPassword] = useState('');
   const [visible, setVisible] = useState(false);
   const action = useServerAction();
-  return <section className="card auth-card">
-    <CompanyLogo className="login-logo" /><h2>Se connecter</h2><p>Accéder au journal de chantier QAMARA.</p>
+  return <>
+    <aside className="login-brand">
+      <div className="login-brand-content">
+        <div className="login-logo-frame"><CompanyLogo className="login-logo" /></div>
+        <p>Centralisez le suivi, la gestion et les opérations de votre chantier QAMARA.</p>
+      </div>
+      <p className="login-brand-footer">SBTH Construction · Espace professionnel</p>
+    </aside>
+    <section className="auth-card" aria-labelledby="login-title">
+    <h2 id="login-title">Se connecter</h2><p>Accéder au journal de chantier QAMARA.</p>
     <form onSubmit={async (event) => {
       event.preventDefault();
       if (!onLogin) return;
@@ -34,5 +42,6 @@ export default function LoginPage({ onLogin }) {
     </form>
     {!onLogin && <p className="notice">Serveur non raccordé : connexion indisponible. Aucun identifiant n’est envoyé ni conservé dans le navigateur.</p>}
     <p className="small">Pour récupérer l’accès, contactez votre administrateur. Aucun parcours de récupération non approuvé n’est proposé.</p>
-  </section>;
+  </section>
+  </>;
 }

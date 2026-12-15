@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import Button from '../components/Button.jsx';
 import { photoFileError } from '../features/photos/photos.js';
 import { useServerAction } from '../features/shared/useServerAction.js';
+import { isPhoneBrowser } from '../features/photos/camera.js';
 
 export default function ServerPhotosPage({ photos = [], canEdit = false, onUpload, onRemove, onUpdate }) {
   const [selected, setSelected] = useState(null);
@@ -9,10 +10,11 @@ export default function ServerPhotosPage({ photos = [], canEdit = false, onUploa
   const [error, setError] = useState('');
   const viewer = useRef(null);
   const action = useServerAction();
+  const phoneCamera = isPhoneBrowser();
   async function upload(event) {
     const input = event.currentTarget;
     const files = Array.from(input.files || []);
-    if (!files.length || !canEdit || !onUpload) return;
+    if (!files.length || !canEdit || !onUpload || action.busy) return;
     const errors = files.map(photoFileError).filter(Boolean);
     if (errors.length) { setError(errors[0]); return; }
     setError('');
@@ -22,9 +24,9 @@ export default function ServerPhotosPage({ photos = [], canEdit = false, onUploa
     <h2>Photos du chantier</h2>
     <p className="notice">Les médias autorisés, leurs légendes, leur ordre et leur état de traitement doivent être fournis par Laravel.
       La sélection d’un fichier ne signifie pas que son envoi est terminé.</p>
-    {canEdit && <section className="card"><div className="two">
+    {canEdit && <section className="card"><div className="photo-import-actions">
       <label className="field"><span>Importer des photos</span><input type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple disabled={!onUpload || action.busy} onChange={upload} /></label>
-      <label className="field"><span>Prendre une photo</span><input type="file" accept="image/*" capture="environment" disabled={!onUpload || action.busy} onChange={upload} /></label>
+      {phoneCamera && <label className="field"><span>Prendre une photo</span><input id="server-photo-camera" type="file" accept="image/*" capture="environment" disabled={!onUpload || action.busy} onChange={upload} /></label>}
     </div></section>}
     {!photos.length ? <section className="card empty"><h3>Aucune photo disponible</h3><p>Aucun média autorisé n’a été fourni pour ce rapport.</p></section>
       : <div className="gallery">{photos.map((photo, index) => <section className="card photo" key={photo.id}>

@@ -25,6 +25,7 @@ Référence obligatoire: `previews/desktop/index.html` + `styles/tokens.css` + `
 - [x] Ajouter les composants partagés utilisés : bouton, champ d'effectif, navigation de sections, icône, badge.
 - [x] Ajouter les composants nécessaires : états de lecture, notice de données manquantes et traitement d'actions serveur acquittées ; pas de nouveau kit UI.
 - [x] Implémenter l'**Accueil Admin** avec données mock, indicateurs dérivés et liens de navigation.
+- [x] Revoir Accueil : cartes/typographie harmonisées, indicateurs avant les sections sur mobile et « Statut non renseigné » si la complétude manque ; actions et droits inchangés.
 - [x] Implémenter **Effectifs** : saisie, validation, zéro distinct du vide, total, erreurs, annulation et conservation dans la session.
 - [x] Préserver la saisie Effectifs pendant la navigation et refléter les valeurs conservées dans l'accueil.
 - [x] Ajouter équipes/catégories à noms libres, totaux équipe/chantier, lecture seule et aperçu détaillé (D21).
@@ -32,6 +33,7 @@ Référence obligatoire: `previews/desktop/index.html` + `styles/tokens.css` + `
 - [x] Implémenter le **Tableau de bord** du preview : 22 unités, phases adaptées aux blocs/villas, données synthétiques, trous préservés, points clavier/tactile et tableau de valeurs.
 - [x] Implémenter l'**Historique** : filtre par date, état vide et consultation des métadonnées disponibles ; ne pas fabriquer le contenu historique.
 - [x] Implémenter les **Photos locales** : import/capture, légendes, réorganisation, suppression, visionneuse et erreurs de lecture.
+- [x] Photos : import uniquement sur desktop ; import + capture native sur téléphone (`capture="environment"`), avec le même traitement après acceptation. Vérification physique iPhone/Android encore à faire.
 - [x] Libérer les URL d'images à la suppression/fermeture et signaler la perte des données locales au rechargement.
 - [x] Implémenter **Grues / Engins** en deux groupes locaux distincts : 4 grues et 11 équipements fictifs, champs du preview, édition, conservation et annulation.
 - [x] Préserver leurs brouillons pendant la navigation ; contrôler les dates sans imposer de champs métier obligatoires non approuvés.
@@ -64,6 +66,7 @@ Référence obligatoire: `previews/desktop/index.html` + `styles/tokens.css` + `
 - [x] Faire de `npm run dev` l'entrée sans fixtures ; garder les simulations uniquement sous `npm run dev:fixtures`.
 - [x] Intégrer le logo PNG fourni dans **Connexion** et l'en-tête partagé, avec proportions conservées et original inchangé.
 - [x] Remplacer le bouton texte de visibilité du mot de passe par un bouton œil intégré au champ, accessible au clavier et sans soumission du formulaire.
+- [x] Isoler Connexion du shell applicatif : aucune sidebar, barre de navigation basse ni en-tête de compte, sur téléphone et desktop. Contrôle navigateur à 320/390/768/1440px.
 - [ ] Brancher les services API (remplacer mocks) selon `docs/07-contracts.md`.
 - [x] Gérer chargement/erreur/nouvelle tentative pour la lecture du jeu de démonstration ; états vides et erreurs locaux des modules livrés.
 - [ ] Tester les erreurs réelles HTTP, permissions et conflits lors du raccordement Laravel.
@@ -80,7 +83,7 @@ Référence obligatoire: `previews/desktop/index.html` + `styles/tokens.css` + `
 
 ## Fait
 - [x] Installer les dépendances et générer `app/package-lock.json` ; blocage réseau npm résolu.
-- [x] `npm test` : **40 tests passent** (catégories libres/totaux, ajout matériel, Avancement par type/unité, pages sans données et isolation du build production).
+- [x] `npm test` : **41 tests passent** (détection téléphone, catégories libres/totaux, ajout matériel, Avancement par type/unité, pages sans données et isolation du build production).
 - [x] `npm run test:browser` : **build + parcours Chromium passent**, avec contrôle 320/390/768/1440px, zoom 200%, console, root plein viewport, bouton œil, équipes/catégories libres (7 + 5 = 12), ajouts grues/engins, annulation, brouillons exclus de l'aperçu et verrouillage.
 - [x] `python3 qamara-main/checks/check_structure.py` : contrôle de structure validé.
 - [x] Captures de contrôle disponibles dans `/tmp/opencode/qamara-frontend-checks/` (hors dépôt).

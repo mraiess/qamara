@@ -82,6 +82,12 @@ réel ; ne pas injecter de données via des variables globales non validées.
   pas un catalogue global fixe. Cet index est un modèle d'affichage, pas une identité API.
 - `data.historyReports` : métadonnées de rapports historiques autorisés.
 - `data.equipmentStatuses` : valeurs autorisées, jamais déduites des options de démo.
+- Photos : le sélecteur d'import reste disponible sur desktop. La capture
+  `accept="image/*" capture="environment"` est proposée aux navigateurs identifiés
+  comme téléphones, sans se baser sur la largeur d'écran. La capture acceptée suit
+  le même callback/validation que l'import ; annuler ne déclenche aucun envoi.
+  Le navigateur/OS décide du sélecteur réellement ouvert. La capture physique
+  iPhone/Android reste à vérifier ; ce contrôle UI ne remplace pas les droits serveur.
 - `capabilities` : `canEditReport`, `canValidate`, `canEditExpenses`,
   `canManageAccounts`, `canAdminister`, `assignableRoles`, `exportFormats`.
   Aucun rôle, en particulier SuperAdmin, n'est automatiquement attribuable.

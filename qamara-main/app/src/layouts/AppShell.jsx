@@ -20,6 +20,13 @@ export default function AppShell({ route, title, children, identity = {}, capabi
   }, [route]);
 
   const currentPage = route.split('/')[0];
+  // Connexion publique : aucun menu de l'application, sur téléphone comme desktop.
+  if (currentPage === 'login') {
+    return <main className="login-main" id="main-content" ref={content} tabIndex={-1}>
+      <h1 className="sr-only" ref={heading} tabIndex={-1}>{title}</h1>
+      {children}
+    </main>;
+  }
   const activePage = ['accounts', 'support-demo', 'administration', 'validation', 'expenses', 'login'].includes(currentPage) ? 'plus' : ['preview', 'exports'].includes(currentPage) ? 'report' : currentPage;
   return (
     <>

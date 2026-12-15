@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import Button from '../components/Button.jsx';
 import Icon from '../components/Icon.jsx';
+import { isPhoneBrowser } from '../features/photos/camera.js';
 
 export default function PhotosPage({ photos, onImport, onRemove, onMove, onCaption, readOnly = false }) {
   const filesInput = useRef(null);
@@ -11,11 +12,12 @@ export default function PhotosPage({ photos, onImport, onRemove, onMove, onCapti
   const [feedback, setFeedback] = useState('');
   const [errors, setErrors] = useState([]);
   const selectedPhoto = photos.find(({ id }) => id === selectedId);
+  const phoneCamera = isPhoneBrowser();
 
   async function importFiles(event) {
     const input = event.currentTarget;
     const files = Array.from(input.files);
-    if (!files.length) return;
+    if (!files.length || readOnly || busy) return;
     setBusy(true);
     setErrors([]);
     setFeedback('Lecture des images sur cet appareil…');
@@ -37,12 +39,12 @@ export default function PhotosPage({ photos, onImport, onRemove, onMove, onCapti
       <p className="notice">{readOnly
         ? 'Lecture seule · Photos de l’exemple fictif validé, sans accès à la galerie du brouillon Admin.'
         : 'Galerie locale de démonstration. Aucune photo n’est envoyée. Recharger ou fermer la page supprime les aperçus.'}</p>
-      {!readOnly && <><div className="two">
+      {!readOnly && <><div className="photo-import-actions">
         <Button variant="primary" disabled={busy} onClick={() => filesInput.current.click()}><Icon name="photos" />Importer des photos</Button>
-        <Button disabled={busy} onClick={() => cameraInput.current.click()}>Prendre une photo</Button>
+        {phoneCamera && <Button disabled={busy} onClick={() => cameraInput.current.click()}>Prendre une photo</Button>}
       </div>
       <input ref={filesInput} id="photo-files" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple hidden onChange={importFiles} />
-      <input ref={cameraInput} type="file" accept="image/*" capture="environment" hidden onChange={importFiles} />
+      {phoneCamera && <input ref={cameraInput} id="photo-camera" type="file" accept="image/*" capture="environment" hidden onChange={importFiles} />}
       </>}
       <p role="status" className="form-feedback">{feedback || `${photos.length} photo(s) ${readOnly ? 'dans cet exemple validé' : 'dans cette session'}`}</p>
       {errors.length > 0 && <div role="alert" className="notice"><ul>{errors.map((error, index) => <li key={index}>{error}</li>)}</ul></div>}

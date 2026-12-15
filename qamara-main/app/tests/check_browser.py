@@ -185,6 +185,22 @@ def run():
         screenshot("home-1440.png")
         assert js("return !document.querySelector('.phone, .desktop-preview, .desktop-note, .prototype')")
         assert js("const r=document.querySelector('#root').getBoundingClientRect(); return r.x===0 && r.y===0 && Math.abs(r.width-innerWidth)<1 && Math.abs(r.height-innerHeight)<1")
+        item_rect = js("return document.querySelector('.home-primary .item').getBoundingClientRect().toJSON()")
+        call("POST", f"/session/{session}/actions", {"actions": [{"type": "pointer", "id": "home-mouse", "parameters": {"pointerType": "mouse"}, "actions": [
+            {"type": "pointerMove", "duration": 0, "origin": "viewport", "x": int(item_rect["x"] + 60), "y": int(item_rect["y"] + 30)},
+        ]}]})
+        wait_for("return getComputedStyle(document.querySelector('.home-primary .item')).backgroundColor==='rgb(237, 243, 232)'")
+        assert js("return getComputedStyle(document.querySelector('.home-primary .item .section-icon')).backgroundColor") == "rgb(16, 60, 39)"
+        assert js("return document.querySelector('.home-primary .item').getBoundingClientRect().toJSON()") == item_rect
+        assert js("return document.querySelector('.home-primary .item').getAttribute('href')") == "#report/effectifs"
+        screenshot("home-list-hover-1440.png")
+        js("document.querySelector('.home-primary .item').focus()")
+        call("POST", f"/session/{session}/actions", {"actions": [{"type": "key", "id": "home-keyboard", "actions": [
+            {"type": "keyDown", "value": "\ue004"}, {"type": "keyUp", "value": "\ue004"},
+        ]}]})
+        wait_for("return document.activeElement.matches('.home-primary .item:focus-visible')")
+        wait_for("return getComputedStyle(document.activeElement).backgroundColor==='rgb(237, 243, 232)'")
+        assert js("return getComputedStyle(document.activeElement).outlineStyle") == "solid"
 
         click('.hero a')
         wait_for("return document.querySelector('h1').textContent === 'Rapport du jour'")
@@ -592,6 +608,11 @@ def run():
             choose_role('Admin')
             click('.nav a[href="#home"]')
             wait_for("return !!document.querySelector('.home-grid')")
+            assert js("return document.documentElement.scrollWidth <= innerWidth"), f"Débordement accueil à {width}px"
+            if width < 1100:
+                assert js("const summary=document.querySelector('.home-summary').getBoundingClientRect();const sections=document.querySelector('[aria-label=\"Sections du rapport\"]').getBoundingClientRect();return summary.bottom<=sections.top"), "Les chiffres doivent précéder la liste sur mobile"
+            else:
+                assert js("const summary=document.querySelector('.home-summary').getBoundingClientRect();const hero=document.querySelector('.home-grid > .hero').getBoundingClientRect();return summary.left>=hero.right"), "Deux colonnes sur desktop"
             screenshot(f"home-{width}.png")
         # Contrôle du zoom texte : les sections doivent rester accessibles par défilement.
         js("document.documentElement.style.zoom = '2'")
@@ -621,14 +642,25 @@ def run():
             for route, expected in production_pages.items():
                 js(f"location.hash='{route}'")
                 wait_for(f"return document.querySelector('main')?.textContent.includes({json.dumps(expected)})")
-                wait_for("return document.querySelector('.header-logo')?.naturalWidth === 1227")
+                if route != 'login':
+                    wait_for("return document.querySelector('.header-logo')?.naturalWidth === 1227")
                 assert js("return document.documentElement.scrollWidth <= innerWidth"), (width, route)
                 assert js("return !document.querySelector('#demo-role')"), route
                 assert js("return !document.querySelector('.phone, .desktop-preview, .desktop-note, .prototype')")
                 assert js("const r=document.querySelector('#root').getBoundingClientRect(); return r.x===0 && r.y===0 && Math.abs(r.width-innerWidth)<1 && Math.abs(r.height-innerHeight)<1"), (width, route)
                 if route == 'login':
                     wait_for("return document.querySelector('.login-logo')?.naturalWidth === 1227")
-                    assert js("return document.querySelector('.login-logo').src === document.querySelector('.header-logo').src")
+                    assert js("return !document.querySelector('nav, .nav, .site-header, .avatar')")
+                    assert js("const r=document.querySelector('.login-main').getBoundingClientRect(); return r.x===0 && Math.abs(r.width-innerWidth)<1 && Math.abs(r.height-innerHeight)<1")
+                    assert js("return document.querySelectorAll('img[alt=\"SBTH Construction\"]').length===1 && !document.querySelector('.auth-card img')")
+                    assert js("return getComputedStyle(document.querySelector('.login-brand')).backgroundColor==='rgb(16, 60, 39)'")
+                    assert js("return getComputedStyle(document.querySelector('.login-main')).backgroundColor==='rgb(247, 248, 247)'")
+                    assert js("return document.querySelector('.auth-card button[type=submit]').disabled")
+                    assert js("const b=document.querySelector('.auth-card button[type=submit]').getBoundingClientRect(); const i=document.querySelector('#login-identifier').getBoundingClientRect(); return Math.abs(b.width-i.width)<1")
+                    if width >= 768:
+                        assert js("const b=document.querySelector('.login-brand').getBoundingClientRect(); const a=document.querySelector('.auth-card').getBoundingClientRect(); return Math.abs(b.width/innerWidth-.55)<.01 && a.left>=b.right")
+                    else:
+                        assert js("const b=document.querySelector('.login-brand').getBoundingClientRect(); const a=document.querySelector('.auth-card').getBoundingClientRect(); return b.bottom<=a.top && Math.abs(b.width-document.querySelector('.login-main').clientWidth)<1")
                     assert js("const image=document.querySelector('.login-logo'); const r=image.getBoundingClientRect(); return Math.abs(r.width/r.height - image.naturalWidth/image.naturalHeight)<0.01")
                     assert js("const i=document.querySelector('#login-password').getBoundingClientRect(); const b=document.querySelector('.password-toggle').getBoundingClientRect(); return b.left>=i.left && b.right<=i.right && b.top>=i.top && b.bottom<=i.bottom && b.width>=44 && b.height>=44")
                 screenshot(f"production-{route.replace('/', '-')}-{width}.png")
@@ -930,6 +962,52 @@ def run():
             assert js("return !document.querySelector('main form')")
             js("window.qamaraTest.setLocked(false)")
             wait_for("return !!document.querySelector('main form')")
+        # Desktop, même étroit : importer uniquement. Téléphone : sélecteur natif
+        # capture=environment et même circuit d'import après acceptation.
+        desktop_agent = js("return navigator.userAgent")
+        phone_agent = "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36"
+        call("POST", f"/session/{session}/window/rect", {"width": 390, "height": 1000})
+        js("location.hash='photos'")
+        wait_for("return document.querySelector('h2')?.textContent==='Photos du chantier'")
+        assert js("return !document.querySelector('input[capture]') && !document.querySelector('main').textContent.includes('Prendre une photo')")
+        calls_before_cancel = js("return window.qamaraTest.calls")
+        js("document.querySelector('input[type=file]').dispatchEvent(new Event('change',{bubbles:true}))")
+        assert js("return window.qamaraTest.calls") == calls_before_cancel
+        call("POST", f"/session/{session}/goog/cdp/execute", {"cmd": "Network.setUserAgentOverride", "params": {"userAgent": phone_agent}})
+        js("location.hash='home'")
+        wait_for("return !!document.querySelector('.home-grid')")
+        js("location.hash='photos'")
+        wait_for("return !!document.querySelector('#server-photo-camera')")
+        assert js("return document.querySelector('#server-photo-camera').getAttribute('capture')") == "environment"
+        assert js("return document.querySelector('#server-photo-camera').accept") == "image/*"
+        assert js("return document.querySelector('main').textContent.includes('Importer des photos') && document.querySelector('main').textContent.includes('Prendre une photo')")
+        upload([OUTPUT / "photo-one.png"], '#server-photo-camera')
+        wait_for("return document.querySelectorAll('.gallery .photo').length===1")
+        assert js("return window.qamaraTest.lastPhotoNames") == ["photo-one.png"]
+        assert js("return document.querySelector('#server-photo-camera').value") == ""
+        screenshot("photos-phone-server-390.png")
+        js("window.qamaraTest.setReadOnly(true)")
+        wait_for("return !document.querySelector('main input[type=file]')")
+        js("window.qamaraTest.setReadOnly(false); window.qamaraTest.mode='pending'; window.qamaraTest.release=null")
+        wait_for("return !!document.querySelector('#server-photo-camera')")
+        upload([OUTPUT / "photo-two.png"], '#server-photo-camera')
+        wait_for("return typeof window.qamaraTest.release==='function'")
+        assert js("return [...document.querySelectorAll('main input[type=file]')].every(input=>input.disabled)")
+        js("window.qamaraTest.release()")
+        wait_for("return document.querySelectorAll('.gallery .photo').length===2")
+        call("POST", f"/session/{session}/goog/cdp/execute", {"cmd": "Network.setUserAgentOverride", "params": {"userAgent": desktop_agent}})
+        call("POST", f"/session/{session}/url", {"url": url + "#photos"})
+        wait_for("return !!document.querySelector('#photo-files')")
+        assert js("return !document.querySelector('input[capture]')")
+        call("POST", f"/session/{session}/goog/cdp/execute", {"cmd": "Network.setUserAgentOverride", "params": {"userAgent": phone_agent}})
+        call("POST", f"/session/{session}/refresh", {})
+        wait_for("return !!document.querySelector('#photo-camera')")
+        upload([OUTPUT / "photo-one.png"], '#photo-camera')
+        wait_for("return document.querySelectorAll('.gallery .photo').length===1")
+        assert js("return document.querySelector('#photo-camera').value") == ""
+        assert js("return document.querySelector('.form-feedback').textContent.includes('1 photo(s) ajoutée(s)')")
+        screenshot("photos-phone-local-390.png")
+        call("POST", f"/session/{session}/goog/cdp/execute", {"cmd": "Network.setUserAgentOverride", "params": {"userAgent": desktop_agent}})
         errors = call("POST", f"/session/{session}/log", {"type": "browser"})
         assert not [item for item in errors if item["level"] == "SEVERE"], errors
         print(f"OK : Avancement B (blocs 9 phases R+3, villas 5, phases personnalisées, recherche, brouillons, version/conflit, acquittement, lecture seule, aperçu sans brouillons), Mon espace, rôles démo, support SuperAdmin, imports interrompus, accueil, effectifs, grues/engins, PDF exact, historique, photos, dashboard, "

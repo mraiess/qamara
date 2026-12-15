@@ -38,8 +38,21 @@ test('les pages sans données restent utilisables sans faux chiffres, comptes ou
     assert.ok(login.includes('class="password-toggle"'));
     assert.ok(login.includes('aria-controls="login-password"'));
     assert.ok(login.includes('aria-label="Afficher le mot de passe"'));
+    assert.ok(login.includes('class="login-brand"'), 'La marque occupe un panneau séparé');
+    assert.ok(login.includes('class="login-logo-frame"'), 'Le logo inchangé possède un entourage visuel propre à Connexion');
+    assert.ok(login.includes('Centralisez le suivi, la gestion et les opérations de votre chantier QAMARA.'));
+    assert.ok(login.includes('SBTH Construction · Espace professionnel'));
+    assert.equal((login.match(/alt="SBTH Construction"/g) || []).length, 1, 'Un seul logo original, sans duplication côté formulaire');
+    assert.ok(login.includes('id="login-title"'));
     const { default: AppShell } = await server.ssrLoadModule('/src/layouts/AppShell.jsx');
-    const shell = renderToStaticMarkup(createElement(AppShell, { route: 'login', title: 'Connexion', development: false }));
+    for (const development of [false, true]) {
+      const auth = renderToStaticMarkup(createElement(AppShell, { route: 'login', title: 'Connexion', development }, createElement(LoginPage)));
+      assert.equal(auth.includes('<nav'), false, 'Connexion sans navigation desktop ni mobile');
+      assert.equal(auth.includes('class="site-header"'), false, 'Connexion sans en-tête de compte');
+      assert.ok(auth.includes('class="login-main"'));
+      assert.ok(auth.includes('id="login-password"'));
+    }
+    const shell = renderToStaticMarkup(createElement(AppShell, { route: 'home', title: 'Accueil', development: false }));
     assert.ok(shell.includes('alt="SBTH Construction"'), 'Le même logo est disponible dans l’en-tête partagé');
     assert.ok(shell.includes('class="site-header"'));
     assert.equal(shell.includes('class="phone desktop-preview"'), false, 'Le site ne doit pas être placé dans un cadre de prototype');
@@ -96,11 +109,38 @@ test('les pages sans données restent utilisables sans faux chiffres, comptes ou
     assert.ok(detailedPreview.includes('Maçons libres'));
     assert.match(detailedPreview, /data-session-staff-total="[^"]*">12/);
     const { default: HomePage } = await server.ssrLoadModule('/src/pages/HomePage.jsx');
+    const { default: ServerPhotosPage } = await server.ssrLoadModule('/src/pages/ServerPhotosPage.jsx');
+    const { default: PhotosPage } = await server.ssrLoadModule('/src/pages/PhotosPage.jsx');
+    for (const [Component, props] of [
+      [ServerPhotosPage, { canEdit: true, onUpload: async () => ({ ok: true }) }],
+      [PhotosPage, { photos: [], onImport: async () => ({ added: 0, errors: [] }) }],
+    ]) {
+      const desktop = renderToStaticMarkup(createElement(Component, props));
+      assert.ok(desktop.includes('Importer des photos'));
+      assert.equal(desktop.includes('Prendre une photo'), false, 'Pas de capture sur desktop');
+      assert.equal(desktop.includes('capture='), false);
+    }
     const incomplete = renderToStaticMarkup(createElement(HomePage, {
       data: { report: {}, recentReports: [] }, canEdit: false, illustrative: false,
     }));
     assert.ok(incomplete.includes('Non renseigné'));
     assert.equal(incomplete.includes('exemple fictif'), false);
+    for (const completedSections of [undefined, null, {}]) {
+      const unknown = renderToStaticMarkup(createElement(HomePage, {
+        data: { report: { completedSections }, recentReports: [] }, canEdit: true, illustrative: false,
+      }));
+      assert.equal((unknown.match(/Statut non renseigné/g) || []).length, 6);
+      assert.equal(unknown.includes('À compléter'), false, 'Une complétude absente ne signifie pas incomplet');
+      assert.ok(unknown.indexOf('aria-label="Effectif du chantier"') < unknown.indexOf('aria-label="Sections du rapport"'), 'Les indicateurs précèdent la longue liste, aussi dans l’ordre de lecture');
+    }
+    const known = renderToStaticMarkup(createElement(HomePage, {
+      data: { report: { completedSections: ['effectifs'] } }, canEdit: true, illustrative: false,
+    }));
+    assert.equal((known.match(/À compléter/g) || []).length, 5);
+    assert.equal((known.match(/>Complété</g) || []).length, 1);
+    assert.equal(known.includes('Statut non renseigné'), false);
+    assert.equal(incomplete.includes('Ajouter des photos'), false);
+    assert.equal(incomplete.includes('À compléter'), false);
     const { default: ProgressPage } = await server.ssrLoadModule('/src/pages/ProgressPage.jsx');
     for (const [type, count] of [['bloc', 9], ['villa', 5]]) {
       const html = renderToStaticMarkup(createElement(ProgressPage, {
