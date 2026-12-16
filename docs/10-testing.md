@@ -1,6 +1,30 @@
 # Verification and acceptance
 
-## Layers (proposed)
+## Implemented Dev A verification
+
+Run from `qamara-main/app/`:
+
+```bash
+npm test
+npm run test:browser
+```
+
+Last verified frontend baseline: **41 Node tests pass**. The Chromium suite builds
+both entries, tests 320/390/768/1440px and 200% zoom, checks production fixture/PDF
+isolation, standalone/split Login, Home summary order and hover/keyboard focus,
+teams/categories/totals, independent equipment additions, configurable Avancement,
+draft retention/read-only states and controlled callback errors/acknowledgements.
+Phone user-agent simulation verifies capture visibility and accepted-file routing
+through both photo pages; it does not test a real device camera or Safari.
+
+The runner is `node --test`; browser workflows use Python 3, Chromium and
+ChromeDriver via WebDriver, not an installed Playwright dependency.
+Screenshots: `/tmp/opencode/qamara-frontend-checks/` (not committed).
+From the repository root: `python3 qamara-main/checks/check_structure.py`.
+Full human visual acceptance, physical iPhone/Android capture and Laravel
+end-to-end/security/export checks remain pending.
+
+## Remaining full-stack layers (proposed)
 
 - Laravel feature tests for authenticated routes, policies, writes, locks and exports.
 - Unit tests for approved calculations, date handling and transformations.
@@ -8,9 +32,8 @@
 - Playwright-style browser tests for real workflows at desktop/phone widths.
 - Export fixture checks and manual physical-size print review.
 
-Choose the test runner once the application scaffold exists. Prefer its supported
-defaults (PHPUnit/Pest and the selected frontend tooling), not parallel duplicate suites.
-Write down actual commands from the manifests at that time.
+Laravel's runner remains to be chosen with its scaffold. Do not replace the
+implemented frontend suite or introduce a parallel runner without a need.
 
 ## Critical scenarios
 
@@ -21,7 +44,7 @@ Write down actual commands from the manifests at that time.
 | Concurrency | Two writers with same version; validation racing save/upload; stale response after newer input |
 | Staffing | Zero, negative, decimal, huge value, invalid text; totals derived correctly |
 | Progress | 0, 100, out-of-range, empty/unknown, malformed value; correct unit/stage mapping |
-| Progress history | 22 units / 5 phases; sorted dated values; unknown/gaps vs zero; corrected-version selection; draft visibility; no synthetic production data; point/table parity |
+| Progress history | Applicable phases per unit (current baseline: nine blocs / five villas); sorted dated values; unknown/gaps vs zero; corrected-version selection; draft visibility; no synthetic production data; point/table parity |
 | Copy-forward | Selected source fields only; no validation/photos copied; partial failure rolls back |
 | Photos | Unsupported MIME, spoofed extension, huge dimensions, HEIC, orientation, retry deduplication |
 | Upload lifecycle | Offline/reconnect, reload policy, late completion after validation, expired session |

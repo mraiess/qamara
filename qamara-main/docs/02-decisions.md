@@ -27,6 +27,9 @@ This file is authoritative for decision status. Suggestions elsewhere do not imp
 | D19 | Use the supplied `SBTH Construction Logo.png` on the login page and shared app header | User supplied the actual file. Preserve the original and artwork proportions; a margin-trimmed local asset is allowed for legibility. Do not modify the exact reference PDF |
 | D20 | Use a full-viewport website shell directly under React's mount root; remove the `.phone.desktop-preview` wrapper, preview framing and top preview strips. Place an accessible eye toggle inside the password field | Explicit user correction: the deliverable is a real website, not a preview. Keep the React mount point, brand tokens and preserved reference prototypes; prototype frame geometry is no longer an app acceptance criterion |
 | D21 | Effectifs: add teams with freely named categories and nonnegative integer headcounts; derive team totals and the site total. Add cranes and engines independently using their existing fields | User described team → categories → team total → chantier total and confirmed “saisie librement”. O07 resolved. Preserve legacy aggregate counts without inventing their breakdown |
+| D22 | Login is standalone on desktop and phone: no sidebar, bottom navigation or account header. Use 55% forest-green branding (`#103C27`) / 45% off-white authentication (`#F7F8F7`) on desktop, stacked on mobile; retain the original green/white logo, French messages and authentication behavior | Explicit review correction and approved visual redesign. Later instruction kept the original logo, not a white recoloring. Form widened to 440px on desktop; no new authentication controls |
+| D23 | Refine Home cards, typography and spacing; show summary figures before sections on mobile; missing completion data displays “Statut non renseigné”. Enhance list hover/keyboard focus without changing actions/permissions | User approved the three Home refinements and list-card styling. Reduced-motion handling and no row layout shift are tested; full human acceptance remains open |
+| D24 | Photos show import on desktop and additionally “Prendre une photo” on identified phone browsers, using native `capture="environment"` and the same accepted-file flow | User confirmed desktop resizing is not phone detection. Browser/OS controls the native picker; simulated phone-agent checks pass, physical iPhone/Android camera acceptance is still pending |
 
 ## Open decisions
 
@@ -39,7 +42,7 @@ This file is authoritative for decision status. Suggestions elsewhere do not imp
 | O06 | Is progress cumulative, can it decrease, may stages be out of order? | Confirm before copy-forward or validation rules |
 | O08 | Exact equipment fields and statuses? | Confirm whether “Bon/Non utilisé” maps to “En marche/Maintenance/En panne” |
 | O09 | Actual Béton/armature fields and units? | Obtain original pages; retain placeholder meanwhile |
-| O10 | Official export workbook, logo, PDF format and limits? | Obtain real templates/assets; choose portrait vs landscape explicitly |
+| O10 | Official export workbook, final dynamic PDF format and limits? | Logo and fixed reference PDF supplied; obtain the workbook and approve dynamic export layout/limits |
 | O11 | Arabic/RTL, number glyphs and final project spelling? | French first; keep future RTL possible |
 | O12 | Site timezone, report cutoff, corrections and retention? | Confirm IANA timezone; do not infer from computer clock |
 | O13 | Offline requirement and upload resume across reloads? | Start online-first; scope durable offline separately |

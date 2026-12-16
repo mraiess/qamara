@@ -1,14 +1,16 @@
 # Plan Dev A — Frontend (QAMARA)
 
-Le suivi d'exécution et les résultats de vérification à jour sont dans
-`TODO_DEV_A.md`. Ce document reste le plan de périmètre ; les étapes non cochées
-ici ne remplacent pas le suivi détaillé.
+État frontend revu le 15/12/2026. Le suivi détaillé et les limites de validation
+sont dans `TODO_DEV_A.md`. Les cases ci-dessous distinguent l'UI construite du
+raccordement serveur et de l'acceptation humaine encore attendus.
 
 ## Rôle
 - **Dev A (toi)** : frontend React JS (UI, intégration écrans, composants, parcours).
 - **Dev B** : Laravel/PHP, base de données, auth/RBAC serveur, API, exports, stockage photos.
 
-Objectif Dev A : reproduire fidèlement le preview et livrer des écrans prêts à connecter à l'API.
+Objectif Dev A : livrer l'application React responsive dans `app/`, avec l'identité
+du preview et les évolutions visuelles approuvées, prête à recevoir les données
+et callbacks Laravel. Le transport Inertia/API reste ouvert (O02).
 
 ## Sources à respecter
 - Preview référence (desktop) : `previews/desktop/index.html`
@@ -23,7 +25,8 @@ Objectif Dev A : reproduire fidèlement le preview et livrer des écrans prêts 
 - Checklist avant validation : `checks/preview-checklist.md`
 
 ## Règles importantes
-- Respecter le preview (layout, couleurs, typo, composants, états).
+- Respecter les décisions visuelles actuelles ; préserver les prototypes sans
+  réintroduire leur cadre ou annuler les évolutions Login/Home approuvées.
 - Ne pas inventer de règle métier. Les chiffres/dates/statuts du preview sont des exemples.
 - Ne pas modifier les prototypes sources dans `../prototypes/` sauf demande explicite.
 - **Avancement B choisi** : liste/détail, blocs jusqu'à R+3 et villas jusqu'à R+1 (D16–D18). Phases configurables ; ne pas inventer de règle d'ordre, de cumul ou de moyenne.
@@ -31,7 +34,7 @@ Objectif Dev A : reproduire fidèlement le preview et livrer des écrans prêts 
 
 ## Mise en place (phase 1)
 - [x] Point de départ confirmé : nouvelle app Vite + React JSX dans `app/`. L'ancien dossier `../qamara/` est absent.
-- [ ] Créer la structure :
+- [x] Créer la structure :
   - `src/styles/` (importer `tokens.css` / base)
   - `src/components/` (UI réutilisable)
   - `src/layouts/` (shell admin)
@@ -39,45 +42,41 @@ Objectif Dev A : reproduire fidèlement le preview et livrer des écrans prêts 
   - `src/features/` (logique UI par domaine)
   - `src/services/` (API/mock)
   - `src/mocks/` (données démo)
-- [ ] Mettre en place le shell commun : sidebar, topbar, zone contenu, navigation.
-- [ ] Ajouter les états UI communs : loading, vide, erreur, disabled, focus visible.
+- [x] Mettre en place le shell plein viewport ; Connexion autonome sans navigation.
+- [x] Ajouter les états UI communs : loading, vide, erreur, disabled, focus visible.
 
 ## Ordre de développement conseillé
 
 ### Étape 1 — Fondation UI
-- [ ] Intégrer les tokens et styles globaux.
-- [ ] Reproduire le layout desktop du preview.
-- [ ] Créer les composants de base :
-  - bouton (primaire/secondaire/danger)
-  - champ texte/select/date/textarea
-  - carte KPI
-  - tableau
-  - badge statut
-  - onglets/sections
-  - modal / confirmation
-  - toast/alerte
+- [x] Intégrer les tokens et styles globaux.
+- [x] Livrer le shell desktop/mobile et les variantes Login/Home approuvées.
+- [x] Réutiliser les composants/primitives nécessaires : boutons, champs natifs,
+  cartes, tableaux, badges, navigation de sections, dialogues et retours d'action.
 
-### Étape 2 — Écrans prioritaires (avec mock)
-- [ ] **Accueil / Admin (Saisie Rapport)** : formulaire structuré, sections, actions enregistrer/soumettre.
-- [ ] **Vue globale** : cartes KPI + zones graphiques/tableaux (données mock).
-- [ ] **Validation des rapports** : liste, filtre, détail, actions valider/rejeter (UI seulement; règle serveur côté Dev B).
-- [ ] **Dépenses** : tableau + formulaire ajout/édition.
-- [ ] **Engins & photos** : galerie, ajout photo, métadonnées visibles.
+### Étape 2 — Pages construites, entrée normale et atelier distincts
+- [x] **Accueil / Rapport** : indicateurs dérivés, sections et formulaires ; aucune soumission/validation inventée.
+- [x] **Effectifs** : équipes/catégories libres, totaux ; **Grues/Engins** : ajouts séparés.
+- [x] **Avancement B** : liste/détail, phases configurables neuf blocs/cinq villas.
+- [x] **Dashboard / Historique / Aperçu / Exports** : pages et états manquants explicites ; pas de faux historique/export serveur.
+- [x] **Validation / Dépenses / Béton** : interfaces construites ; règles/champs encore ouverts signalés.
+- [x] **Connexion / Profil / Comptes / Administration** : pages et callbacks, sans identité fictive dans l'entrée normale.
+- [x] **Photos** : import, capture sur téléphone identifié, légendes, galerie et visionneuse ; caméra physique non encore validée.
 
 ### Étape 3 — Intégration API (avec Dev B)
-- [ ] Remplacer les mocks par des appels API (service layer).
-- [ ] Gérer les réponses/erreurs normalisées (`docs/07-contracts.md`).
-- [ ] Afficher les états selon permissions/rôle renvoyés par l'API.
-- [ ] Gérer le verrouillage des rapports validés (UI désactivée + message clair).
+- [x] Séparer `FrontendApp` des fixtures et documenter les props/callbacks dans `app/FRONTEND_HANDOFF.md`.
+- [x] Tester les erreurs normalisées et les états autorisé/lecture seule/verrouillé avec callbacks contrôlés.
+- [ ] Confirmer O02 puis raccorder session, données et actions Laravel réelles.
+- [ ] Vérifier ces mêmes parcours contre les réponses et autorisations du vrai serveur.
 
 ### Étape 4 — Finitions
-- [ ] Vérifier responsive (desktop d'abord, puis mobile si prévu).
-- [ ] Vérifier accessibilité de base : labels, focus clavier, contrastes, messages d'erreur.
+- [x] Contrôles automatisés responsive 320/390/768/1440px, zoom 200% et parcours clavier.
+- [ ] Terminer la revue humaine de toutes les pages, contrastes et appareils réels.
 - [ ] Passer la checklist `checks/preview-checklist.md`.
-- [ ] Nettoyer les composants dupliqués.
+- [x] Partager les éditeurs/tables Effectifs et les primitives existantes ; pas de nouveau kit UI.
 
 ## Contrat de travail avec Dev B
-- S'aligner sur un JSON de mock partagé (mêmes champs que l'API).
+- Partir des contrats React documentés, puis adopter ensemble le transport réel ;
+  les données de fixture ne définissent ni la base de données ni les permissions.
 - Endpoints à stabiliser en priorité :
   - auth/session + rôle utilisateur
   - rapports (liste/détail/création/modif/soumission)
@@ -93,8 +92,8 @@ Objectif Dev A : reproduire fidèlement le preview et livrer des écrans prêts 
 - Petits commits cohérents.
 - Ne pas mélanger refactor visuel large et nouvelle logique dans le même commit.
 
-## Definition of Done (frontend)
-- [ ] L'écran respecte le preview (comparaison visuelle faite).
+## Definition of Done par écran — modèle d'acceptation à remplir
+- [ ] L'écran respecte la direction approuvée et sa comparaison visuelle est acceptée.
 - [ ] Les tokens/styles réutilisent la base (`styles/tokens.css`).
 - [ ] Aucun chiffre/date/statut démo présenté comme donnée réelle.
 - [ ] États `loading/empty/error` gérés.

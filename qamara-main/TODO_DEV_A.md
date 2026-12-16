@@ -1,5 +1,8 @@
 # TODO — Dev A (Frontend)
 
+État documentaire vérifié le 16/12/2026. Pages construites et tests automatisés
+ne signifient pas acceptation humaine complète ni intégration Laravel terminée.
+
 Référence obligatoire: `previews/desktop/index.html` + `styles/tokens.css` + `docs/02-decisions.md`.
 
 ## En cours
@@ -67,6 +70,9 @@ Référence obligatoire: `previews/desktop/index.html` + `styles/tokens.css` + `
 - [x] Intégrer le logo PNG fourni dans **Connexion** et l'en-tête partagé, avec proportions conservées et original inchangé.
 - [x] Remplacer le bouton texte de visibilité du mot de passe par un bouton œil intégré au champ, accessible au clavier et sans soumission du formulaire.
 - [x] Isoler Connexion du shell applicatif : aucune sidebar, barre de navigation basse ni en-tête de compte, sur téléphone et desktop. Contrôle navigateur à 320/390/768/1440px.
+- [x] Revoir Connexion : split 55/45 desktop, marque compacte au-dessus du formulaire mobile, logo original non recoloré, formulaire 440px, français/messages et logique inchangés.
+- [x] Harmoniser le hover/focus des listes Accueil sans décalage de mise en page, avec réduction du mouvement.
+- [ ] Tester la caméra native sur iPhone/Android réels : ouverture, acceptation, annulation et retour/import. La simulation de navigateur téléphone ne valide pas le matériel.
 - [ ] Brancher les services API (remplacer mocks) selon `docs/07-contracts.md`.
 - [x] Gérer chargement/erreur/nouvelle tentative pour la lecture du jeu de démonstration ; états vides et erreurs locaux des modules livrés.
 - [ ] Tester les erreurs réelles HTTP, permissions et conflits lors du raccordement Laravel.
@@ -102,6 +108,13 @@ Référence obligatoire: `previews/desktop/index.html` + `styles/tokens.css` + `
 - [x] Créer le plan Dev A (`PLAN_DEV_A_FRONTEND.md`).
 
 ## Limite de validation
+
+Audit Markdown Dev A terminé le 16/12/2026 : README d'entrée, guide, index de pages,
+plans Dev A, guides de développement/handoff, checklist et références frontend
+dans `docs/` / leurs copies ont été rapprochés du code et des 41 tests.
+Les sources importées, comptes rendus historiques et prototypes restent des
+références préservées ; ils ne définissent pas l'état actuel de l'application.
+Les décisions backend encore ouvertes n'ont pas été approuvées par cet audit.
 
 Les cases cochées décrivent les pages construites (avec notices pour les données
 manquantes) et les comportements testés sur des fixtures,

@@ -9,20 +9,26 @@ The user explicitly chose React with JavaScript (JSX), not TypeScript, and Larav
 
 Current interface language: French. Arabic/RTL remains open.
 Use “QAMARA BEACHE” provisionally; confirm spelling before final branding.
-Official SBTH logo artwork has not been supplied.
+The SBTH logo has been supplied and is used unchanged in the React frontend.
+The original Excel workbook remains missing.
+
+Dev A status reviewed 2026-12-15: React/JSX pages exist in `qamara-main/app/`,
+with a normal no-fixture entry and a separate fixture workshop. Laravel transport,
+real authentication/persistence/uploads and dynamic PDF/Excel remain unintegrated.
+See `qamara-main/TODO_DEV_A.md` for current acceptance work.
 
 ## Screens and capabilities
 
 | Area | Required behavior |
 |---|---|
-| Login | Username/password; administrator-created accounts; no public registration; contact administrator for access problems |
-| Home | Today’s report, section checklist, continue/view CTA, previous reports, camera shortcut for writers |
+| Login | Standalone French form, no sidebar/bottom navigation; desktop 55/45 branding/auth split, mobile stacked; original logo and existing auth messages; no public registration or invented recovery link |
+| Home | Report, derived figures before sections on mobile, continue/view CTA, previous reports and photo link for writers; unknown completion is not “À compléter”; accessible hover/focus |
 | Dashboard | Progress over time for each of the 22 blocs/villas, with a phase selector; missing observations are gaps, not zero; no unapproved combined percentage |
 | Effectifs | Teams and roles, nonnegative counts, totals derived from entries; readable view for Responsable |
 | État matériel | Separate Grues and Autres équipements; status labels; machine, operator, entry date and photo fields subject to confirmation |
 | Avancement | 22 units; layout B (list/detail); current phases: nine through R+3 for blocs, five through R+1 for villas; configurable per unit/type (D16–D18) |
 | Béton et armature | Honest placeholder until actual fields and rules are supplied |
-| Photos | Capture/import, upload states, gallery, viewer, optional caption/unit, export selection/order |
+| Photos | Desktop import; phone-browser import + native capture request; gallery, viewer, captions/order. Real upload processing and additional metadata await backend/product integration |
 | Historique | Date browsing, filters, report status and access to authorized reports |
 | Export | Full PDF and Excel are required for the current release (latest user confirmation); CSV and editable Word are deferred |
 | Comptes | Create/manage permitted accounts, reset password, disable, protected self/last-SuperAdmin cases |
@@ -37,13 +43,16 @@ read-only. Detailed safeguards remain open; see [security](08-security.md).
 **Croquis / Croquis de repérage was explicitly removed.** It must not reappear
 because the original brief includes it.
 
-Five progress stages, in order:
+Villa baseline (five stages); blocs additionally extend through R+3 (D18):
 
 1. Fondation
 2. Élévation RDC
 3. Plancher RDC
 4. Élévation R+1
 5. Plancher R+1
+
+Bloc additions: Élévation R+2, Plancher R+2, Élévation R+3, Plancher R+3.
+These are configurable phase profiles, not fixed counts in the rendering code.
 
 Responsable is a clean read-only experience, not a disabled editing form.
 See the provisional permission matrix in [security](08-security.md).
@@ -72,8 +81,10 @@ Keeping every previous version available indefinitely (US48) remains open.
 Phone/desktop browser previews and the native phone companion are available under
 [the project structure](14-project-structure.md). Earlier chart dates are synthetic;
 the dashboard is a requested feature, not an implemented production query.
-Forms, history, role switching and impersonation use demo state. Do not treat their
-client-side checks as server security. PDF/Excel remain production work.
+In the fixture workshop, forms/history/role switching/impersonation use demo state.
+The normal React entry uses supplied props/callbacks and explicit missing-data
+states, not fallback fixtures. Client checks are not server security. Physical
+phone-camera acceptance, full visual review and real PDF/Excel remain pending.
 
 ## Boundaries
 

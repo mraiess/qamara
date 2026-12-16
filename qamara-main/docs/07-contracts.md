@@ -4,6 +4,16 @@ These are design examples, **not existing endpoints**. Adopt/rename them alongsi
 the architecture decision. Inertia page payloads and JSON writes have different
 response semantics; do not force every navigation through a REST API.
 
+Dev A has implemented a **React props/callback boundary**, documented in
+`qamara-main/app/FRONTEND_HANDOFF.md`, not these HTTP endpoints.
+`saveReportSection` receives `{ reportId, expectedVersion, section, values }`;
+staffing values contain freely named nested categories, equipment values contain
+the selected independent group. `saveProgress` receives one unit and its applicable
+`entries: [{ stageId, percentage }]`, with exact decimal strings or `null`.
+Callbacks must explicitly acknowledge `{ ok: true }`; the adapter then refreshes
+the supplied values/version. The numeric per-entry JSON below is an older
+transport proposal, not the implemented React payload or an adopted route.
+
 ## Route sketch
 
 | Operation | Proposed route | Important conditions |

@@ -1,5 +1,20 @@
 # Livraison des pages Dev A — raccordement Dev B
 
+État documentaire Dev A revu le 16/12/2026 ; suivi d'acceptation dans `../TODO_DEV_A.md`.
+
+## Présentation actuelle des pages
+
+- Connexion autonome sans sidebar, barre basse ni en-tête de compte : split 55/45
+  marque/formulaire desktop et empilement mobile, logo original inchangé, formulaire
+  jusqu'à 440px et messages français conservés. Le bouton reste désactivé sans service.
+- Accueil : indicateurs avant la liste sur mobile, complétude inconnue affichée
+  « Statut non renseigné », cartes et hover/focus clavier harmonisés, mouvement
+  réduit respecté. Aucun changement des actions ou permissions.
+- Photos : import desktop, capture supplémentaire sur navigateur téléphone ;
+  une fenêtre desktop redimensionnée ne montre pas « Prendre une photo ».
+- Les 41 tests Node et contrôles Chromium sont validés ; l'acceptation humaine de
+  toutes les pages, la vraie caméra iPhone/Android et le raccordement Laravel restent ouverts.
+
 ## Ouvrir les pages sans fixtures
 
 ```bash

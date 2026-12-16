@@ -46,7 +46,9 @@ Never allow a unit from project B to be written into project A’s report.
 
 ## Value rules to settle
 
-- Percentages: propose integers 0–100. Confirm whether decimal precision is required.
+- The React editor accepts exact decimal strings in 0–100, normalized without
+  float rounding; blank writes `null`. Final database precision/storage policy
+  remains open. Do not infer an integer-only restriction from older mockups.
 - Unknown/not entered must remain distinct from explicit 0%; choose nullable value
   or explicit entry state consistently. Never silently coerce missing input to zero.
 - Entry count depends on unit/phase assignments, not a fixed 22 × 5 matrix.
@@ -76,7 +78,7 @@ revision/source (O19). Return the source report/revision with every point so a
 correction can be explained. Sort by site-local date; define one selected observation
 per date instead of plotting several corrections as separate days.
 
-Missing reports/values remain gaps, not zero. Do not interpolate, average the five
+Missing reports/values remain gaps, not zero. Do not interpolate, average the applicable
 phases or silently reject decreasing values. Authorize all source reports before
 returning a series. The synthetic browser fixtures must never become production
 seed data. A separate analytics database/materialized history is not needed by default.

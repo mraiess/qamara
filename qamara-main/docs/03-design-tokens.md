@@ -6,6 +6,21 @@ Avancement direction B is selected; see D16–D18 for the current phase profiles
 
 ## Semantic palette
 
+### Current React implementation
+
+`qamara-main/styles/tokens.css` is the implemented shared baseline;
+`qamara-main/app/src/styles/app.css` maps legacy names and scopes refinements.
+D22/D23 approve Login/Home forest green `#103C27`, Login off-white `#F7F8F7`
+and local green focus `#216341`. These are page-scoped rules, not changes to
+legacy export colors or every other page. Inter/Arial/sans-serif is a font stack;
+no remote font was installed.
+
+Login uses an unchanged, proportionally scaled logo with a modest white surround,
+a desktop form up to 440px, 6px controls and 8px logo surround. Home cards use
+8px corners, soft-green hover/focus and reduced-motion support. The table below
+retains the earlier design-study palette; it is not a complete inventory of
+the implemented stylesheet.
+
 | Proposed token | Hex | Purpose |
 |---|---|---|
 | `brand.deep` | `#1F5C2E` | Existing dark sidebar/identity |
@@ -57,6 +72,11 @@ Legacy report grid cells stay square, flat and border-based.
 Minimal shadows; use them only for floating layers, not every card.
 
 ## Layout and accessibility
+
+The React app is full viewport (D20), with a 224px sidebar when space permits.
+Login is the exception: no application navigation at any size, split 55/45 on
+desktop and stacked below 768px. Historical measurements below are references,
+not instructions to restore a preview/device frame.
 
 Desktop reference 1440×900, sidebar 260px, content padding 32px.
 Phone reference 390×844, content padding 16px. These are test viewports, not fixed

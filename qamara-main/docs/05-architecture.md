@@ -3,6 +3,14 @@
 **Status: proposal.** React with JavaScript (JSX) and Laravel/PHP are confirmed;
 the integration is not. TypeScript application source is not requested.
 
+**Implemented Dev A boundary:** `qamara-main/app/` is a Vite/React JavaScript
+frontend. Its manifest pins React 19.3.1, Vite 8.4.2 and plugin-react 6.3.1;
+Node requirement is `^22.12.0 || >=24.0.0`. `FrontendApp` consumes authorized
+data, capabilities and optional action callbacks. It uses hash navigation,
+component state and in-memory draft caches, with a separate fixture entry.
+This does not adopt Inertia, an HTTP API or any backend/runtime/database choice.
+See `qamara-main/app/FRONTEND_HANDOFF.md`; do not replace production errors with mocks.
+
 ## Recommendation
 
 Use one Laravel application with React/JavaScript (JSX), Inertia and Vite.

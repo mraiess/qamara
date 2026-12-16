@@ -4,10 +4,21 @@ Updated 2026-12-09. Current sources and useful Downloads references are now bund
 inside this project. Downloads originals were retained. Generators and checks have
 been preserved in the project, not only `/tmp/opencode`.
 
+Frontend inventory supplement (Dev A): `qamara-main/app/` now contains the
+production-target React/JSX source and tests. Its normal entry has no fixtures;
+its separate fixture workshop preserves local review workflows. Login/Home
+redesigns and the original SBTH logo live there, not in the preserved design files.
+The imported artifact dates/counts below describe historical sources, not the
+current application implementation or an unselected Avancement direction.
+
 ## Current project artifacts
 
 | Artifact | Project path | Status |
 |---|---|---|
+| React frontend | `qamara-main/app/src/` | Implemented Dev A pages; Laravel integration pending |
+| Frontend verification | `qamara-main/app/tests/` | 41 Node tests plus isolated Chromium workflows |
+| Supplied SBTH logo | `qamara-main/app/src/assets/sbth-construction-logo.png` | Original artwork/proportions retained; whitespace trimmed, no recoloring |
+| Current frontend handoff | `qamara-main/app/FRONTEND_HANDOFF.md` and `TODO_DEV_A.md` | Props/callback boundary, current progress and remaining acceptance |
 | Phone browser preview | `prototypes/phone-browser/index.html` | Clickable local-state demo, phone layout |
 | Desktop browser preview | `prototypes/desktop-browser/index.html` | Clickable demo, fixed minimum 1200px desktop canvas |
 | Shared browser behavior | `prototypes/shared/app.js` and `app.css` | One demo source for forms/state/styles; no real backend |

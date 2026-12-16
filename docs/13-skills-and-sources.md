@@ -3,6 +3,9 @@
 Research date: 2026-12-08. No external skill/package was installed during this handoff.
 Google/web-search integration returned HTTP 402; research continued by fetching
 official project repositories and documentation directly. These are not Google results.
+This paragraph records historical research, not the current frontend tool inventory:
+React/Vite and tests now exist in `qamara-main/app/`. No extra UI package or remote
+font was added for the Login/Home changes; existing project primitives were reused.
 
 ## Small, relevant toolkit
 
@@ -45,7 +48,8 @@ slightly different display names; inspect the actual list before selecting.
 
 For Laravel Boost, follow the official documentation for the chosen Laravel version.
 It requires an actual Laravel project and development dependencies; do not run it in
-this Markdown-only folder. Review generated instructions/MCP tools before enabling them.
+the React-only `qamara-main/app/` or documentation folders. Review generated
+instructions/MCP tools before enabling them.
 
 Before any installation: inspect publisher, exact skill contents, license, dependencies,
 scripts and tool permissions. Record/pin a reviewed revision where supported. Treat

@@ -1,7 +1,8 @@
 # Project structure and development boundary
 
-Updated 2026-12-09. Paths in the first section exist; the production tree is a
-recommendation, not scaffolded code or an approved Inertia decision.
+Dev A status reviewed 2026-12-16. The React frontend is implemented in
+`qamara-main/app/`. The future Laravel tree below remains a recommendation,
+not scaffolded backend code or an approved Inertia decision.
 
 ## Current workspace
 
@@ -15,6 +16,16 @@ remain maintained under `prototypes/shared/` and `prototypes/report-v2/`;
 qamara-platform/
 ├── AGENTS.md
 ├── README.md
+├── qamara-main/
+│   ├── app/                      Actual Vite + React/JSX frontend
+│   │   ├── src/                  Pages, components, layouts, features and fixtures
+│   │   ├── tests/                Node tests, isolated browser workflows and harness
+│   │   ├── DEVELOPMENT.md
+│   │   └── FRONTEND_HANDOFF.md
+│   ├── styles/                   Shared tokens and visual primitives
+│   ├── docs/                     Working copies of project guidance
+│   ├── previews/desktop/         Preserved reference, not application source
+│   └── TODO_DEV_A.md              Current frontend progress and acceptance gaps
 ├── docs/                         Requirements, decisions and implementation guidance
 │   └── sources/                  Imported DOCX/Markdown and checksum manifest
 ├── design/
@@ -55,6 +66,10 @@ directory paths are compatibility symlinks, not second editable sources.
 ## Source-of-truth rules
 
 - Product approval: `docs/02-decisions.md`. A prototype does not approve an open rule.
+- Current React frontend: `qamara-main/app/src/`; do not edit the preserved
+  prototypes to change a production-target page.
+- Dev A progress: `qamara-main/TODO_DEV_A.md`; props/callback contracts:
+  `qamara-main/app/FRONTEND_HANDOFF.md`. Normal build and fixture workshop are distinct.
 - Browser demo logic/forms: `prototypes/shared/app.js`; only one copy is maintained.
 - Browser dashboard: `prototypes/shared/dashboard.js`; earlier dates are fake fixtures.
 - Word-style generated-report study: `prototypes/report-v2/report-v2.js` and `.css`;
@@ -120,7 +135,8 @@ corrected-version selection (O19) before implementing queries. See the
 
 ## Next development steps
 
-1. Approve the interactive Avancement direction; the current list/detail demo is a study.
+1. Continue human review of implemented pages; Avancement B and phase profiles are
+   already approved and implemented (D16–D18). Verify native camera on real phones.
 2. Confirm database/hosting, architecture, report visibility, chart-history source,
    impersonation safeguards and Béton/armature fields.
 3. Define PDF and Excel output structure with SBTH; both are required.

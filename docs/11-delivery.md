@@ -2,14 +2,25 @@
 
 This is a roadmap, not authorization to scaffold or deploy.
 
+## Current Dev A baseline
+
+The React frontend is implemented in `qamara-main/app/`, with separate normal and
+fixture builds. Pages, configurable Avancement B, free-category staffing, equipment
+additions, standalone split Login, refined Home and phone-only camera selection
+are built. Current evidence: 41 Node tests and Chromium workflows pass.
+This does not complete the real-data exit criteria below: human acceptance,
+physical phone-camera checks and Laravel integration remain open.
+See `qamara-main/TODO_DEV_A.md`; backend roadmap decisions are unchanged.
+
 ## Phase 0 — settle the small set of blockers
 
 - Avancement B is selected (D16); use configurable phase profiles from D18.
 - Adopt architecture and compatible runtime/database versions.
 - Confirm validation/reopen/export/draft visibility and report date/timezone rules.
-- Obtain Effectifs/equipment definitions. Keep global progress absent unless an
+- Effectifs grouping is confirmed (D21); equipment fields/states remain open. Keep global progress absent unless an
   approved calculation is supplied; it is not needed for per-phase history charts.
-- Obtain real logo/workbook; agree PDF and Excel structure (both formats required).
+- Logo and fixed PDF reference are supplied; obtain the workbook and agree dynamic
+  PDF and Excel structure (both formats required).
 - Agree the chart's source-revision/draft policy and impersonation safeguards.
 
 Exit: decision register updated with answers or explicit feature deferrals.

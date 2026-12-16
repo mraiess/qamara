@@ -1,5 +1,7 @@
 # Frontend QAMARA — guide pour les deux développeurs
 
+État Dev A revu le 15/12/2026. Suivi courant : `../TODO_DEV_A.md`.
+
 ## Objectif : application de production
 
 Dev A construit le frontend React destiné à la production ; Dev B réalise Laravel.
@@ -30,7 +32,7 @@ serveur. Ne pas inventer des endpoints ni remplacer une erreur serveur par des m
 
 ## Démarrer
 
-Depuis `qamara-main/app/`, avec Node 22.12+ ou 24+ :
+Depuis `qamara-main/app/`, avec Node `^22.12.0 || >=24.0.0` :
 
 ```bash
 npm ci
@@ -38,6 +40,12 @@ npm run dev
 ```
 
 Ouvrir l'URL affichée par Vite (normalement `http://localhost:5173`).
+Pour revoir les deux entrées simultanément, utiliser deux terminaux :
+`npm run dev -- --port 5173 --strictPort` et
+`npm run dev:fixtures -- --port 5174 --strictPort`.
+Les liens `http://localhost:5173/#login`, `http://localhost:5173/#home` et
+`http://localhost:5174/#home` désignent respectivement Connexion, l'accueil sans
+fixtures et l'atelier. Après un redémarrage de l'environnement, relancer ces serveurs.
 Pour vérifier l'entrée production : `npm run build`, puis `npm run preview`.
 Pour revoir les écrans avec fixtures : `npm run build:fixtures`, puis
 `npm run preview -- --outDir dist-fixtures`.
@@ -46,7 +54,7 @@ Ne pas ouvrir `index.html` directement par `file://`.
 ## Pages sans données et interfaces de raccordement
 
 Les routes sont listées dans `FRONTEND_HANDOFF.md`. Validation, Dépenses, Béton,
-contexte Avancement, Connexion, Profil, Comptes et Administration sont construits.
+Avancement B, Connexion, Profil, Comptes et Administration sont construits.
 Les pages rapport/photos/aperçu/exports/dashboard/historique ont une entrée sans
 fixtures. Les actions attendent un callback acquitté et conservent la saisie sur erreur.
 Les champs manquants sont signalés. Avancement B est implémenté avec phases
@@ -57,10 +65,13 @@ configurables : neuf pour les blocs jusqu'à R+3, cinq pour les villas jusqu'à 
 - Shell React, accueil Admin de démonstration et indicateurs issus des données locales.
 - Navigation au clavier, retour navigateur, rechargement d'un lien `#report/avancement`.
 - Identité visuelle conservée, avec un vrai shell de site plein viewport, sans cadre de prototype ; adaptation sur petits écrans.
-- Effectifs : champs validés, total, conservation locale, annulation et navigation sans perte du brouillon.
-- Grues / Engins : deux groupes distincts, champs du preview, dates, états illustratifs, photos locales, conservation et annulation.
+- Effectifs : équipes/catégories libres, totaux équipe/chantier, valeurs validées,
+  conservation locale, annulation et navigation sans perte du brouillon.
+- Grues / Engins : deux groupes distincts et ajoutables, champs du preview, dates,
+  états illustratifs, photos locales, conservation et annulation.
 - Historique : filtre de date, état vide et détail des métadonnées disponibles.
-- Photos : import/capture sur l'appareil, légendes, ordre, suppression et aperçu agrandi.
+- Photos : import sur desktop ; import/capture sur navigateur téléphone identifié,
+  légendes, ordre, suppression et aperçu agrandi.
 - Tableau de bord : 22 unités / phases applicables au type, points accessibles et tableau ; dates synthétiques et courbes interrompues sur valeur absente.
 - Aperçu : huit pages du PDF fourni et, séparément, une vue HTML des valeurs conservées dans cette session.
 - PDF : téléchargement exact du document fourni, contrôle de disponibilité et erreurs/nouvelle tentative ; Excel explicitement à venir.
@@ -68,7 +79,8 @@ configurables : neuf pour les blocs jusqu'à R+3, cinq pour les villas jusqu'à 
 - Avancement B : recherche/type, liste et détail, saisie configurable et brouillons par unité. Aucun relevé de rapport ne provient des courbes synthétiques.
 - Béton reste limité à la situation prévue par le preview ; aucune validation de rapport n'est simulée comme réelle.
 
-Il n'y a ni connexion, ni écriture serveur, ni API Laravel, ni upload serveur, ni génération
+Le formulaire Connexion existe dans l'entrée normale ; l'authentification réelle
+n'est pas raccordée. Il n'y a ni écriture serveur, ni API Laravel, ni upload serveur, ni génération
 de PDF/Excel à partir des saisies dans cette app. Le téléchargement est un fichier de référence fixe.
 Recharger restitue les exemples d'origine. Les exports du prototype restent dans
 `../previews/desktop/` ; ils n'ont pas été remplacés.
@@ -81,7 +93,7 @@ recadrage `(13, 284, 1240, 1017)`, image 1227×733, sans déformation ni redessi
 L'original dans Downloads reste inchangé. Le PNG est un asset de marque public,
 packagé par Vite avec un chemin relatif, pas une photo privée de chantier.
 
-Le même composant est utilisé dans le formulaire de connexion et l'en-tête commun,
+Le même composant est utilisé dans le panneau de marque de Connexion et l'en-tête commun,
 avec texte alternatif « SBTH Construction ». Les prototypes, le logo textuel de
 l'aperçu HTML de référence et les octets du PDF fourni ne sont pas modifiés.
 
@@ -132,9 +144,11 @@ et les limitations. Éviter de commenter chaque ligne ou de recopier le code en 
 `src/styles/app.css` réutilise les primitives de `../styles/` et les styles de
 graphiques, sans importer `desktop.css` ni son cadre de prototype.
 `#root` est directement la grille du site : en-tête, navigation et contenu.
+Exception : `#login` utilise un `main.login-main` autonome sans en-tête de compte,
+sidebar ni barre basse, quelle que soit la largeur.
 Il n'y a plus de wrapper `.phone.desktop-preview`, marges extérieures, coins
 de faux appareil ou bandeau de preview. Le point de montage React reste nécessaire.
-Le mot de passe possède un bouton œil de 44×44px dans le champ, accessible au
+Le mot de passe possède un bouton œil d'au moins 44×44px dans le champ, accessible au
 clavier et nommé pour les lecteurs d'écran ; il ne soumet pas le formulaire.
 **Conserver tout `qamara-main/` pour travailler et construire l'app** : copier seulement
 `app/` sans les styles parents ne suffit pas. Après build, `dist/` est autonome.
@@ -143,6 +157,22 @@ Conserver l'identité visuelle de `../previews/desktop/index.html` et passer
 `../checks/preview-checklist.md`. Aucun nouveau kit UI ni police distante n'est ajouté.
 Le logo SBTH fourni et les icônes conservent l'identité du projet ; aucune photo privée n'est copiée
 dans le code. Les images choisies par l'utilisateur restent dans la mémoire du navigateur.
+
+### Évolutions visuelles approuvées
+
+- Connexion : split desktop 55% marque / 45% authentification, fond `#103C27` et
+  `#F7F8F7`, panneau de marque compact au-dessus du formulaire sur mobile.
+  Logo original vert/blanc inchangé et unique, avec entourage blanc discret ;
+  aucun filtre de recoloration. Le formulaire atteint 440px sur desktop et reste
+  fluide sur mobile. Français, avertissements serveur, validation et désactivation
+  du bouton sont conservés. Aucun lien de récupération ou contrôle supplémentaire.
+- Accueil : cartes/typo/espacements harmonisés ; indicateurs avant les sections sur
+  mobile et dans l'ordre de lecture. `completedSections` absent/invalide affiche
+  « Statut non renseigné », pas « À compléter ». Les listes ont un hover/focus
+  vert, accent latéral et mouvement de flèche sans déplacement des lignes ;
+  le mouvement est supprimé avec `prefers-reduced-motion`.
+- Le stack Inter/Arial/sans-serif est réutilisé ; aucune police distante installée.
+- La revue humaine de l'ensemble des pages reste en cours, pas automatiquement acceptée.
 
 ## État local et gestion des photos
 
@@ -156,6 +186,17 @@ dans le code. Les images choisies par l'utilisateur restent dans la mémoire du 
   L'app révoque ces URL à la suppression ou au démontage. Ce contrôle navigateur
   ne remplace jamais les contrôles de fichiers côté Laravel.
 - Aucun `localStorage`, téléversement ou historique persistant n'est ajouté.
+- `features/photos/camera.js` détecte les navigateurs téléphone via l'indication
+  mobile du navigateur ou son user-agent, pas via la largeur. Une fenêtre desktop
+  rétrécie n'affiche donc pas « Prendre une photo » ; le mode desktop d'un téléphone
+  peut aussi masquer cette commande. L'import reste disponible.
+- Le champ natif `accept="image/*" capture="environment"` demande la caméra arrière ;
+  le navigateur/OS choisit l'écran réellement ouvert. Accepter la photo suit le même
+  traitement que l'import ; annuler ne déclenche rien. Lecture seule et attente
+  conservent leurs restrictions. Les formats acceptés restent JPEG/PNG/WebP/GIF :
+  aucun support HEIC ni upload serveur n'est ajouté.
+- Tests à user-agent mobile simulé ≠ validation d'une vraie caméra iPhone/Android :
+  cette dernière reste à faire sur appareil physique.
 - Le dashboard utilise un jeu de points synthétiques isolé dans `mocks/`. Il ne calcule
   ni historique réel, ni moyenne globale, ni règle de saisie Avancement.
 
@@ -168,7 +209,9 @@ dans le code. Les images choisies par l'utilisateur restent dans la mémoire du 
 - `equipmentReducer()` sépare `groups.grues.saved/draft` et `groups.engins.saved/draft`.
   « Conserver » met à jour `saved` en mémoire ; « Annuler » restaure ce dernier snapshot.
   **Les valeurs éditées sont dans ce hook**, pas dans le jeu initial immuable de
-  `result.data.report.equipmentGroups`. Un futur aperçu doit lire les snapshots du hook.
+   `result.data.report.equipmentGroups`. L'aperçu de session lit les snapshots du hook.
+- « Ajouter une grue » / « Ajouter un engin » créent une ligne de brouillon vierge,
+  sans date/état présélectionné. Les ajouts suivent sauvegarde/annulation du groupe.
 - Désignation, opérateur et date sont facultatifs tant que leur contrat final n'est pas
   approuvé. Une date présente doit être une vraie date ; aucune date actuelle n'est ajoutée.
 - Les options En marche / En panne / En maintenance sont illustratives (O08 reste ouverte).
@@ -183,11 +226,16 @@ dans le code. Les images choisies par l'utilisateur restent dans la mémoire du 
 
 ## Aperçu et PDF : deux usages distincts
 
+Les routes ci-dessous décrivent l'atelier `dev:fixtures`. Dans l'entrée normale,
+`#preview` lit seulement la révision passée en props à `ServerPreviewPage` et
+`#exports` attend le callback Laravel ; aucun PDF privé de référence n'est embarqué.
+
 - `#preview` affiche les huit pages du PDF fourni du **30 novembre 2026**.
 - `#preview/session` montre les valeurs locales conservées. `buildSessionReport()`
   lit les Effectifs de la session et `equipmentEditor.groups.*.saved`, pas les
   brouillons ni les équipements du jeu initial. Les photos quotidiennes restent
-  séparées des photos de matériel. Béton/Avancement restent des sections non finalisées.
+   séparées des photos de matériel. Avancement affiche les observations explicitement
+   fournies au rapport ; aucune courbe synthétique n'est injectée. Les champs Béton restent ouverts.
 - Entrer dans l'aperçu ne conserve aucun brouillon automatiquement ; un avertissement
   indique les modifications exclues. Cette vue HTML n'est pas le futur PDF généré,
   ni une promesse de pagination définitive.
@@ -241,14 +289,16 @@ Laravel ; en production, les téléchargements devront être autorisés côté s
    `../../docs/07-contracts.md` ; leurs copies sont disponibles dans `../docs/`.
 2. Confirmer ensemble le transport : les routes hash et le service démo
    **ne décident pas** entre API séparée et Inertia.
-3. Remplacer `loadHomeData()` dans `src/services/demo-reports.js`, ou fournir
-   les données comme props si Inertia est retenu. Le format actuel est provisoire.
+3. Alimenter les props/callbacks de `FrontendApp` via le transport retenu, selon
+   `FRONTEND_HANDOFF.md`. Garder `demo-reports.js` dans l'atelier seulement ;
+   ne pas transformer les fixtures en fallback de production.
 4. Préserver les états chargement, vide, erreur et nouvelle tentative.
 5. Fournir l'identité authentifiée et les permissions depuis Laravel ;
    le badge « Admin · démo » actuel n'est pas une autorisation.
 6. Appliquer les permissions et verrouillages sur chaque écriture côté serveur,
    y compris dans les jobs. Ne jamais faire confiance à un bouton désactivé.
-7. Supprimer le sélecteur de parcours de démonstration avant mise en production.
+7. Conserver la séparation des builds : le sélecteur de parcours est déjà exclu
+   de `dist/` et doit rester dans `dist-fixtures/` uniquement.
    L'acteur réel, l'utilisateur effectif et les données visibles doivent provenir
    du serveur, jamais des flags ni du `targetId` fictif de cette démo.
 
@@ -305,7 +355,8 @@ produit avant de créer les migrations. Cette étape ne crée aucune table.
 - Béton et l'autorité de validation nécessitent encore les règles/champs définitifs.
 - Mon espace et le support sont des simulations : authentification et gestion réelle des comptes restent à raccorder.
 - Les exports dynamiques PDF et Excel restent à réaliser côté serveur ; seul le PDF fourni est téléchargeable ici.
-- Le module Dépenses nécessite d'abord un périmètre et un écran de référence.
+- Dépenses dispose d'une liste et d'un formulaire préparatoires ; champs, devise
+  et règles comptables restent à confirmer avant intégration.
 - Le contenu complet des anciens rapports n'est pas fourni par les mocks : seul un
   détail date/statut est affiché, jamais une copie trompeuse du rapport du jour.
 
@@ -325,10 +376,13 @@ sans cadre de preview. Le bouton œil est contrôlé en clic et au clavier. Les 
 `/tmp/opencode/qamara-frontend-checks/`. Cela ne prouve pas une conformité pixel par pixel
 ni la sécurité Laravel.
 
-Dernier résultat : **40 tests passent**, dont catégories libres et totaux Effectifs,
+Dernier résultat vérifié : **41 tests passent**, dont détection téléphone, catégories libres et totaux Effectifs,
 ajouts de matériel indépendants, Avancement B configurable, pages sans données et
 isolation du build production. Les parcours Chromium vérifient également les
 équipes/catégories, les ajouts de grues/engins, l'annulation et les verrous.
+Ils vérifient aussi Connexion sans navigation et son split responsive, l'ordre
+des indicateurs Home, le hover/focus des listes et le chemin capture/import avec
+user-agent téléphone simulé (entrée normale à callbacks contrôlés et atelier).
 Les parcours Chromium couvrent effectifs, grues/engins, historique, photos synthétiques
 et dashboard, ainsi que l'entrée production sans session fictive.
 Les parcours Grues/Engins couvrent les groupes séparés, les champs, le statut vide,

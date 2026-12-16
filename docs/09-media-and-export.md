@@ -1,5 +1,18 @@
 # Photos, exports and print
 
+## Implemented Dev A boundary
+
+`PhotosPage` keeps decoded previews in local session memory; `ServerPhotosPage`
+uses optional upload/update/remove callbacks and explicit server acknowledgement.
+The Laravel media pipeline below is still proposed, not implemented by these pages.
+Desktop offers import only. Identified phone browsers additionally get
+`accept="image/*" capture="environment"`; accepting follows the import handler,
+cancelling sends nothing, and read-only/pending states keep their restrictions.
+Detection uses browser mobile metadata/user-agent, not viewport width. Desktop
+resizing does not expose capture; browser/OS decides whether the native picker
+opens the camera directly. Physical iPhone/Android acceptance is pending.
+Current frontend formats are JPEG/PNG/WebP/GIF; HEIC processing is not implemented.
+
 ## Online-first photo flow (proposed)
 
 ```text
@@ -26,8 +39,10 @@ Late retries cannot mutate validated report content silently.
 
 ## Export design status
 
-- Latest button behavior: the user requested direct download of the supplied PDF
-  from the full website. Both layouts and the preview now download its exact bytes.
+- Reference-download behavior: the user requested direct download of the supplied PDF.
+  Preserved prototypes and the React fixture workshop download its exact bytes.
+  The normal production build excludes that private file and its page images;
+  its export page waits for Laravel callbacks.
   This fixed prototype download is distinct from dynamic production PDF generation
   and does not incorporate local edits. The file is kept locally, outside Git.
 
@@ -77,7 +92,8 @@ workbook preservation before a compatibility test.
 - Repeated context, headers, date and page numbering.
 - No clipped rows, controls, edit outlines, save indicators or scroll hints.
 - Portrait/landscape/long captions and all 22 unit labels tested.
-- 110 percentages, including 0% and 100%, match the frozen source revision.
+- All applicable unit/phase percentages, including 0% and 100%, match the frozen
+  revision/configuration. The legacy 110-cell example is not the current phase count.
 - Table/label type remains readable at actual print size.
 - Page breaks never orphan a header or split a short row unnecessarily.
 - Dark text on cyan; no red/amber/yellow progress ranges.
