@@ -16,7 +16,11 @@ async function acknowledge() {
 }
 function Harness() {
   const [readOnly, setReadOnly] = useState(false);
+  const [role, setRole] = useState('Admin');
+  const [support, setSupport] = useState(null);
+  const [exportFormats, setExportFormats] = useState(['pdf', 'xlsx']);
   const [locked, setLocked] = useState(false);
+  const [reportStatus, setReportStatus] = useState('draft');
   const [version, setVersion] = useState(1);
   const [customStageIds, setCustomStageIds] = useState(['foundation', 'custom']);
   const [progress, setProgress] = useState([{ unitId: 'ui-bloc', stageId: 'foundation', value: 0 }]);
@@ -25,14 +29,19 @@ function Harness() {
   const [photos, setPhotos] = useState([]);
   control.setStaff = setStaff;
   control.setReadOnly = setReadOnly;
+  control.setRole = setRole;
+  control.setSupport = setSupport;
+  control.setExportFormats = setExportFormats;
   control.setLocked = setLocked;
+  control.setReportStatus = setReportStatus;
   control.setVersion = setVersion;
   control.setCustomStageIds = setCustomStageIds;
   return <FrontendApp connected
-  user={{ id: 'ui-test-user', name: 'Compte de contrôle', role: readOnly ? 'Responsable' : 'Admin', identifier: 'ui-test' }}
-  capabilities={{ canEditReport: !readOnly, canValidate: true, canEditExpenses: true, canManageAccounts: true, canAdminister: true, assignableRoles: ['Admin', 'Responsable'], exportFormats: ['pdf', 'xlsx'] }}
+  user={{ id: 'ui-test-user', name: 'Compte de contrôle', role: readOnly ? 'Responsable' : role, identifier: 'ui-test' }}
+  support={support}
+  capabilities={{ canEditReport: !readOnly, canValidate: true, canEditExpenses: true, canManageAccounts: true, canAdminister: true, assignableRoles: ['Admin', 'Responsable', 'SuperAdmin'], exportFormats }}
   data={{
-    report: { id: 'ui-report', date: '2026-12-05', version, locked, progress, statusLabel: 'Brouillon',
+    report: { id: 'ui-report', date: '2026-12-05', version, locked, progress, status: reportStatus, statusLabel: reportStatus === 'validated' ? 'Validé' : 'Brouillon',
       staff, equipmentGroups, photos, completedSections: [] },
     reviewReports: [{ id: 'ui-review', date: '2026-12-05', version: 1, status: 'submitted', label: 'Rapport de contrôle', content: 'Contenu de contrôle · Sans données privées' }],
     expenses: [{ id: 'ui-expense', date: '2026-12-05', label: 'Ligne de contrôle', amount: '0', currency: '' }],

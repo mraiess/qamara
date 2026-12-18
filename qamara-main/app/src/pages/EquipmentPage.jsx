@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import EquipmentCard from '../components/EquipmentCard.jsx';
 import Button from '../components/Button.jsx';
 import SectionNavigation from '../components/SectionNavigation.jsx';
 import StatusBadge from '../components/StatusBadge.jsx';
@@ -11,6 +12,7 @@ export default function EquipmentPage({ report, group, editor }) {
   const [photoError, setPhotoError] = useState('');
   const form = useRef(null);
   const { draft } = editor.groups[group];
+  const initialCount = useRef(draft.length);
   const dirty = isEquipmentDirty(editor.groups[group]);
   const busy = Boolean(editor.pending[group]);
   const singular = group === 'grues' ? 'Grue' : 'Équipement';
@@ -28,7 +30,12 @@ export default function EquipmentPage({ report, group, editor }) {
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length) {
       setMessage('Corrigez les champs indiqués. Votre saisie est conservée.');
-      requestAnimationFrame(() => form.current?.querySelector('[aria-invalid="true"]')?.focus());
+      requestAnimationFrame(() => {
+        const field = form.current?.querySelector('[aria-invalid="true"]');
+        const card = field?.closest('details');
+        if (card) card.open = true;
+        field?.focus();
+      });
       return;
     }
     editor.save(group);
@@ -47,8 +54,8 @@ export default function EquipmentPage({ report, group, editor }) {
           {draft.map((item, index) => {
             const label = `${singular} ${String(index + 1).padStart(2, '0')}`;
             return (
-              <section className="card" key={item.id} data-equipment-id={item.id} aria-labelledby={`title-${item.id}`}>
-                <h3 id={`title-${item.id}`}>{label}</h3>
+              <EquipmentCard key={item.id} data-equipment-id={item.id} label={label} designation={item.designation} status={item.status}
+                initialOpen={index === 0 || index >= initialCount.current} invalid={Boolean(errors[item.id])}>
                 {item.photo
                   ? <img className="crane-photo" src={item.photo.url} alt={`Photo locale · ${item.designation || label}`} />
                   : <div className="crane-photo crane-photo-empty equipment-placeholder" role="img" aria-label={`Photo non fournie pour ${label}`}>Photo non fournie</div>}
@@ -95,7 +102,7 @@ export default function EquipmentPage({ report, group, editor }) {
                     }} />
                 </label>
                 {item.photo && <Button disabled={busy} onClick={() => change(item.id, 'photo', null)}>Retirer la photo de {label}</Button>}
-              </section>
+              </EquipmentCard>
             );
           })}
         </div> : <p className="card empty">Aucun matériel dans ce groupe de démonstration.</p>}

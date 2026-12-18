@@ -1,7 +1,7 @@
 import Button from '../components/Button.jsx';
 import { useServerAction } from '../features/shared/useServerAction.js';
 
-export default function ProfilePage({ user = null, onLogout, support = null, onEndSupport }) {
+export default function ProfilePage({ user = null, onLogout, support = null, onEndSupport, canExport = false }) {
   const action = useServerAction();
   return <>
     <section className="card"><h2>Mon profil</h2>
@@ -19,7 +19,7 @@ export default function ProfilePage({ user = null, onLogout, support = null, onE
     <section className="card"><h2>Accès rapide</h2><div className="page-actions">
       <a className="btn outline" href="#validation">Validation des rapports</a>
       <a className="btn outline" href="#expenses">Dépenses</a>
-      <a className="btn outline" href="#exports">PDF et Excel</a>
+      {canExport && <a className="btn outline" href="#exports">PDF et Excel</a>}
       <a className="btn outline" href="#accounts">Comptes</a>
       <a className="btn outline" href="#administration">Administration</a>
     </div></section>

@@ -261,6 +261,10 @@ def run():
         assert js("return document.querySelector('#crane-1-status').value") == ""
         assert js("return document.querySelector('#crane-1-entryDate').value") == ""
         assert js("return document.querySelectorAll('.equipment-placeholder').length") == 4
+        assert js("return document.querySelectorAll('.equipment-card[open]').length === 1")
+        js("document.querySelectorAll('.equipment-card summary')[1].click()")
+        assert js("return document.querySelectorAll('.equipment-card[open]').length === 2")
+        js("document.querySelectorAll('.equipment-card summary')[1].click()")
         fill('#crane-1-operator', 'Opérateur test grue')
         fill('#crane-1-designation', 'Grue de test locale')
         js("""const el=document.querySelector('#crane-1-entryDate');
@@ -493,6 +497,7 @@ def run():
         wait_for("return !!document.querySelector('[data-session-staff-total]')")
         assert js("return document.querySelector('[data-session-staff-total]').textContent") == "56"
         assert js("return !document.querySelector('main').textContent.includes('Des modifications ne sont pas conservées')")
+        assert js("return !document.querySelector('main a[href=\"#exports\"], [data-provided-pdf-download]')")
         js("location.hash='accounts'")
         wait_for("return document.querySelector('main').textContent.includes('Parcours de démonstration indisponible')")
         assert js("return document.querySelectorAll('[data-demo-target]').length") == 0
@@ -676,6 +681,20 @@ def run():
         # Callbacks contrôlés dans une entrée de tests séparée, jamais en production.
         call("POST", f"/session/{session}/url", {"url": f"http://127.0.0.1:{server.server_port}/nested/qamara/tests/ui-harness.html#expenses"})
         wait_for("return !!window.qamaraTest && document.querySelector('main').textContent.includes('Ligne de contrôle')")
+        js("location.hash='exports'")
+        wait_for("return document.querySelector('main button.primary')?.disabled === true")
+        js("window.qamaraTest.setReportStatus('validated'); window.qamaraTest.setLocked(true)")
+        wait_for("return document.querySelector('main button.primary')?.disabled === false")
+        js("window.qamaraTest.setReportStatus('draft'); window.qamaraTest.setLocked(false)")
+        wait_for("return document.querySelector('main button.primary')?.disabled === true")
+        js("window.qamaraTest.setReadOnly(true); location.hash='preview'")
+        wait_for("return !!document.querySelector('.session-report')")
+        assert js("return !document.querySelector('main a[href=\"#exports\"]')")
+        js("location.hash='exports'")
+        wait_for("return document.querySelector('main').textContent.includes('Exportation indisponible')")
+        assert js("return !document.querySelector('main button.primary')")
+        js("window.qamaraTest.setReadOnly(false); location.hash='expenses'")
+        wait_for("return document.querySelector('main').textContent.includes('Ligne de contrôle')")
         click('main .page-actions button')
         wait_for("return !!document.querySelector('#expense-label')")
         click('[data-expense-editor] button[type=submit]')
@@ -755,7 +774,7 @@ def run():
         fill('#progress-foundation', '101')
         click('[data-progress-form] button[type=submit]')
         wait_for("return document.querySelectorAll('[data-progress-form] [aria-invalid=true]').length === 1")
-        assert js("return document.activeElement.id") == "progress-foundation"
+        wait_for("return document.activeElement.id === 'progress-foundation'")
         fill('#progress-foundation', '0')
         fill('#progress-elevation_rdc', '12,5')
         click('.progress-unit-list li:nth-child(2) button')
@@ -1008,10 +1027,105 @@ def run():
         assert js("return document.querySelector('.form-feedback').textContent.includes('1 photo(s) ajoutée(s)')")
         screenshot("photos-phone-local-390.png")
         call("POST", f"/session/{session}/goog/cdp/execute", {"cmd": "Network.setUserAgentOverride", "params": {"userAgent": desktop_agent}})
+        # Quitter proprement ce scénario d'import avant de charger une autre app :
+        # WebDriver upload seul n'accorde pas l'activation requise par beforeunload.
+        click('[aria-label="Supprimer la photo 1"]')
+        wait_for("return document.querySelectorAll('.gallery .photo').length === 0")
+        # Régression UI/UX sur des props serveur contrôlées : les capacités périmées
+        # ne doivent pas exposer les exports Responsable ni le support propriétaire.
+        call("POST", f"/session/{session}/url", {"url": f"http://127.0.0.1:{server.server_port}/nested/qamara/tests/ui-harness.html#accounts"})
+        wait_for("return !!window.qamaraTest && document.querySelector('main').textContent.includes('Compte cible de contrôle')")
+        assert js("return ![...document.querySelectorAll('main button')].some(b=>b.textContent.includes('Agir en tant que'))")
+        click('main .page-actions button')
+        wait_for("return !!document.querySelector('[data-account-editor]')")
+        assert js("return !document.querySelector('[data-account-editor] option[value=SuperAdmin]')")
+        js("window.qamaraTest.setRole('SuperAdmin')")
+        wait_for("return [...document.querySelectorAll('main button')].some(b=>b.textContent.includes('Agir en tant que'))")
+        js("window.qamaraTest.setSupport({id:'ui-support',actorName:'Propriétaire de contrôle',targetName:'Cible de contrôle'})")
+        wait_for("return !!document.querySelector('[aria-label=\"Session de support active\"]')")
+        assert js("return ![...document.querySelectorAll('main button')].some(b=>b.textContent.includes('Agir en tant que'))")
+        js("window.qamaraTest.setSupport(null); window.qamaraTest.setRole('Admin'); location.hash='exports'")
+        wait_for("return !!document.querySelector('.export-card')")
+        for state, locked in [('draft', False), ('validated', False), ('submitted', True), (None, True), ('validated', None)]:
+            js(f"window.qamaraTest.setReportStatus({json.dumps(state)}); window.qamaraTest.setLocked({json.dumps(locked)})")
+            wait_for("return document.querySelector('main button.primary')?.disabled === true")
+        js("window.qamaraTest.setReportStatus('validated'); window.qamaraTest.setLocked(true); window.qamaraTest.setVersion(null)")
+        wait_for("return document.querySelector('main button.primary')?.disabled === true")
+        js("window.qamaraTest.setVersion(1); window.qamaraTest.setExportFormats([])")
+        wait_for("return !document.querySelector('.export-card')")
+        js("window.qamaraTest.setExportFormats(['pdf','xlsx'])")
+        wait_for("return document.querySelector('main button.primary')?.disabled === false")
+        calls_before_export = js("return window.qamaraTest.calls")
+        js("window.qamaraTest.mode='noack'")
+        click('main button.primary')
+        wait_for("return document.querySelector('.form-feedback').textContent.includes('Aucune confirmation')")
+        js("window.qamaraTest.mode='ok'")
+        click('main button.primary')
+        wait_for("return document.querySelector('.form-feedback').textContent.includes('Demande reçue')")
+        assert js("return window.qamaraTest.calls") == calls_before_export + 2
+        js("window.qamaraTest.setReportStatus('draft'); window.qamaraTest.setLocked(false)")
+        wait_for("return document.querySelector('main button.primary')?.disabled === true")
+        for route in ['home', 'plus', 'preview', 'exports']:
+            js(f"window.qamaraTest.setReadOnly(true); location.hash={json.dumps(route)}")
+            wait_for("return document.querySelector('.site-header .badge').textContent === 'Responsable'")
+            wait_for(f"return location.hash === '#{route}' && !document.querySelector('main a[href=\"#exports\"]')")
+            assert js("return !document.querySelector('main button.primary')"), route
+        js("window.qamaraTest.setReadOnly(false); location.hash='report/engins'")
+        wait_for("return !!document.querySelector('main form')")
+        for count in [1, 2]:
+            click('main form fieldset > button')
+            wait_for(f"return document.querySelectorAll('.equipment-card').length === {count}")
+            assert js("return document.querySelector('.equipment-card:last-child').open")
+        fill('.equipment-card:last-child input[type=text]', 'Matériel de contrôle')
+        click('.equipment-card:last-child summary')
+        assert js("return !document.querySelector('.equipment-card:last-child').open")
+        assert js("return document.querySelector('.equipment-card:last-child input[type=text]').value") == 'Matériel de contrôle'
+        click('.equipment-card:last-child summary')
+        assert js("return document.querySelector('.equipment-card:last-child input[type=text]').value") == 'Matériel de contrôle'
+        call("POST", f"/session/{session}/actions", {"actions": [{"type": "key", "id": "disclosure-keyboard", "actions": [
+            {"type": "keyDown", "value": "\ue007"}, {"type": "keyUp", "value": "\ue007"},
+        ]}]})
+        wait_for("return !document.querySelector('.equipment-card:last-child').open")
+        assert js("return document.querySelector('.equipment-card:last-child input[type=text]').value") == 'Matériel de contrôle'
+        # Les sélecteurs restent utilisables même sans observation pour la série.
+        js("location.hash='dashboard'")
+        wait_for("return !!document.querySelector('.chart-controls')")
+        assert js("return document.querySelectorAll('.chart-controls select').length === 2")
+        assert js("return !document.querySelector('.plot') && document.querySelector('main').textContent.includes('Choisissez une autre unité ou phase')")
+        # Le redimensionnement seul ne remonte pas SectionNavigation : l'onglet
+        # actif doit rester visible sans changer de route ni déplacer la page.
+        call("POST", f"/session/{session}/window/rect", {"width": 1440, "height": 1000})
+        js("location.hash='report/avancement'")
+        wait_for("return !!document.querySelector('.section-strip [aria-current=page]')")
+        call("POST", f"/session/{session}/window/rect", {"width": 320, "height": 1000})
+        wait_for("""const n=document.querySelector('.section-strip'), a=n?.querySelector('[aria-current=page]');
+          if(!a) return false; const nr=n.getBoundingClientRect(), ar=a.getBoundingClientRect();
+          return ar.left>=nr.left-1 && ar.right<=nr.right+1""")
+        assert js("return document.querySelector('main').scrollTop") == 0
+        # Même contrôle sur desktop/tablette/mobile, dépenses renseignées comprises.
+        for width in [320, 390, 768, 1440]:
+            call("POST", f"/session/{session}/window/rect", {"width": width, "height": 1000})
+            for route in ['home', 'report/effectifs', 'report/grues', 'report/engins', 'report/beton', 'report/avancement',
+                          'photos', 'dashboard', 'expenses', 'accounts', 'administration', 'exports', 'preview', 'login']:
+                js(f"location.hash={json.dumps(route)}")
+                wait_for(f"return document.querySelector('h1')?.textContent === {json.dumps({'home':'Accueil','report/effectifs':'Effectifs','report/grues':'État des grues','report/engins':'Engins et matériel roulant','report/beton':'Béton et armature','report/avancement':'Avancement','photos':'Photographies','dashboard':'Tableau de bord','expenses':'Dépenses','accounts':'Gestion des comptes','administration':'Administration','exports':'PDF et Excel','preview':'Aperçu du rapport','login':'Connexion'}[route])}")
+                assert js("return document.documentElement.scrollWidth <= innerWidth"), (route, width)
+                assert js("const m=document.querySelector('main'); return m.scrollWidth <= m.clientWidth"), (route, width)
+                assert js("""const n=document.querySelector('.section-strip'), a=n?.querySelector('[aria-current=page]');
+                  if(!a) return true; const nr=n.getBoundingClientRect(), ar=a.getBoundingClientRect();
+                  return ar.left>=nr.left-1 && ar.right<=nr.right+1"""), (route, width)
+                if route == 'expenses':
+                    assert js("return getComputedStyle(document.querySelector('.expense-list')).display !== 'none'") == (width <= 600)
+                    assert js("return document.querySelector('.expense-list dd').textContent") == '0'
+                    click('.expense-list button' if width <= 600 else '.expense-table button')
+                    wait_for("return document.querySelector('#expense-label')?.value === 'Ligne de contrôle'")
+                    assert js("return document.querySelector('#expense-amount').value") == '0'
+                    assert js("return document.querySelector('#expense-currency').value") == ''
+                screenshot(f"upgrade-{route.replace('/', '-')}-{width}.png")
         errors = call("POST", f"/session/{session}/log", {"type": "browser"})
         assert not [item for item in errors if item["level"] == "SEVERE"], errors
         print(f"OK : Avancement B (blocs 9 phases R+3, villas 5, phases personnalisées, recherche, brouillons, version/conflit, acquittement, lecture seule, aperçu sans brouillons), Mon espace, rôles démo, support SuperAdmin, imports interrompus, accueil, effectifs, grues/engins, PDF exact, historique, photos, dashboard, "
-              f"320/390/768/1440px, zoom 200%, console, site plein viewport sans cadre preview, œil intégré au champ et clavier ; 16 routes production sans données, formulaires/confirmation, conflits/refus/expiration/absence d'acquittement, verrou serveur, saisie préservée et connexion sans mot de passe conservé. Captures : {OUTPUT}")
+              f"320/390/768/1440px, zoom 200%, console, site plein viewport sans cadre preview, œil intégré au champ et clavier ; 16 routes production sans données, formulaires/confirmation, conflits/refus/expiration/absence d'acquittement, verrou serveur, saisie préservée et connexion sans mot de passe conservé ; upgrade : 56 états connectés, onglet actif visible, matériel repliable, dépenses responsive avec zéro, sélecteurs sans historique, export validé/verrouillé et restrictions Responsable/support propriétaire. Captures : {OUTPUT}")
     finally:
         if session:
             call("DELETE", f"/session/{session}")

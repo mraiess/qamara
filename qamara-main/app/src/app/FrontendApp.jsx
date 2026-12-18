@@ -43,6 +43,7 @@ export default function FrontendApp({ user = null, data = {}, capabilities = {},
   let section;
   try { section = rawSection ? decodeURIComponent(rawSection) : undefined; } catch { section = undefined; }
   const report = data.report;
+  const canExport = ['Admin', 'SuperAdmin'].includes(user?.role) && Boolean(capabilities.exportFormats?.length);
   const canEdit = capabilities.canEditReport === true && report?.locked === false;
   const sourceKey = `${user?.id || 'anonymous'}-${support?.id || ''}`;
   const draftKey = `${sourceKey}-${report?.id || ''}-${section || 'effectifs'}`;
@@ -56,7 +57,7 @@ export default function FrontendApp({ user = null, data = {}, capabilities = {},
   let content;
   switch (page) {
     case 'login': content = <LoginPage onLogin={actions.login} />; break;
-    case 'plus': content = <ProfilePage user={user} onLogout={actions.logout} support={support} onEndSupport={actions.endSupport} />; break;
+    case 'plus': content = <ProfilePage user={user} canExport={canExport} onLogout={actions.logout} support={support} onEndSupport={actions.endSupport} />; break;
     case 'validation': content = <ValidationPage reports={data.reviewReports} selectedId={section} canValidate={capabilities.canValidate === true} onDecision={actions.reviewReport} />; break;
     case 'expenses': content = <ExpensesPage expenses={data.expenses} canEdit={capabilities.canEditExpenses === true} onSave={actions.saveExpense}
       initialDraft={drafts[`${sourceKey}-expenses`]?.expense} onDraftChange={(draft) => setDrafts((previous) => {
@@ -65,7 +66,7 @@ export default function FrontendApp({ user = null, data = {}, capabilities = {},
         else delete next[`${sourceKey}-expenses`];
         return next;
       })} />; break;
-    case 'accounts': content = <AccountsPage accounts={data.accounts} allowedRoles={capabilities.assignableRoles} canManage={capabilities.canManageAccounts === true} onSave={actions.saveAccount} onStartSupport={actions.startSupport} />; break;
+    case 'accounts': content = <AccountsPage accounts={data.accounts} allowedRoles={capabilities.assignableRoles?.filter((role) => role !== 'SuperAdmin')} canManage={capabilities.canManageAccounts === true} onSave={actions.saveAccount} onStartSupport={user?.role === 'SuperAdmin' && !support ? actions.startSupport : undefined} />; break;
     case 'administration': content = <AdministrationPage status={connected && !capabilities.canAdminister ? 'forbidden' : 'ready'} project={data.project} audit={data.audit} />; break;
     case 'report':
       content = section === 'beton' ? <ConcretePage key={`${sourceKey}-${report?.id || ''}`} value={report?.concrete?.situation} canEdit={canEdit} onSave={actions.saveConcrete} />
@@ -82,12 +83,12 @@ export default function FrontendApp({ user = null, data = {}, capabilities = {},
             })} />;
       break;
     case 'photos': content = <ServerPhotosPage photos={report?.photos} canEdit={canEdit} onUpload={actions.uploadPhotos} onRemove={actions.removePhoto} onUpdate={actions.updatePhoto} />; break;
-    case 'exports': content = <ServerExportsPage report={report} onExport={actions.requestExport} formats={capabilities.exportFormats} />; break;
-    case 'preview': content = <ServerPreviewPage report={report} units={data.units} stages={data.stages} />; break;
+    case 'exports': content = <ServerExportsPage canExport={canExport} report={report} onExport={actions.requestExport} formats={capabilities.exportFormats} />; break;
+    case 'preview': content = <ServerPreviewPage canExport={canExport} report={report} units={data.units} stages={data.stages} />; break;
     case 'history': content = <HistoryPage reports={data.historyReports} selectedId={section} illustrative={false} />; break;
     case 'dashboard': content = <DashboardPage selection={selection} onSelect={(next) => setSelection({ ...next, stage: next.unit !== selection.unit ? 0 : next.stage })}
       units={data.units?.map(({ label }) => label)} stages={resolveProgressStages(data.units?.[selection.unit], data.stages).stages.map(({ label }) => label)} rows={data.history?.[selection.unit]?.[selection.stage]} />; break;
-    case 'home': content = report ? <HomePage data={{ report, recentReports: data.historyReports || [] }} canEdit={canEdit} illustrative={false} />
+    case 'home': content = report ? <HomePage data={{ report, recentReports: data.historyReports || [] }} canExport={canExport} canEdit={canEdit} illustrative={false} />
       : <><section className="card"><h2>Journal de chantier</h2><p>Aucun rapport disponible.</p><p>Le rapport du chantier sera affiché dès que les données autorisées seront fournies.</p><a className="btn primary" href="#report">Ouvrir les sections du rapport</a></section><SectionNavigation /><ProfilePage user={user} /></>; break;
     default: content = <section className="card"><h2>Page introuvable</h2><a className="btn outline" href="#home">Retour à l’accueil</a></section>;
   }

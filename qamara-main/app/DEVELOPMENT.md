@@ -30,6 +30,23 @@ Prochain raccordement : confirmer O02 (Inertia ou SPA/API) avec Dev B, puis alim
 les écrans avec l'identité authentifiée, les rapports autorisés et les opérations
 serveur. Ne pas inventer des endpoints ni remplacer une erreur serveur par des mocks.
 
+### Upgrade UI/UX du 18/12/2026
+
+Le patch fourni est appliqué sans dépendance ajoutée ni changement de modèle PO.
+Les cartes matériel utilisent `EquipmentCard` (`details/summary` natif) et gardent
+leurs champs montés quand elles sont repliées. La navigation de sections suit
+l'onglet actif, y compris au redimensionnement, sans scroll vertical automatique.
+Dépenses conserve son tableau desktop et présente une liste sur mobile ; le
+tableau de bord garde ses sélecteurs quand une série n'a pas d'observation.
+Connexion, logo original, données/calculs et profils Avancement R+3 restent préservés.
+
+Les garde-fous export/support sont décrits dans `FRONTEND_HANDOFF.md` ; ils ne
+constituent pas une autorisation serveur. La suite `test:browser` couvre maintenant
+56 états connectés supplémentaires à quatre largeurs, les disclosures au clavier,
+le redimensionnement sans changement de route, les dépenses à zéro/devise absente
+et les restrictions de rôle/validation. Résultats et limites :
+[UI_UX_UPGRADE_REPORT.md](UI_UX_UPGRADE_REPORT.md).
+
 ## Démarrer
 
 Depuis `qamara-main/app/`, avec Node `^22.12.0 || >=24.0.0` :

@@ -103,6 +103,6 @@ Persist source data on Laravel; recompute authoritative totals there.
 
 Transactions and row locks must cover report validation against concurrent edits.
 Use a revision/version token to prevent lost updates. Queue after commit.
-Bound heavy photo/export work with time/memory limits and retries.
+Bound heavy photo/export work with time/memory limits and retries. D25–D30 require versioned private template inputs, immutable validated data, transient private generated files and durable action audit (no permanent document blobs); separate manual photo-association reuse from source asset storage.
 Repeated jobs must be idempotent; clear temporary artifacts safely.
 See [contracts](07-contracts.md) and [media/export](09-media-and-export.md).

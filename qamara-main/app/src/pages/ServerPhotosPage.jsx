@@ -25,8 +25,8 @@ export default function ServerPhotosPage({ photos = [], canEdit = false, onUploa
     <p className="notice">Les médias autorisés, leurs légendes, leur ordre et leur état de traitement doivent être fournis par Laravel.
       La sélection d’un fichier ne signifie pas que son envoi est terminé.</p>
     {canEdit && <section className="card"><div className="photo-import-actions">
-      <label className="field"><span>Importer des photos</span><input type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple disabled={!onUpload || action.busy} onChange={upload} /></label>
-      {phoneCamera && <label className="field"><span>Prendre une photo</span><input id="server-photo-camera" type="file" accept="image/*" capture="environment" disabled={!onUpload || action.busy} onChange={upload} /></label>}
+      <label className="field"><span>Importer des photos</span><input className="photo-file-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple disabled={!onUpload || action.busy} onChange={upload} /></label>
+      {phoneCamera && <label className="field"><span>Prendre une photo</span><input className="photo-file-input" id="server-photo-camera" type="file" accept="image/*" capture="environment" disabled={!onUpload || action.busy} onChange={upload} /></label>}
     </div></section>}
     {!photos.length ? <section className="card empty"><h3>Aucune photo disponible</h3><p>Aucun média autorisé n’a été fourni pour ce rapport.</p></section>
       : <div className="gallery">{photos.map((photo, index) => <section className="card photo" key={photo.id}>

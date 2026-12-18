@@ -10,7 +10,7 @@ The user explicitly chose React with JavaScript (JSX), not TypeScript, and Larav
 Current interface language: French. Arabic/RTL remains open.
 Use “QAMARA BEACHE” provisionally; confirm spelling before final branding.
 The SBTH logo has been supplied and is used unchanged in the React frontend.
-The original Excel workbook remains missing.
+The Product Owner Excel workbook was supplied on 2026-12-18: `JOURNAL DU CHANTIER QAMARA.xlsx` (private original, preserved unchanged; see [media/export](09-media-and-export.md)).
 
 Dev A status reviewed 2026-12-15: React/JSX pages exist in `qamara-main/app/`,
 with a normal no-fixture entry and a separate fixture workshop. Laravel transport,
@@ -30,7 +30,7 @@ See `qamara-main/TODO_DEV_A.md` for current acceptance work.
 | Béton et armature | Honest placeholder until actual fields and rules are supplied |
 | Photos | Desktop import; phone-browser import + native capture request; gallery, viewer, captions/order. Real upload processing and additional metadata await backend/product integration |
 | Historique | Date browsing, filters, report status and access to authorized reports |
-| Export | Full PDF and Excel are required for the current release (latest user confirmation); CSV and editable Word are deferred |
+| Export | D25–D29: Admin/SuperAdmin only, current validated revision, one daily report, PDF/XLSX in exact Product Owner templates, direct or personalized copy, optional preview, automatic template photos, action history only; Responsable consults without file download |
 | Comptes | Create/manage permitted accounts, reset password, disable, protected self/last-SuperAdmin cases |
 | Administration | Super-admin functions: structure, audit, backups and advanced settings |
 
@@ -38,7 +38,7 @@ SuperAdmin is the most powerful website role (latest user requirement, supersedi
 the two-actor V1.1/backlog scope). The newly requested impersonation feature lets
 SuperAdmin select a user without knowing their login/password and act with that
 user's permissions, including allowed edits. Responsable impersonation stays
-read-only. Detailed safeguards remain open; see [security](08-security.md).
+read-only. The owner-only SuperAdmin role is not advertised to ordinary users (D31). Detailed support safeguards remain open; see [security](08-security.md).
 
 **Croquis / Croquis de repérage was explicitly removed.** It must not reappear
 because the original brief includes it.
@@ -65,7 +65,7 @@ Grues and Engins remain separate, independently extensible collections.
 
 Reports have draft and validated/locked states. Successful saves must be acknowledged
 by the backend. Validation requires explicit confirmation and server enforcement.
-Exact validation prerequisites and who may reopen a report are open.
+Admin/SuperAdmin can reopen a validated report for a traced correction on any date; the original date is unchanged and a new validation is mandatory before export (D28). Exact validation authority/prerequisites and draft visibility remain open.
 
 V1.1 RG01 / US07 specify one current report per site-local date for the chantier.
 Proposed implementation: enforce a unique site/date constraint. Users collaborate
@@ -73,8 +73,8 @@ on that report rather than creating per-user duplicates; timezone/multi-site sco
 still require confirmation.
 
 RG07 / US54 require an authorized, traced correction and a new version/PDF for
-the same date. Proposed storage: an immutable revision for each published export.
-Keeping every previous version available indefinitely (US48) remains open.
+the same date. Store immutable validated revision data (not a permanent PDF/XLSX per export).
+Long-term retention of old revision data remains open. Generated document files are temporary, with export action history retained (D29). Explicit reuse of earlier photos is authorized for Admin/SuperAdmin, without changing the source report (D30).
 
 ## Prototype status
 

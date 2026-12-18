@@ -34,10 +34,10 @@ Use the smallest model that supports approved product rules.
 | construction stages | stable code, display label, sort order |
 | progress entries | report_id, unit_id, stage_id, percentage; unique triple |
 | photo assets | project_id, private path, media type, size, dimensions, checksum, processing state |
-| report photos | report_id, asset_id, unit_id optional, caption, included, sort order |
+| report photos | report_id, asset_id, unit_id optional, caption, included, sort order; preserve capture/source date and explicit reuse provenance |
 | report revisions | report_id, revision, immutable canonical snapshot, schema_version |
-| export jobs | requested_by, report revision/scope, format, options, state, private artifact path, expiry |
-| audit events | actor, action, subject, approved metadata, timestamp, request correlation ID |
+| export jobs (temporary) | requested_by, exactly one current validated report revision, template version, format, direct/custom mode, temporary state/path/expiry; delete outputs after delivery/expiry, no permanent blob |
+| audit events | actor, effective user when applicable, action, subject/report date/revision, export format/mode/template version, result, timestamp, request correlation ID; no generated file blobs |
 
 RG01 requires one current report per chantier/date. Proposed storage: unique
 `(project_id, report_date)`; timezone and multi-project scope remain O12/O14.
@@ -69,7 +69,9 @@ Soft-deactivate catalog records that old reports reference.
 Copy-forward is a business operation, not duplication of all rows indiscriminately.
 Proposed: copy approved staffing/equipment/progress fields with explicit user review;
 do not copy photo associations, validation signatures, audit actors or save statuses.
-Progress carry-forward requires O06 to be answered.
+Progress carry-forward requires O06 to be answered. D30 permits a separate explicit old-photo selection: create a new report association with original asset/date provenance; source association is unchanged. Asset cleanup must protect existing report/revision references.
+
+D28: a correction is a new editable working version of the same report/date, not a duplicate report or mutation of a frozen revision. Block export during correction; revalidation creates a new immutable revision. Old revision metadata is available for audit; long-term retention remains open.
 
 ## Time-series dashboard
 

@@ -22,7 +22,7 @@ export default function AccountsPage({ accounts = [], status = 'ready', allowedR
         <span className="label"><strong>{account.name}</strong><span>{account.identifier || 'Identifiant non fourni'} · {account.role || 'Rôle non fourni'}</span></span>
         <div className="page-actions">
           <Button disabled={!canManage || !account.canEdit || action.busy} onClick={() => setDraft({ ...account })}>Modifier</Button>
-          <Button disabled={!onStartSupport || !account.canImpersonate || action.busy} onClick={() => { setTarget(account); setReason(''); }}>Agir en tant que</Button>
+          {onStartSupport && account.canImpersonate && <Button disabled={action.busy} onClick={() => { setTarget(account); setReason(''); }}>Agir en tant que</Button>}
         </div>
       </div>) : <div className="empty"><h3>Aucun compte disponible</h3><p>{accounts.length ? 'Aucun résultat pour cette recherche.' : 'Les comptes autorisés ne sont pas encore fournis.'}</p></div>}
     </section>
@@ -41,7 +41,7 @@ export default function AccountsPage({ accounts = [], status = 'ready', allowedR
       <div className="page-actions"><Button type="submit" variant="primary" disabled={!onSave || action.busy || !canManage}>Enregistrer le compte</Button>
         <Button disabled={action.busy} onClick={() => { if (window.confirm('Fermer le formulaire sans conserver la saisie ?')) setDraft(null); }}>Annuler</Button></div>
     </form>}
-    {target && <form className="card" onSubmit={async (event) => {
+    {target && onStartSupport && <form className="card" onSubmit={async (event) => {
       event.preventDefault();
       if (!target.canImpersonate || !onStartSupport) return;
       await action.run(onStartSupport, { targetId: target.id, reason }, 'Session de support confirmée par le serveur.');

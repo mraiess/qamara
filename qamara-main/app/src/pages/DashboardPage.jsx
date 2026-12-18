@@ -18,7 +18,7 @@ export default function DashboardPage({ selection, onSelect, units = [], stages 
     onSelect({ ...selection, [key]: Number(value) });
   }
 
-  if (!units.length || !stages.length || !rows.length) return <section className="card">
+  if (!units.length || !stages.length) return <section className="card">
     <h2>Évolution du chantier</h2><p className="empty">Aucun historique d’avancement disponible.</p>
     <p className="notice">Unités, phases et observations datées à fournir. Une absence de relevé n’est jamais remplacée par zéro ni par une courbe fictive.</p>
     <a className="btn outline" href="#report/avancement">Ouvrir l’avancement</a>
@@ -42,11 +42,11 @@ export default function DashboardPage({ selection, onSelect, units = [], stages 
               {stages.map((name, index) => <option key={name} value={index}>{name}</option>)}
             </select>
           </label>
-          <p className="small">Du {formatReportDate(rows[0].date)}<br />au {formatReportDate(rows.at(-1).date)}</p>
+          {rows.length > 0 && <p className="small">Du {formatReportDate(rows[0].date)}<br />au {formatReportDate(rows.at(-1).date)}</p>}
           <a className="btn outline" href="#report/avancement">Ouvrir les détails du bâtiment</a>
           <p className="small">Ouvrir la liste des bâtiments et le détail de leurs phases.</p>
         </section>
-        <section className="card chart-card">
+        {!rows.length ? <section className="card empty"><h2>Aucun historique d’avancement disponible.</h2><p>Choisissez une autre unité ou phase. Aucune valeur manquante n’est remplacée par zéro.</p></section> : <section className="card chart-card">
           <div className="chart-heading"><h2 className="plot-title">{unit}</h2><span className="small">{stage} · Évolution en %</span></div>
           <div className="chart-current">{rows.at(-1).value == null ? 'Non renseigné' : `${rows.at(-1).value} %`}</div>
           <span className="small">{illustrative ? 'Dernière valeur de démonstration' : 'Dernière observation fournie'}</span>
@@ -90,7 +90,7 @@ export default function DashboardPage({ selection, onSelect, units = [], stages 
               <tbody>{rows.map((row) => <tr key={row.date}><td>{formatReportDate(row.date)}</td><td>{row.value === null ? 'Non renseigné' : `${row.value} %`}</td></tr>)}</tbody>
             </table>
           </details>
-        </section>
+        </section>}
       </div>
     </section>
   );

@@ -6,6 +6,8 @@ ne signifient pas acceptation humaine complète ni intégration Laravel terminé
 Référence obligatoire: `previews/desktop/index.html` + `styles/tokens.css` + `docs/02-decisions.md`.
 
 ## En cours
+- [x] Upgrade UI/UX du 18/12/2026 appliqué après contrôle des conflits : shell compact, matériel repliable, dépenses mobiles, navigation active visible et garde-fous export/support. Aucun modèle PO ni nouvelle dépendance. Rapport : `app/UI_UX_UPGRADE_REPORT.md`.
+- [x] Vérifier cet upgrade avec la suite Chromium complète et 56 états supplémentaires sur 320/390/768/1440px ; corriger l'onglet actif lors d'un redimensionnement sans changer de route. Acceptation humaine et sécurité Laravel restent ouvertes.
 - [x] Corriger l'objectif : application de production React + Laravel, pas un livrable de démonstration (D14).
 - [x] Séparer les builds : production sans fixtures/simulations/PDF privé ; atelier explicite dans `dist-fixtures/`.
 - [x] Rendre les pages consultables dans l'entrée normale/production même sans données, sans écran bloquant d'intégration.
@@ -80,11 +82,11 @@ Référence obligatoire: `previews/desktop/index.html` + `styles/tokens.css` + `
 
 ## Bloqué / à valider avant implémentation
 - [x] **Avancement B / phases blocs** : direction et liste actuelle confirmées (D16–D18). Les futures modifications seront enregistrées sans traiter cette liste comme immuable.
-- [ ] **Validation / réouverture** : matrice de permissions et cycle final non approuvés (O04).
+- [ ] **Validation / réouverture** : D26/D28 confirmés (Admin/SuperAdmin, correction sans limite de date, nouvelle validation avant export). Critères et autorité de validation / visibilité des brouillons restent O04.
 - [x] **Effectifs** : équipes, catégories libres et totaux confirmés (D21, O07 résolu).
 - [ ] **Engins / Béton** : champs/états et sémantique finale O08/O09 encore ouverts.
 - [ ] **Dépenses** : confirmer les champs/règles comptables proposés avant intégration ; la page est construite et indique ce manque.
-- [ ] **Laravel / exports** : transport Inertia ou API, payloads, règles d'accès et modèle Excel à stabiliser avec Dev B.
+- [ ] **Laravel / exports** : D25–D32 confirmés, modèles PO intacts, direct/personnalisé, aperçu facultatif, éligibilité/permissions, fichiers temporaires. R+3 définitif pour les blocs (D17), sans retour à R+1 ni omission de phases. Raccordement, compatibilité O10/O18 et mapping Excel restent à faire.
 - [ ] **Support SuperAdmin réel** : consentement/notification, durée, réauthentification, cibles protégées et audit à approuver (O17). La simulation locale ne tranche pas ces règles.
 
 ## Fait

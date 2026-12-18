@@ -199,7 +199,7 @@ export default function App() {
                   readOnly={!capabilities.canEdit}
                   hasDrafts={capabilities.canEdit && (dirty || equipmentEditor.dirty || Object.values(equipmentEditor.pending).some(Boolean))} />
               )
-              : page === 'exports' ? <ExportsPage />
+              : page === 'exports' ? (capabilities.canEdit ? <ExportsPage /> : <section className="card empty"><h2>Exportation indisponible</h2><a className="btn outline" href="#preview">Consulter le rapport</a></section>)
                 : page === 'dashboard' ? <DashboardPage selection={chartSelection} onSelect={(next) => setChartSelection({ ...next, stage: next.unit !== chartSelection.unit ? 0 : next.stage })}
                   units={units} stages={resolveProgressStages(demoProgressUnits[chartSelection.unit]).stages.map(({ label }) => label)} rows={demoHistory(chartSelection.unit, chartSelection.stage)} illustrative />
               : page === 'photos' ? (

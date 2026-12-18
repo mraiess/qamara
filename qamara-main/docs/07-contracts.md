@@ -24,12 +24,13 @@ transport proposal, not the implemented React payload or an adopted route.
 | Save staffing | PATCH `/reports/{report}/staffing` | Validate full grouping; transaction |
 | Save equipment | PATCH `/reports/{report}/equipment/{equipment}` | Validate allowed fields/status |
 | Validate | POST `/reports/{report}/validate` | Authorized actor, exact version, prerequisites |
-| Correct generated report | POST `/reports/{report}/corrections` | Authorized writer, expected source revision, traced same-date correction; RG07/US54 |
+| Correct validated report | POST `/reports/{report}/corrections` | Admin/SuperAdmin, expected source revision, traced same-date correction without date limit, revalidation required; D28 |
 | Copy source data | POST `/reports/{report}/copy-from` | Explicit source, selected fields, conflict protection |
 | Upload photo | POST `/reports/{report}/photos` | Scoped draft, idempotency key, upload validation |
 | Edit report photo | PATCH `/reports/{report}/photos/{photo}` | Caption, included, order; exact ownership |
-| Request export | POST `/exports` | Authorized scope, immutable revision, selected options |
-| Export status/download | GET `/exports/{export}` / `/exports/{export}/download` | Recheck access; expiry |
+| Reuse existing photo | POST `/reports/{report}/photos/reuse` | Admin/SuperAdmin, authorized source asset, editable target, explicit selection and provenance; D30 |
+| Request export | POST `/exports` | Admin/SuperAdmin only, exactly one current validated revision, format/mode, idempotency; fixed template |
+| Export status/download | GET `/exports/{export}` / `/exports/{export}/download` | Recheck role, revision validity and scope; transient delivery/expiry; no permanent file history |
 | Progress history | GET `/projects/{project}/progress-history` | Authorized unit/phase, bounded date range, approved report/revision policy (O19); null/gaps retained |
 | Start support session | POST `/impersonations` | Authenticated SuperAdmin, approved target and safeguards; server supplies actor attribution |
 | End support session | DELETE `/impersonations/current` | End the support context safely; restore original identity only if still authorized |
@@ -64,8 +65,19 @@ Suggested history point fields: `report_date`, nullable `percentage`, `report_id
 and `revision`. Unknown/missing dates must not be synthesized as zero observations.
 Agree whether and how missing dates are enumerated (O19) before finalizing the payload.
 
-PDF and Excel are the accepted export formats for V1; reject/defer CSV and Word
-until explicitly approved. Jobs use a coherent saved revision, not current screen state.
+PDF and Excel are the accepted export formats for V1; reject/defer CSV and Word.
+D25–D29 govern export. Example request fields (transport proposal):
+`report_id`, `expected_version`, `format: pdf|xlsx`, `mode: direct|custom`,
+`operation_id`, and optional allowed content overrides for a custom copy.
+The server derives actor, scope, current validated revision and template version;
+never accept client role/validation flags or arbitrary template paths. Preview
+is optional and uses the same validated source/mode. Direct mode ignores/rejects
+overrides; custom mode preserves template structure and never saves changes to
+the report. Label custom copies in UI and filename, not with an invented template
+section. Exact customizable fields remain to map. Return a transient reference
+and status; check current validated revision again before delivery and revoke
+pending old outputs after reopened/revalidated reports. Keep action logs only,
+not the generated binary. Responsable is denied all export endpoints.
 
 An impersonation start request identifies the target account by internal ID, never
 by password. The server derives the real actor from the authenticated session.

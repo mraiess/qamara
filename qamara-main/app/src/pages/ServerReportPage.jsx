@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import EquipmentCard from '../components/EquipmentCard.jsx';
 import Button from '../components/Button.jsx';
 import StaffingEditor from '../components/StaffingEditor.jsx';
 import StaffingReport from '../components/StaffingReport.jsx';
@@ -13,6 +14,7 @@ import { createEquipmentItem } from '../features/equipment/equipment.js';
 export default function ServerReportPage({ report, section = 'effectifs', canEdit = false, onSave, equipmentStatuses = [], initialDraft, onDraftChange }) {
   const [staff, setStaff] = useState(() => initialDraft?.staff || createStaffDraft(report?.staff || []));
   const [items, setItems] = useState(() => initialDraft?.items || structuredClone(report?.equipmentGroups?.[section] || []));
+  const initialCount = useRef(items.length);
   const [errors, setErrors] = useState({});
   const form = useRef(null);
   const action = useServerAction();
@@ -62,7 +64,7 @@ export default function ServerReportPage({ report, section = 'effectifs', canEdi
         }}>
           <fieldset disabled={action.busy || ['report_locked', 'forbidden', 'expired'].includes(action.code)} className="plain-fieldset"><legend className="sr-only">{heading}</legend>
             {staffing ? <StaffingEditor draft={staff} errors={errors} disabled={disabled} onChange={updateStaff} />
-              : <div className="two equipment-grid">{items.map((item, index) => <section className="card" key={item.id}><h3>{item.designation || `Matériel ${index + 1}`}</h3>
+              : <div className="two equipment-grid">{items.map((item, index) => <EquipmentCard key={item.id} label={item.designation || `Matériel ${index + 1}`} status={item.status} initialOpen={index === 0 || index >= initialCount.current}>
               {item.photo?.url && <img className="equipment-server-photo" src={item.photo.url} alt={`Photo : ${item.designation || 'matériel'}`} />}
               {['designation', 'entryDate', 'operator'].map((key, fieldIndex) => <label className="field" key={key}><span>{['Désignation', 'Date d’entrée', 'Opérateur'][fieldIndex]}</span>
                 <input type={key === 'entryDate' ? 'date' : 'text'} value={item[key] || ''} onChange={(event) => updateItems(items.map((row) => row.id === item.id ? { ...row, [key]: event.target.value } : row))} />
@@ -71,7 +73,7 @@ export default function ServerReportPage({ report, section = 'effectifs', canEdi
                 <option value="">Non renseigné</option>{item.status && !equipmentStatuses.includes(item.status) && <option value={item.status}>{item.status}</option>}
                 {equipmentStatuses.map((value) => <option value={value} key={value}>{value}</option>)}
               </select></label>
-            </section>)}</div>}
+            </EquipmentCard>)}</div>}
             {!staffing && <Button disabled={disabled} onClick={() => updateItems([...items, createEquipmentItem()])}>{section === 'grues' ? 'Ajouter une grue' : 'Ajouter un engin'}</Button>}
             <div className="page-actions"><Button variant="primary" type="submit" disabled={!onSave}>{action.busy ? 'Enregistrement…' : 'Enregistrer la section'}</Button>
               <Button onClick={() => {

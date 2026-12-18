@@ -41,12 +41,19 @@ export default function ExpensesPage({ expenses = [], status = 'ready', canEdit 
     <div className="page-actions"><Button onClick={() => edit({ ...emptyExpense })} disabled={action.busy}>Préparer une dépense</Button></div>
     <p role="status" className="small">{rows.length} dépense(s) affichée(s)</p>
     <section className="card">
-      {rows.length ? <div className="report-table-scroll" tabIndex={0} role="region" aria-label="Registre des dépenses"><table className="data-table">
+      {rows.length ? <><div className="report-table-scroll expense-table-desktop" tabIndex={0} role="region" aria-label="Registre des dépenses"><table className="data-table expense-table">
         <caption>Dépenses fournies par le serveur · Montants affichés sans recalcul</caption>
         <thead><tr><th scope="col">Date</th><th scope="col">Libellé</th><th scope="col">Montant</th><th scope="col">Devise</th><th scope="col">Détail</th></tr></thead>
         <tbody>{rows.map((expense) => <tr key={expense.id}><td>{expense.date}</td><td>{expense.label}</td><td>{expense.amount ?? 'Non fourni'}</td><td>{expense.currency || 'Non fournie'}</td>
           <td><Button onClick={() => edit({ ...emptyExpense, ...expense })} disabled={action.busy}>Ouvrir</Button></td></tr>)}</tbody>
-      </table></div> : <div className="empty"><h3>Aucune dépense disponible</h3><p>{expenses.length ? 'Aucun résultat pour ces filtres.' : 'Aucune donnée financière n’a été fournie.'}</p></div>}
+      </table></div>
+        <ul className="expense-list" aria-label="Registre des dépenses">
+          {rows.map((expense) => <li key={expense.id}>
+            <strong>{expense.label || 'Libellé non fourni'}</strong><span className="small">{expense.date || 'Date non fournie'}</span>
+            <dl><dt>Montant</dt><dd>{expense.amount ?? 'Non fourni'}</dd><dt>Devise</dt><dd>{expense.currency || 'Non fournie'}</dd></dl>
+            <Button onClick={() => edit({ ...emptyExpense, ...expense })} disabled={action.busy}>Ouvrir</Button>
+          </li>)}
+        </ul></> : <div className="empty"><h3>Aucune dépense disponible</h3><p>{expenses.length ? 'Aucun résultat pour ces filtres.' : 'Aucune donnée financière n’a été fournie.'}</p></div>}
     </section>
     {draft && <form className="card" ref={form} noValidate data-expense-editor onSubmit={async (event) => {
       event.preventDefault();

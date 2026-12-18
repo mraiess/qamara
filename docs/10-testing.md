@@ -40,18 +40,18 @@ implemented frontend suite or introduce a parallel runner without a need.
 | Area | Required checks |
 |---|---|
 | Access | Each role, disabled user, direct URL/write attempt, cross-project IDs |
-| Report | Duplicate date creation; validation prerequisite failure; successful lock; rejected later write |
+| Report | Duplicate date creation; validation prerequisite failure; successful lock; rejected direct write; Admin/SuperAdmin traced correction of old date, same report/date; export denied until revalidation |
 | Concurrency | Two writers with same version; validation racing save/upload; stale response after newer input |
 | Staffing | Zero, negative, decimal, huge value, invalid text; totals derived correctly |
 | Progress | 0, 100, out-of-range, empty/unknown, malformed value; correct unit/stage mapping |
 | Progress history | Applicable phases per unit (current baseline: nine blocs / five villas); sorted dated values; unknown/gaps vs zero; corrected-version selection; draft visibility; no synthetic production data; point/table parity |
 | Copy-forward | Selected source fields only; no validation/photos copied; partial failure rolls back |
-| Photos | Unsupported MIME, spoofed extension, huge dimensions, HEIC, orientation, retry deduplication |
+| Photos | Unsupported MIME, spoofed extension, huge dimensions, HEIC, orientation, retry deduplication; explicit old-photo reuse without duplicate bytes or alteration of source association; deny unauthorized reuse |
 | Upload lifecycle | Offline/reconnect, reload policy, late completion after validation, expired session |
 | Accounts | Own role/deletion, last-active-SuperAdmin race/bootstrap safeguard, escalation, disabled-session behavior |
 | Impersonation | Only SuperAdmin may start; eligible targets; effective-user permissions; actor/effective-user audit; expiry/return; no nesting; blocked security changes; revocation; approved edit scope |
-| Export | Authorized revision, permission revoked before download, failed/retried job, expired link |
-| PDF/Excel | Matching values/order/totals, correct page dimensions, no clipping, safe formulas |
+| Export | Admin/SuperAdmin only, Responsable denied direct request/preview/status/download, one current validated revision, optional preview, direct/custom separation, no writeback, reopen blocks generation/delivery, revalidate restores eligibility, failed/retried job, revoked permissions, expiry and temporary file cleanup with audit retained |
+| PDF/Excel | Exact source template structure, sheets/order/columns/merges/formulas/images/print formatting; matching values/totals, no clipping, safe formulas; reject unresolved phase/slot mapping rather than omit or redesign (O18); D32 exact PDF order and final chantier photographic pages, correct contents/page numbers, equipment images in designated tables, 1–2 site photos/page without distortion |
 
 ## UI checks
 

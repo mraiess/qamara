@@ -62,8 +62,8 @@ export default function AppShell({ route, title, children, identity = {}, capabi
         <nav className="nav" aria-label="Navigation principale">
           {navigation.map(([id, label]) => (
             <a key={id} href={`#${id}`} className={activePage === id ? 'active' : undefined}
-              aria-current={activePage === id ? 'page' : undefined}>
-              <Icon name={id === 'dashboard' ? 'progress' : id} /><span>{label}</span>
+              aria-current={activePage === id ? 'page' : undefined} aria-label={label}>
+              <Icon name={id === 'dashboard' ? 'progress' : id} /><span className={id === 'dashboard' ? 'nav-long-label' : undefined}>{label}</span>{id === 'dashboard' && <span className="nav-short-label" aria-hidden="true">Suivi</span>}
             </a>
           ))}
           <p className="nav-caption">QAMARA BEACHE<br />Journal de chantier{development && <><br /><br />Frontend en développement</>}</p>

@@ -45,7 +45,7 @@ symlinks to the `design/` locations.
 The following paths record provenance. The QAMARA DOCX/Markdown files are copied into
 `docs/sources/`, native legacy designs into `design/figcraft/legacy/`, and the PDF
 into `design/exports/`. Downloads paths are no longer required to open these copies.
-The original Excel workbook was not found at the top level of Downloads; it is not bundled.
+The official Excel workbook was supplied 2026-12-18. Original preserved privately, ignored by Git; see D25 and [media/export](09-media-and-export.md) for structural inventory and O18 mapping blocker.
 
 | Artifact | Local path | Status |
 |---|---|---|

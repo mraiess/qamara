@@ -16,11 +16,10 @@ See `qamara-main/TODO_DEV_A.md`; backend roadmap decisions are unchanged.
 
 - Avancement B is selected (D16); use configurable phase profiles from D18.
 - Adopt architecture and compatible runtime/database versions.
-- Confirm validation/reopen/export/draft visibility and report date/timezone rules.
+- D25–D31 confirm export eligibility/roles, correction/revalidation and photo reuse. Confirm validation authority/prerequisites, draft visibility, report date/timezone rules.
 - Effectifs grouping is confirmed (D21); equipment fields/states remain open. Keep global progress absent unless an
   approved calculation is supplied; it is not needed for per-phase history charts.
-- Logo and fixed PDF reference are supplied; obtain the workbook and agree dynamic
-  PDF and Excel structure (both formats required).
+- PDF and Excel source templates are supplied/identified and must be preserved (D25). Resolve missing R+2/R+3, Béton and daily-photo mapping, variable rows and fidelity/limits (O10/O18).
 - Agree the chart's source-revision/draft policy and impersonation safeguards.
 
 Exit: decision register updated with answers or explicit feature deferrals.
@@ -53,8 +52,7 @@ Exit: no duplicate photo on retry; private access and late-upload locking tested
 
 ## Phase 4 — history and exports
 
-History/filtering; freeze report revisions; print-specific PDF and real workbook export.
-Use a queue for expensive rendering and reauthorize downloads.
+History/filtering; same-date correction and revalidation; freeze report revisions; exact Product Owner PDF and real workbook export with direct/custom mode and optional preview. Use a queue if expensive, transient private files and action logs only; reauthorize downloads.
 
 Exit: PDF/Excel match approved revision, unit order and totals; no clipping.
 
@@ -74,7 +72,7 @@ Implement Béton only when defined; keep Croquis removed.
   TypeScript application source is not part of the chosen stack.
 - Pilot with one complete report and a few real photos before building every setting.
 - Avoid “full offline” in the first release unless it is a genuine requirement.
-- Keep exports separate from interactive UI; optimize each for its actual reader.
+- Keep exports separate from interactive UI; preserve both existing Product Owner layouts.
 - Freeze accepted fixtures before relying on screenshot-regression tests.
 - Keep production secrets and data out of the documentation repository.
 

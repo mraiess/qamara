@@ -45,7 +45,7 @@ Pour développer avec le même point d'entrée sans reconstruire :
 | `#validation`, `#validation/{id}` | Liste, filtres, examen, confirmation et commentaire | Rapports complets, version, critères et autorité O04 |
 | `#expenses` | Liste, filtres, ajout/édition préparatoire | Schéma comptable, devise, règles, catégories et justificatifs |
 | `#preview` | Aperçu HTML de la révision | Rapport complet et médias autorisés ; mise en page finale PDF |
-| `#exports` | Choix PDF/Excel et demande de génération | Formats autorisés, modèle Excel, jobs et téléchargement privé |
+| `#exports` | Choix PDF/Excel et demande de génération | D25–D29 : modèle PO, éligibilité/permissions, mapping O18, jobs temporaires et téléchargement privé |
 | `#login` | Connexion | Auth Laravel/CSRF, conventions d'identifiant et erreurs |
 | `#plus` | Profil, accès rapides, déconnexion, retour de support | Identité et session authentifiées |
 | `#accounts` | Recherche, création/édition et préparation du support | Comptes autorisés, rôles attribuables, cibles protégées O17 |
@@ -225,3 +225,49 @@ Le document source PDF reste téléchargeable à l'identique dans l'atelier loca
 et les prototypes préservés, pas dans le bundle public de production.
 Pas de récupération de mot de passe, suppression de compte ni restauration
 inventée pour combler des règles non approuvées.
+
+
+## Décisions fonctionnelles du 18/12/2026 — à implémenter, pas encore dans le code
+
+Voir [registre D25–D32](../docs/02-decisions.md) et [export](../docs/09-media-and-export.md).
+Le modèle PDF et le classeur Excel PO restent intacts. Une seule date, révision
+courante validée, Admin/SuperAdmin uniquement (Responsable consultation sans
+téléchargement), direct ou copie personnalisée sans modification du rapport,
+aperçu facultatif, photos automatiques suivant modèle, historique d'actions
+uniquement et fichiers temporaires. La correction d'une date passée ou actuelle
+est autorisée pour Admin/SuperAdmin, ouvre une version non exportable et nécessite
+une nouvelle validation. Réutilisation explicite de photos anciennes autorisées
+dans un nouveau rapport sans écraser l'association source. Le SuperAdmin est
+réservé au propriétaire et non affiché aux comptes ordinaires ; serveur autoritaire.
+Le contrat `requestExport` actuel reste celui du frontend existant ; étendre
+ultérieurement avec mode, référence de révision/validation, aperçu facultatif,
+statuts et capacités explicites, en accord avec Dev B. Pas de faux succès.
+
+D32 : ordre du PDF conforme au §4.1 du cahier des charges V1.1, photos du chantier en dernières pages après Avancement ; photos des grues/engins dans leurs tableaux respectifs.
+
+R+3 est la décision définitive pour les blocs (D17, reconfirmée le 18/12/2026).
+Les neuf phases D18 restent configurables par unité/type ; la limite R+1 du
+classeur historique n'autorise ni retour à cinq phases pour les blocs ni omission.
+O18 porte sur leur mapping dans l'export, pas sur la décision R+3.
+
+### Garde-fous UI livrés le 18/12/2026
+
+L'upgrade UI/UX applique une partie des décisions ci-dessus, sans implémenter
+le moteur d'export : `user.role` doit être le rôle **effectif** `Admin` ou
+`SuperAdmin`, `capabilities.exportFormats` doit autoriser le format demandé,
+et le rapport doit fournir `status: 'validated'`, `locked: true`, `id` et
+`version`. Le callback `requestExport` doit être présent et acquitter la demande.
+Un libellé français de statut seul ne permet pas l'export.
+
+Laravel doit vérifier que cette révision est encore la révision courante validée,
+sur demande, job, aperçu de fichier et téléchargement. Aucun contrôle React ne
+remplace cette autorisation serveur. Responsable conserve la consultation HTML,
+sans lien d'export ni téléchargement du PDF de référence dans l'atelier.
+
+Le support connecté n'est exposé qu'au SuperAdmin effectif hors session de support,
+avec cible éligible et callback. `SuperAdmin` est retiré des rôles attribuables
+génériques. Le serveur doit aussi filtrer les comptes/rôles confidentiels dans
+ses réponses et protéger les routes, le provisioning et la récupération.
+Modes officiel/personnalisé, aperçu final facultatif, corrections tracées,
+réutilisation des photos et nettoyage des exports restent à intégrer.
+Voir [rapport et vérifications](UI_UX_UPGRADE_REPORT.md).

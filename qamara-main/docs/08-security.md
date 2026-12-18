@@ -12,9 +12,10 @@ Exact administrative boundaries and validation authority remain open.
 | Edit draft report | Yes, through report rules | Yes | No |
 | Capture/import/delete/reorder photos | Draft only | Draft only | No |
 | Validate report | Within approved validation policy | Proposed yes | No pending approval |
-| Correct validated report | Traced version flow | Authorized correction flow; detailed authority open | No |
-| Download authorized validated PDF | Yes | Yes | Yes (US47) |
-| Excel export | Yes within scope | Yes within scope | Authorized scope to specify |
+| Correct validated report | Yes, traced correction, any date, revalidate | Yes, traced correction, any date, revalidate | No |
+| Generate/preview for export/download validated PDF | Yes | Yes | No (D26 supersedes US47) |
+| Generate/preview for export/download validated Excel | Yes within scope | Yes within scope | No |
+| Explicitly reuse earlier authorized photos | Yes, editable target | Yes, editable target | No |
 | Create/manage accounts | Privileged management; protect final SuperAdmin | Approved scope only; cannot assume SuperAdmin promotion | No |
 | Start impersonation | Yes, subject to approved safeguards | No | No |
 | Project configuration/backups/audit access | Highest role; exact operations open | Limited; pending approval | No |
@@ -23,7 +24,7 @@ SuperAdmin is the highest role: privileged account administration and access to
 administrative functions belong to it. Exact configuration, backup and audit actions
 remain to specify. Even this role must use the traced correction/version flow rather
 than silently changing validated reports. Ordinary Admin promotion to SuperAdmin
-must not be implied by generic role editing.
+must not be implied by generic role editing. D31 reserves SuperAdmin for the owner; no ordinary UI role promotion, disclosure or public registration. Authenticate using the normal secured mechanism, with owner-only provisioning/recovery and restricted audit; do not create a hidden access bypass.
 
 ## SuperAdmin impersonation — requested, details pending
 
@@ -81,6 +82,16 @@ Propose MFA for administrators; configure only after the recovery plan is agreed
 - Prefer disable/soft delete where records reference the user historically.
 
 ## Media and exports
+
+D26/D28: authorize current validated revision and effective Admin/SuperAdmin on
+request, preview, job and download. A correction transitions the working report
+back to a non-exportable state until revalidation; no date or printing exception.
+Responsable may consult authorized reports but export/download routes are denied
+even if called directly. Personalized copies must remain separate from official
+report state and preserve the template; reject arbitrary formulas/markup/files.
+Retain audit actions, not permanent output files; revoke temporary artifacts on
+expiry, correction or authorization loss. D30 manual reuse checks authorization
+of both asset and editable destination while preserving source provenance.
 
 Private disks/buckets; authorize originals, thumbnails and downloads.
 Validate decoded media, size, dimensions and MIME; original filenames are untrusted.

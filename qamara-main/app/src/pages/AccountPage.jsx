@@ -25,7 +25,7 @@ export default function AccountPage({ identity, capabilities, onChooseRole }) {
       <section className="card stack">
         <h2>Documents et vues</h2>
         <a className="btn outline" href="#preview">Aperçu du rapport</a>
-        <a className="btn outline" href="#exports">PDF et Excel</a>
+        {capabilities.canEdit && <a className="btn outline" href="#exports">PDF et Excel</a>}
         <a className="btn outline" href="#dashboard">Évolution des bâtiments</a>
         <a className="btn outline" href="#validation">Validation des rapports</a>
         <a className="btn outline" href="#expenses">Dépenses</a>

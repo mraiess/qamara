@@ -130,7 +130,9 @@ Both remain required production deliverables. CSV and Word are deferred.
 Supplied QAMARA DOCX/Markdown sources are now bundled under
 [docs/sources](docs/sources/README.md), and legacy designs/export references under
 `design/`. Downloads originals remain untouched. The original Excel journal is
-still missing; see the inventory before transferring the project.
+supplied privately outside Git; see [media/export](docs/09-media-and-export.md)
+for its verified location and inventory. R+3 is final for blocs (D17); the legacy
+workbook's R+1 limit must be resolved through export mapping, not omitted phases.
 
 Folder placement: `/home` is owned by root and is not writable by the current
 account; this handoff lives under the writable user home at

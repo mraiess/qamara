@@ -82,7 +82,7 @@ directory paths are compatibility symlinks, not second editable sources.
 - Desktop V2 is a copied study; original Downloads files remain unchanged.
 - Original DOCX/Markdown sources are bundled in `docs/sources/`; legacy native designs
   are in `design/figcraft/legacy/`. They are reference snapshots; the decision register
-  governs later scope changes. The original Excel workbook has not been supplied locally.
+  governs later scope changes. The official Excel workbook was supplied 2026-12-18; its private original is ignored by Git. See D25/O18 and media/export.
 - Generated screenshots are evidence/reference, not application source or fixtures
   for production arithmetic.
 
@@ -139,7 +139,7 @@ corrected-version selection (O19) before implementing queries. See the
    already approved and implemented (D16–D18). Verify native camera on real phones.
 2. Confirm database/hosting, architecture, report visibility, chart-history source,
    impersonation safeguards and Béton/armature fields.
-3. Define PDF and Excel output structure with SBTH; both are required.
+3. Preserve the Product Owner PDF/Excel structures (D25); resolve missing phase/slot mapping with SBTH (O18).
 4. Build a tested report create/edit/save/read slice, then corrections and real history.
 5. Connect the time-series dashboard to authorized report observations.
 6. Add private photos and queued PDF/Excel generation; test on a real iPhone and

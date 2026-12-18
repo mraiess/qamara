@@ -2,7 +2,7 @@ import Icon from '../components/Icon.jsx';
 import StatusBadge from '../components/StatusBadge.jsx';
 import { formatReportDate, reportSections, summarizeReport } from '../features/reports/report-summary.js';
 
-export default function HomePage({ data, canEdit = true, illustrative = true }) {
+export default function HomePage({ data, canEdit = true, canExport = canEdit, illustrative = true }) {
   const { report, recentReports = [] } = data;
   const summary = summarizeReport(report);
   const completionKnown = Array.isArray(report.completedSections);
@@ -38,7 +38,7 @@ export default function HomePage({ data, canEdit = true, illustrative = true }) 
           })}
         </section>
         {canEdit && <a className="btn outline" href="#photos"><Icon name="photos" />Ajouter des photos</a>}
-        <a className="btn outline report-actions" href="#preview"><Icon name="report" />Aperçu du rapport et PDF</a>
+        <a className="btn outline report-actions" href="#preview"><Icon name="report" />{canExport ? 'Aperçu du rapport et PDF' : 'Consulter le rapport'}</a>
       </div>
       <div className="home-side">
         <div className="dashboard-entry">
